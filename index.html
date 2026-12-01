@@ -22,6 +22,8 @@
       --red: #D9383A;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
       --macro-bg: #F4F4F6;
+      --modal-bg: #FFFFFF;
+      --input-bg: #F9F9FB;
     }
 
     [data-theme="dark"] {
@@ -36,6 +38,8 @@
       --red: #EF4444;
       --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
       --macro-bg: #2A2A2D;
+      --modal-bg: #18181B;
+      --input-bg: #27272A;
     }
 
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
@@ -112,16 +116,50 @@
     .view { display: none; }
     .view.active { display: block; }
 
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: flex-end; justify-content: center; }
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 100; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-    .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 22px 20px calc(24px + env(safe-area-inset-bottom, 0px)); max-height: 88vh; overflow-y: auto; }
+    .modal-sheet { 
+      background: var(--modal-bg); 
+      color: var(--text); 
+      width: 100%; 
+      max-width: 480px; 
+      border-radius: 28px 28px 0 0; 
+      padding: 26px 22px calc(32px + env(safe-area-inset-bottom, 0px)); 
+      max-height: 90vh; 
+      overflow-y: auto; 
+      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
+      border-top: 1px solid var(--border);
+    }
     
-    .input-group { margin-bottom: 14px; }
-    .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .input-field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--macro-bg); color: var(--text); }
-    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .modal-header-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: var(--text);
+    }
+
+    .input-group { margin-bottom: 16px; }
+    .input-group label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
+    .input-field { 
+      width: 100%; 
+      padding: 14px 16px; 
+      border-radius: 14px; 
+      border: 1px solid var(--border); 
+      font-size: 16px; 
+      font-weight: 500;
+      background: var(--input-bg); 
+      color: var(--text); 
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px rgba(20, 125, 68, 0.15);
+    }
+
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
-    .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 4px 0; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; padding: 6px 0; }
   </style>
 </head>
 <body>
@@ -219,13 +257,17 @@
   <!-- MODAL: SETTINGS -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" style="font-size: 20px; font-weight: 800;">Settings</span>
+      <div class="header" style="padding: 0 0 18px 0;">
+        <span class="modal-header-title">Settings</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 600;">Dark Theme</span>
         <input type="checkbox" id="setting-dark-mode" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleTheme()" />
+      </div>
+      <div class="toggle-row">
+        <span style="font-size: 15px; font-weight: 600;">Show Emoji Icons in Diary</span>
+        <input type="checkbox" id="setting-show-icons" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleIconDisplay()" />
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 600;">Show Macro Targets</span>
@@ -242,8 +284,8 @@
   <!-- MODAL: PICK INGREDIENT FROM PANTRY -->
   <div class="modal-backdrop" id="modal-picker">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" id="picker-modal-title">Select from Pantry</span>
+      <div class="header" style="padding: 0 0 18px 0;">
+        <span class="modal-header-title" id="picker-modal-title">Select from Pantry</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="input-group">
@@ -257,8 +299,8 @@
   <!-- MODAL: GRAMS INPUT -->
   <div class="modal-backdrop" id="modal-grams">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" id="grams-food-name">Quantity</span>
+      <div class="header" style="padding: 0 0 18px 0;">
+        <span class="modal-header-title" id="grams-food-name">Quantity</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <p class="page-sub" id="grams-food-macros" style="margin-top:-8px;"></p>
@@ -273,20 +315,23 @@
   <!-- MODAL: EDIT / NEW INGREDIENT FORM -->
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" id="ing-modal-title">New Ingredient (per 100g)</span>
+      <div class="header" style="padding: 0 0 18px 0;">
+        <span class="modal-header-title" id="ing-modal-title">New Ingredient (per 100g)</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="ing-edit-id" />
-      <div class="input-group"><label>Name</label><input type="text" id="ing-name" class="input-field" /></div>
+      <div class="row-2" style="grid-template-columns: 80px 1fr;">
+        <div class="input-group"><label>Emoji</label><input type="text" id="ing-icon" class="input-field" style="text-align:center; font-size:20px;" value="🌿" maxlength="4" /></div>
+        <div class="input-group"><label>Name</label><input type="text" id="ing-name" class="input-field" placeholder="e.g. Chicken breast" /></div>
+      </div>
       <div class="row-2">
-        <div class="input-group"><label>Barcode</label><input type="text" id="ing-barcode" class="input-field" /></div>
-        <div class="input-group"><label>Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label>Barcode</label><input type="text" id="ing-barcode" class="input-field" placeholder="Optional" /></div>
+        <div class="input-group"><label>Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="input-group"><label>Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" /></div>
-        <div class="input-group"><label>Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" /></div>
-        <div class="input-group"><label>Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label>Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label>Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label>Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <button class="btn-primary" onclick="saveIngredientData()">Save Ingredient</button>
       <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;">Delete Ingredient</button>
@@ -296,8 +341,8 @@
   <!-- MODAL: SCANNER -->
   <div class="modal-backdrop" id="modal-scanner">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title">Scan Barcode</span>
+      <div class="header" style="padding: 0 0 18px 0;">
+        <span class="modal-header-title">Scan Barcode</span>
         <button class="circle-btn" onclick="stopScanner()">✕</button>
       </div>
       <div id="reader"></div>
@@ -315,7 +360,7 @@
 
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showTargets: true, prot: 140, carb: 200, fat: 65 };
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65 };
     
     let selectedDate = new Date().toISOString().split('T')[0];
     let activeMeal = 'Breakfast';
@@ -427,9 +472,10 @@
           rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">No ingredients logged</div>`;
         } else {
           mealEntries.forEach(item => {
+            const iconHtml = settings.showIcons !== false ? `<div class="food-icon">${item.icon || '🌿'}</div>` : '';
             rowsHtml += `
               <div class="food-row">
-                <div class="food-icon">${item.icon || '🌿'}</div>
+                ${iconHtml}
                 <div class="food-info">
                   <div class="food-name">${item.name} (${item.grams}g)</div>
                   <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
@@ -453,6 +499,7 @@
 
     function openSettingsModal() {
       document.getElementById('setting-dark-mode').checked = settings.darkMode;
+      document.getElementById('setting-show-icons').checked = settings.showIcons !== false;
       document.getElementById('setting-show-targets').checked = settings.showTargets;
       document.getElementById('t-prot').value = settings.prot;
       document.getElementById('t-carb').value = settings.carb;
@@ -466,6 +513,12 @@
       persist();
     }
 
+    function toggleIconDisplay() {
+      settings.showIcons = document.getElementById('setting-show-icons').checked;
+      persist();
+      renderDiary();
+    }
+
     function toggleMacroDisplay() {
       settings.showTargets = document.getElementById('setting-show-targets').checked;
       persist();
@@ -474,6 +527,7 @@
 
     function saveSettings() {
       settings.darkMode = document.getElementById('setting-dark-mode').checked;
+      settings.showIcons = document.getElementById('setting-show-icons').checked;
       settings.showTargets = document.getElementById('setting-show-targets').checked;
       settings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
       settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
@@ -580,6 +634,7 @@
     function openNewIngredientModal(prefill = {}) {
       document.getElementById('ing-edit-id').value = prefill.id || '';
       document.getElementById('ing-modal-title').innerText = prefill.id ? 'Edit Ingredient' : 'New Ingredient (per 100g)';
+      document.getElementById('ing-icon').value = prefill.icon || '🌿';
       document.getElementById('ing-name').value = prefill.name || '';
       document.getElementById('ing-barcode').value = prefill.barcode || '';
       document.getElementById('ing-kcal').value = prefill.kcal !== undefined ? prefill.kcal : '';
@@ -606,6 +661,7 @@
       const name = document.getElementById('ing-name').value.trim();
       if (!name) return alert('Enter ingredient name');
 
+      const icon = document.getElementById('ing-icon').value.trim() || '🌿';
       const kcal = parseFloat(document.getElementById('ing-kcal').value) || 0;
       const prot = parseFloat(document.getElementById('ing-prot').value) || 0;
       const carb = parseFloat(document.getElementById('ing-carb').value) || 0;
@@ -616,6 +672,7 @@
         const idx = pantry.findIndex(i => i.id === editId);
         if (idx !== -1) {
           pantry[idx].name = name;
+          pantry[idx].icon = icon;
           pantry[idx].barcode = barcode;
           pantry[idx].kcal = kcal;
           pantry[idx].prot = prot;
@@ -626,12 +683,12 @@
         const newIng = {
           id: Date.now().toString(),
           name: name,
+          icon: icon,
           barcode: barcode,
           kcal: kcal,
           prot: prot,
           carb: carb,
-          fat: fat,
-          icon: '🌿'
+          fat: fat
         };
         pantry.unshift(newIng);
         if (scannerTarget === 'meal') {
