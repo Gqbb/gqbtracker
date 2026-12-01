@@ -21,57 +21,84 @@
       --border: #E4E4E7;
       --red: #D9383A;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      --macro-bg: #F4F4F6;
     }
+
+    [data-theme="dark"] {
+      --green: #1DB954;
+      --green-dark: #1aa34a;
+      --green-light: #0d2b19;
+      --bg: #121212;
+      --card: #1E1E1E;
+      --text: #E4E4E7;
+      --muted: #A1A1AA;
+      --border: #27272A;
+      --red: #EF4444;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      --macro-bg: #2A2A2D;
+    }
+
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); padding-bottom: 90px; user-select: none; }
+    body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); padding-bottom: 90px; user-select: none; transition: background 0.2s, color 0.2s; }
     .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 10px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
     .header-center { text-align: center; flex: 1; }
-    .header-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .header-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); }
     .header-subtitle { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
+    
     .week-strip { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0 18px; }
-    .day-pill { flex: 1; background: #F1F1F3; border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; }
-    .day-pill.active { background: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.25); }
+    .day-pill { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; color: var(--text); }
+    .day-pill.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.25); }
     .day-letter { font-size: 11px; font-weight: 600; opacity: 0.7; display: block; margin-bottom: 4px; }
     .day-num { font-size: 14px; font-weight: 700; }
-    .card { background: var(--card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; }
+
+    .card { background: var(--card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; transition: background 0.2s, border 0.2s; }
     .kcal-hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
-    .kcal-big { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+    .kcal-big { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: var(--text); }
     .kcal-label { font-size: 15px; color: var(--muted); font-weight: 500; }
+    
     .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .macro-box { background: var(--bg); border: 1px solid #EFEFF1; border-radius: 16px; padding: 12px; }
+    .macro-box { background: var(--macro-bg); border: 1px solid var(--border); border-radius: 16px; padding: 12px; }
     .macro-name { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: block; }
-    .macro-val { font-size: 18px; font-weight: 700; display: block; margin-bottom: 2px; }
-    .macro-target { font-size: 11px; color: var(--red); font-weight: 600; }
+    .macro-val { font-size: 18px; font-weight: 700; display: block; color: var(--text); }
+    .macro-target { font-size: 11px; color: var(--red); font-weight: 600; margin-top: 2px; display: block; }
     .macro-target.ok { color: var(--green); }
+
     .btn-primary { width: 100%; background: var(--green); color: white; border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
     .btn-secondary { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
+    
     .meal-card-clickable { cursor: pointer; transition: transform 0.1s ease; }
     .meal-card-clickable:active { transform: scale(0.98); }
-    .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .meal-title { font-size: 17px; font-weight: 700; }
+    .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .meal-title { font-size: 17px; font-weight: 700; color: var(--text); }
     .meal-kcal { font-size: 14px; font-weight: 700; color: var(--green); }
-    .food-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #F3F3F5; }
-    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: #F4F4F6; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; }
+    
+    .food-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); }
+    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; }
     .food-info { flex: 1; min-width: 0; }
-    .food-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .food-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
     .food-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .delete-x { color: var(--muted); font-size: 18px; padding: 6px 10px; cursor: pointer; }
-    .page-h1 { font-size: 26px; font-weight: 800; margin: 10px 0 4px; }
+
+    .page-h1 { font-size: 26px; font-weight: 800; margin: 10px 0 4px; color: var(--text); }
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-    .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F1F3; cursor: pointer; }
-    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0 env(safe-area-inset-bottom, 12px); z-index: 50; }
+    .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--card); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0 env(safe-area-inset-bottom, 12px); z-index: 50; }
     .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; gap: 4px; }
     .nav-item.active { color: var(--green); }
+
     .view { display: none; }
     .view.active { display: block; }
-    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; align-items: flex-end; justify-content: center; }
+
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-    .modal-sheet { background: var(--card); width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 22px 20px 34px; max-height: 88vh; overflow-y: auto; }
+    .modal-sheet { background: var(--card); color: var(--text); width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 22px 20px 34px; max-height: 88vh; overflow-y: auto; }
+    
     .input-group { margin-bottom: 14px; }
     .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
-    .input-field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--bg); }
+    .input-field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--macro-bg); color: var(--text); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 4px 0; }
@@ -87,7 +114,7 @@
         <h1 class="header-title">Daily Plate</h1>
         <p class="header-subtitle" id="current-date-label">Today</p>
       </div>
-      <div style="width: 38px;"></div> <!-- Spacer per centrare perfettamente il titolo -->
+      <div style="width: 38px;"></div>
     </div>
 
     <div class="container">
@@ -98,26 +125,25 @@
           <span class="kcal-big" id="tot-kcal">0</span>
           <span class="kcal-label">kcal today</span>
         </div>
-        <div class="macro-grid" id="macro-grid-container">
+        <div class="macro-grid">
           <div class="macro-box">
             <span class="macro-name">Protein</span>
             <span class="macro-val" id="tot-prot">0g</span>
-            <span class="macro-target" id="target-prot">↘ 140g</span>
+            <span class="macro-target" id="target-prot" style="display:none;"></span>
           </div>
           <div class="macro-box">
             <span class="macro-name">Carbs</span>
             <span class="macro-val" id="tot-carb">0g</span>
-            <span class="macro-target" id="target-carb">↘ 200g</span>
+            <span class="macro-target" id="target-carb" style="display:none;"></span>
           </div>
           <div class="macro-box">
             <span class="macro-name">Fat</span>
             <span class="macro-val" id="tot-fat">0g</span>
-            <span class="macro-target" id="target-fat">↘ 65g</span>
+            <span class="macro-target" id="target-fat" style="display:none;"></span>
           </div>
         </div>
       </div>
 
-      <!-- Meal Cards -->
       <div id="meals-list-container"></div>
     </div>
   </div>
@@ -166,16 +192,21 @@
     </div>
   </div>
 
-  <!-- MODAL: SETTINGS (TARGETS & TOGGLES) -->
+  <!-- MODAL: SETTINGS (THEME, TARGETS & TOGGLES) -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" style="font-size: 20px; font-weight: 800;">Settings & Targets</span>
+        <span class="modal-title" style="font-size: 20px; font-weight: 800;">Settings</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
 
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 600;">Show Macro Goals/Targets</span>
+        <span style="font-size: 15px; font-weight: 600;">Dark Theme</span>
+        <input type="checkbox" id="setting-dark-mode" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleTheme()" />
+      </div>
+
+      <div class="toggle-row">
+        <span style="font-size: 15px; font-weight: 600;">Show Macro Targets</span>
         <input type="checkbox" id="setting-show-targets" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleMacroDisplay()" />
       </div>
 
@@ -279,13 +310,21 @@
 
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { showTargets: true, prot: 140, carb: 200, fat: 65 };
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showTargets: true, prot: 140, carb: 200, fat: 65 };
     
     let selectedDate = new Date().toISOString().split('T')[0];
     let activeMeal = 'Breakfast';
     let selectedIngredient = null;
     let scannerTarget = 'pantry';
     let html5QrCode = null;
+
+    function applyTheme() {
+      if (settings.darkMode) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      } else {
+        document.documentElement.removeAttribute('data-theme');
+      }
+    }
 
     function persist() {
       localStorage.setItem('dp_pantry', JSON.stringify(pantry));
@@ -333,21 +372,20 @@
       document.getElementById('tot-carb').innerText = Math.round(totC) + 'g';
       document.getElementById('tot-fat').innerText = Math.round(totF) + 'g';
 
-      // Mostra o nascondi i target in base alle impostazioni
-      const gridContainer = document.getElementById('macro-grid-container');
-      if (settings.showTargets) {
-        gridContainer.style.display = 'grid';
-        const updateTarget = (elId, cur, tgt) => {
-          const el = document.getElementById(elId);
+      const updateTargetEl = (elId, cur, tgt) => {
+        const el = document.getElementById(elId);
+        if (settings.showTargets) {
+          el.style.display = 'block';
           el.innerText = (cur >= tgt ? '✓ ' : '↘ ') + tgt + 'g';
           el.className = 'macro-target' + (cur >= tgt ? ' ok' : '');
-        };
-        updateTarget('target-prot', totP, settings.prot);
-        updateTarget('target-carb', totC, settings.carb);
-        updateTarget('target-fat', totF, settings.fat);
-      } else {
-        gridContainer.style.display = 'none';
-      }
+        } else {
+          el.style.display = 'none';
+        }
+      };
+
+      updateTargetEl('target-prot', totP, settings.prot);
+      updateTargetEl('target-carb', totC, settings.carb);
+      updateTargetEl('target-fat', totF, settings.fat);
 
       const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
       const container = document.getElementById('meals-list-container');
@@ -372,11 +410,18 @@
     }
 
     function openSettingsModal() {
+      document.getElementById('setting-dark-mode').checked = settings.darkMode;
       document.getElementById('setting-show-targets').checked = settings.showTargets;
       document.getElementById('t-prot').value = settings.prot;
       document.getElementById('t-carb').value = settings.carb;
       document.getElementById('t-fat').value = settings.fat;
       document.getElementById('modal-settings').classList.add('open');
+    }
+
+    function toggleTheme() {
+      settings.darkMode = document.getElementById('setting-dark-mode').checked;
+      applyTheme();
+      persist();
     }
 
     function toggleMacroDisplay() {
@@ -386,10 +431,12 @@
     }
 
     function saveSettings() {
+      settings.darkMode = document.getElementById('setting-dark-mode').checked;
       settings.showTargets = document.getElementById('setting-show-targets').checked;
       settings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
       settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
       settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
+      applyTheme();
       persist();
       closeModals();
       renderDiary();
@@ -451,7 +498,7 @@
           <div style="display:flex; align-items:center;">
             <div class="food-icon">${item.icon || '🌿'}</div>
             <div>
-              <div class="food-name">${item.name}</div>
+              <div class="food-name" style="color:var(--text);">${item.name}</div>
               <div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div>
             </div>
           </div>
@@ -508,11 +555,11 @@
             <div style="display:flex; align-items:center;">
               <div class="food-icon">${item.icon || '🌿'}</div>
               <div>
-                <div class="food-name">${item.name}</div>
+                <div class="food-name" style="color:var(--text);">${item.name}</div>
                 <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
               </div>
             </div>
-            <div style="text-align:right;"><strong>${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
+            <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
           </div>
         `;
       });
@@ -621,12 +668,13 @@
         try {
           const d = JSON.parse(ev.target.result);
           if (d.pantry) pantry = d.pantry; if (d.diary) diary = d.diary; if (d.settings) settings = d.settings;
-          persist(); renderDiary(); alert('Restored!');
+          applyTheme(); persist(); renderDiary(); alert('Restored!');
         } catch { alert('Invalid file'); }
       };
       reader.readAsText(file);
     }
 
+    applyTheme();
     renderDiary();
   </script>
 </body>
