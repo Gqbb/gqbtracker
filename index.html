@@ -47,11 +47,14 @@
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
     
-    .week-strip { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0 18px; }
-    .day-pill { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; color: var(--text); }
+    /* Week Navigation Bar */
+    .week-nav-container { display: flex; align-items: center; gap: 6px; margin: 10px 0 18px; }
+    .week-arrow { width: 36px; height: 46px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text); cursor: pointer; flex-shrink: 0; box-shadow: var(--shadow); }
+    .week-strip { display: flex; justify-content: space-between; gap: 4px; flex: 1; }
+    .day-pill { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 8px 2px; text-align: center; cursor: pointer; color: var(--text); }
     .day-pill.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.25); }
-    .day-letter { font-size: 11px; font-weight: 600; opacity: 0.7; display: block; margin-bottom: 4px; }
-    .day-num { font-size: 14px; font-weight: 700; }
+    .day-letter { font-size: 10px; font-weight: 600; opacity: 0.7; display: block; margin-bottom: 2px; }
+    .day-num { font-size: 13px; font-weight: 700; }
 
     .card { background: var(--card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; transition: background 0.2s, border 0.2s; }
     .kcal-hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
@@ -118,7 +121,12 @@
     </div>
 
     <div class="container">
-      <div class="week-strip" id="week-strip"></div>
+      <!-- Week Navigation Strip with Arrows -->
+      <div class="week-nav-container">
+        <button class="week-arrow" onclick="changeWeek(-1)">‹</button>
+        <div class="week-strip" id="week-strip"></div>
+        <button class="week-arrow" onclick="changeWeek(1)">›</button>
+      </div>
 
       <div class="card">
         <div class="kcal-hero">
@@ -192,7 +200,7 @@
     </div>
   </div>
 
-  <!-- MODAL: SETTINGS (THEME, TARGETS & TOGGLES) -->
+  <!-- MODAL: SETTINGS -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 16px 0;">
@@ -341,21 +349,41 @@
       if (tab === 'ingredients') renderPantry();
     }
 
+    // Calcola il lunedì della settimana rispetto a una data data
+    function getMonday(d) {
+      d = new Date(d);
+      let day = d.getDay();
+      let diff = d.getDate() - day + (day === 0 ? -6 : 1); // aggiusta se domenica
+      return new Date(d.setDate(diff));
+    }
+
+    function changeWeek(direction) {
+      let curr = new Date(selectedDate + 'T12:00:00');
+      curr.setDate(curr.getDate() + (direction * 7));
+      selectedDate = curr.toISOString().split('T')[0];
+      renderDiary();
+    }
+
     function renderWeekStrip() {
       const strip = document.getElementById('week-strip');
       strip.innerHTML = '';
-      const base = new Date(selectedDate + 'T12:00:00');
-      const dayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+      
+      let currentDateObj = new Date(selectedDate + 'T12:00:00');
+      let monday = getMonday(currentDateObj);
+      
+      const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-      document.getElementById('current-date-label').innerText = `${base.getDate()} ${months[base.getMonth()]} ${base.getFullYear()}`;
+      
+      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()]} ${currentDateObj.getFullYear()}`;
 
-      for (let i = -3; i <= 3; i++) {
-        const d = new Date(base);
-        d.setDate(base.getDate() + i);
-        const iso = d.toISOString().split('T')[0];
+      for (let i = 0; i < 7; i++) {
+        let d = new Date(monday);
+        d.setDate(monday.getDate() + i);
+        let iso = d.toISOString().split('T')[0];
+        
         const pill = document.createElement('div');
         pill.className = 'day-pill' + (iso === selectedDate ? ' active' : '');
-        pill.innerHTML = `<span class="day-letter">${dayNames[d.getDay()]}</span><span class="day-num">${d.getDate()}</span>`;
+        pill.innerHTML = `<span class="day-letter">${dayNames[i]}</span><span class="day-num">${d.getDate()}</span>`;
         pill.onclick = () => { selectedDate = iso; renderDiary(); };
         strip.appendChild(pill);
       }
