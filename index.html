@@ -312,8 +312,17 @@
       <div class="input-group">
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" />
       </div>
-      <div id="picker-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 14px;"></div>
-      <button class="btn-secondary" onclick="startScannerForMeal()" style="margin-bottom:0;">📷 Or Scan Barcode</button>
+      <div id="picker-list" style="max-height: 42vh; overflow-y: auto; margin-bottom: 20px;"></div>
+      
+      <!-- Due pulsanti tondi in basso: sinistra (fotocamera) e destra (+) -->
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px;">
+        <button class="circle-btn" onclick="startScannerForMeal()" title="Scan Barcode" style="width: 48px; height: 48px; background: var(--green); color: #FFF; border-color: var(--green);">
+          <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </button>
+        <button class="circle-btn" onclick="openNewIngredientModalFromPicker()" title="Add New Ingredient" style="width: 48px; height: 48px; background: var(--green); color: #FFF; border-color: var(--green);">
+          <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+      </div>
     </div>
   </div>
 
@@ -421,7 +430,6 @@
     let touchEndX = 0;
 
     window.addEventListener('touchstart', e => {
-      // Ignora lo swipe se una modale è aperta o se si sta usando il lettore di codici a barre
       if (document.querySelector('.modal-backdrop.open')) return;
       touchStartX = e.changedTouches[0].screenX;
     }, false);
@@ -433,16 +441,14 @@
     }, false);
 
     function handleSwipe() {
-      const threshold = 50; // Minima distanza in pixel per attivare lo swipe
+      const threshold = 50;
       if (touchEndX < touchStartX - threshold) {
-        // Swipe a Sinistra -> Vai alla scheda successiva
         let currentIndex = tabsOrder.indexOf(currentTab);
         if (currentIndex < tabsOrder.length - 1) {
           switchTab(tabsOrder[currentIndex + 1]);
         }
       }
       if (touchEndX > touchStartX + threshold) {
-        // Swipe a Destra -> Vai alla scheda precedente
         let currentIndex = tabsOrder.indexOf(currentTab);
         if (currentIndex > 0) {
           switchTab(tabsOrder[currentIndex - 1]);
@@ -709,6 +715,12 @@
       }
 
       document.getElementById('modal-new-ing').classList.add('open');
+    }
+
+    function openNewIngredientModalFromPicker() {
+      closeModals();
+      scannerTarget = 'meal';
+      openNewIngredientModal();
     }
 
     function openEditIngredientModal(item) {
