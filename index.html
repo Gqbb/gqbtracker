@@ -53,6 +53,7 @@
       transition: background 0.2s, color 0.2s;
       width: 100%;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     body { padding-bottom: 110px; }
@@ -388,6 +389,9 @@
     let scannerTarget = 'pantry';
     let html5QrCode = null;
 
+    const tabsOrder = ['diary', 'ingredients', 'stats'];
+    let currentTab = 'diary';
+
     function applyTheme() {
       if (settings.darkMode) {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -403,12 +407,47 @@
     }
 
     function switchTab(tab) {
+      currentTab = tab;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
       document.getElementById('view-' + tab).classList.add('active');
       document.getElementById('nav-' + tab).classList.add('active');
       if (tab === 'diary') renderDiary();
       if (tab === 'ingredients') renderPantry();
+    }
+
+    // Gestione Swipe Touch (Destra / Sinistra)
+    let touchStartX = 0;
+    let touchEndX = 0;
+
+    window.addEventListener('touchstart', e => {
+      // Ignora lo swipe se una modale è aperta o se si sta usando il lettore di codici a barre
+      if (document.querySelector('.modal-backdrop.open')) return;
+      touchStartX = e.changedTouches[0].screenX;
+    }, false);
+
+    window.addEventListener('touchend', e => {
+      if (document.querySelector('.modal-backdrop.open')) return;
+      touchEndX = e.changedTouches[0].screenX;
+      handleSwipe();
+    }, false);
+
+    function handleSwipe() {
+      const threshold = 50; // Minima distanza in pixel per attivare lo swipe
+      if (touchEndX < touchStartX - threshold) {
+        // Swipe a Sinistra -> Vai alla scheda successiva
+        let currentIndex = tabsOrder.indexOf(currentTab);
+        if (currentIndex < tabsOrder.length - 1) {
+          switchTab(tabsOrder[currentIndex + 1]);
+        }
+      }
+      if (touchEndX > touchStartX + threshold) {
+        // Swipe a Destra -> Vai alla scheda precedente
+        let currentIndex = tabsOrder.indexOf(currentTab);
+        if (currentIndex > 0) {
+          switchTab(tabsOrder[currentIndex - 1]);
+        }
+      }
     }
 
     function getMonday(d) {
