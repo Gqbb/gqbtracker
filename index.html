@@ -51,9 +51,7 @@
       min-height: 100vh;
     }
 
-    body {
-      padding-bottom: 110px;
-    }
+    body { padding-bottom: 110px; }
 
     .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 10px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
     .header-center { text-align: center; flex: 1; }
@@ -62,7 +60,6 @@
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
     
-    /* Week Navigation Bar */
     .week-nav-container { display: flex; align-items: center; gap: 6px; margin: 10px 0 18px; }
     .week-arrow { width: 36px; height: 46px; border-radius: 12px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 16px; color: var(--text); cursor: pointer; flex-shrink: 0; box-shadow: var(--shadow); }
     .week-strip { display: flex; justify-content: space-between; gap: 4px; flex: 1; }
@@ -85,6 +82,7 @@
 
     .btn-primary { width: 100%; background: var(--green); color: white; border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
     .btn-secondary { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
+    .btn-danger { width: 100%; background: var(--card); color: var(--red); border: 1px solid var(--red); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
     
     .meal-card-clickable { cursor: pointer; transition: transform 0.1s ease; }
     .meal-card-clickable:active { transform: scale(0.98); }
@@ -103,19 +101,12 @@
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
-    /* Bottom Navigation fixed con supporto safe area */
     .bottom-nav { 
-      position: fixed; 
-      bottom: 0; 
-      left: 0; 
-      right: 0; 
-      background: var(--card); 
-      border-top: 1px solid var(--border); 
-      display: flex; 
-      justify-content: space-around; 
+      position: fixed; bottom: 0; left: 0; right: 0; 
+      background: var(--card); border-top: 1px solid var(--border); 
+      display: flex; justify-content: space-around; 
       padding: 10px 0 calc(10px + env(safe-area-inset-bottom, 0px)); 
-      z-index: 50; 
-      box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
+      z-index: 50; box-shadow: 0 -4px 20px rgba(0,0,0,0.1);
     }
     .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; gap: 4px; }
     .nav-item.active { color: var(--green); }
@@ -137,7 +128,7 @@
 </head>
 <body>
 
-  <!-- VIEW 1: DIARY (MAIN) -->
+  <!-- VIEW 1: DIARY -->
   <div id="view-diary" class="view active">
     <div class="header">
       <button class="circle-btn" onclick="openSettingsModal()" title="Settings">⚙️</button>
@@ -149,7 +140,6 @@
     </div>
 
     <div class="container">
-      <!-- Week Navigation Strip with Arrows -->
       <div class="week-nav-container">
         <button class="week-arrow" onclick="changeWeek(-1)">‹</button>
         <div class="week-strip" id="week-strip"></div>
@@ -235,23 +225,18 @@
         <span class="modal-title" style="font-size: 20px; font-weight: 800;">Settings</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 600;">Dark Theme</span>
         <input type="checkbox" id="setting-dark-mode" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleTheme()" />
       </div>
-
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 600;">Show Macro Targets</span>
         <input type="checkbox" id="setting-show-targets" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleMacroDisplay()" />
       </div>
-
       <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
-
       <div class="input-group"><label>Protein Target (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
       <div class="input-group"><label>Carbs Target (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
       <div class="input-group"><label>Fat Target (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
-
       <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
     </div>
   </div>
@@ -264,9 +249,7 @@
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div id="meal-detail-items" style="margin-bottom: 16px;"></div>
-      <button class="btn-primary" onclick="openPantryPickerForCurrentMeal()">
-        + Add Ingredient
-      </button>
+      <button class="btn-primary" onclick="openPantryPickerForCurrentMeal()">+ Add Ingredient</button>
     </div>
   </div>
 
@@ -281,9 +264,7 @@
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" />
       </div>
       <div id="picker-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 14px;"></div>
-      <button class="btn-secondary" onclick="startScannerForMeal()" style="margin-bottom:0;">
-        📷 Or Scan Barcode
-      </button>
+      <button class="btn-secondary" onclick="startScannerForMeal()" style="margin-bottom:0;">📷 Or Scan Barcode</button>
     </div>
   </div>
 
@@ -303,13 +284,14 @@
     </div>
   </div>
 
-  <!-- MODAL: NEW INGREDIENT FORM -->
+  <!-- MODAL: EDIT / NEW INGREDIENT FORM -->
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title">New Ingredient (per 100g)</span>
+        <span class="modal-title" id="ing-modal-title">New Ingredient (per 100g)</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
+      <input type="hidden" id="ing-edit-id" />
       <div class="input-group"><label>Name</label><input type="text" id="ing-name" class="input-field" /></div>
       <div class="row-2">
         <div class="input-group"><label>Barcode</label><input type="text" id="ing-barcode" class="input-field" /></div>
@@ -320,7 +302,8 @@
         <div class="input-group"><label>Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" /></div>
         <div class="input-group"><label>Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" /></div>
       </div>
-      <button class="btn-primary" onclick="saveNewIngredient()">Save to Pantry</button>
+      <button class="btn-primary" onclick="saveIngredientData()">Save Ingredient</button>
+      <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;">Delete Ingredient</button>
     </div>
   </div>
 
@@ -605,51 +588,101 @@
         return;
       }
       filtered.forEach(item => {
-        box.innerHTML += `
-          <div class="pantry-item">
-            <div style="display:flex; align-items:center;">
-              <div class="food-icon">${item.icon || '🌿'}</div>
-              <div>
-                <div class="food-name" style="color:var(--text);">${item.name}</div>
-                <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
-              </div>
+        const div = document.createElement('div');
+        div.className = 'pantry-item';
+        div.innerHTML = `
+          <div style="display:flex; align-items:center; flex:1;">
+            <div class="food-icon">${item.icon || '🌿'}</div>
+            <div>
+              <div class="food-name" style="color:var(--text);">${item.name}</div>
+              <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
             </div>
-            <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
           </div>
+          <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
         `;
+        div.onclick = () => openEditIngredientModal(item);
+        box.appendChild(div);
       });
     }
 
     function openNewIngredientModal(prefill = {}) {
+      document.getElementById('ing-edit-id').value = prefill.id || '';
+      document.getElementById('ing-modal-title').innerText = prefill.id ? 'Edit Ingredient' : 'New Ingredient (per 100g)';
       document.getElementById('ing-name').value = prefill.name || '';
       document.getElementById('ing-barcode').value = prefill.barcode || '';
-      document.getElementById('ing-kcal').value = prefill.kcal || '';
-      document.getElementById('ing-prot').value = prefill.prot || '';
-      document.getElementById('ing-carb').value = prefill.carb || '';
-      document.getElementById('ing-fat').value = prefill.fat || '';
+      document.getElementById('ing-kcal').value = prefill.kcal !== undefined ? prefill.kcal : '';
+      document.getElementById('ing-prot').value = prefill.prot !== undefined ? prefill.prot : '';
+      document.getElementById('ing-carb').value = prefill.carb !== undefined ? prefill.carb : '';
+      document.getElementById('ing-fat').value = prefill.fat !== undefined ? prefill.fat : '';
+      
+      const delBtn = document.getElementById('btn-delete-ing');
+      if (prefill.id) {
+        delBtn.style.display = 'flex';
+      } else {
+        delBtn.style.display = 'none';
+      }
+
       document.getElementById('modal-new-ing').classList.add('open');
     }
 
-    function saveNewIngredient() {
+    function openEditIngredientModal(item) {
+      openNewIngredientModal(item);
+    }
+
+    function saveIngredientData() {
+      const editId = document.getElementById('ing-edit-id').value;
       const name = document.getElementById('ing-name').value.trim();
-      if (!name) return alert('Enter name');
-      const newIng = {
-        id: Date.now().toString(),
-        name: name,
-        barcode: document.getElementById('ing-barcode').value.trim(),
-        kcal: parseFloat(document.getElementById('ing-kcal').value) || 0,
-        prot: parseFloat(document.getElementById('ing-prot').value) || 0,
-        carb: parseFloat(document.getElementById('ing-carb').value) || 0,
-        fat: parseFloat(document.getElementById('ing-fat').value) || 0,
-        icon: '🌿'
-      };
-      pantry.unshift(newIng);
+      if (!name) return alert('Enter ingredient name');
+
+      const kcal = parseFloat(document.getElementById('ing-kcal').value) || 0;
+      const prot = parseFloat(document.getElementById('ing-prot').value) || 0;
+      const carb = parseFloat(document.getElementById('ing-carb').value) || 0;
+      const fat = parseFloat(document.getElementById('ing-fat').value) || 0;
+      const barcode = document.getElementById('ing-barcode').value.trim();
+
+      if (editId) {
+        // Modifica esistente
+        const idx = pantry.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          pantry[idx].name = name;
+          pantry[idx].barcode = barcode;
+          pantry[idx].kcal = kcal;
+          pantry[idx].prot = prot;
+          pantry[idx].carb = carb;
+          pantry[idx].fat = fat;
+        }
+      } else {
+        // Nuovo inserimento
+        const newIng = {
+          id: Date.now().toString(),
+          name: name,
+          barcode: barcode,
+          kcal: kcal,
+          prot: prot,
+          carb: carb,
+          fat: fat,
+          icon: '🌿'
+        };
+        pantry.unshift(newIng);
+        if (scannerTarget === 'meal') {
+          selectedIngredient = newIng;
+          openGramsModal();
+        }
+      }
+
       persist();
       closeModals();
       renderPantry();
-      if (scannerTarget === 'meal') {
-        selectedIngredient = newIng;
-        openGramsModal();
+    }
+
+    function deleteCurrentIngredient() {
+      const editId = document.getElementById('ing-edit-id').value;
+      if (!editId) return;
+      if (confirm('Are you sure you want to delete this ingredient?')) {
+        pantry = pantry.filter(i => i.id !== editId);
+        persist();
+        closeModals();
+        renderPantry();
       }
     }
 
@@ -683,8 +716,7 @@
           selectedIngredient = existing;
           openGramsModal();
         } else {
-          alert('Ingredient already in pantry: ' + existing.name);
-          renderPantry();
+          openEditIngredientModal(existing);
         }
         return;
       }
