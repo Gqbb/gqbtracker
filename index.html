@@ -59,9 +59,6 @@
     body { padding-bottom: 110px; }
 
     .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
-    .header-center { text-align: center; flex: 1; }
-    .header-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); }
-    .header-subtitle { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .circle-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     
@@ -101,7 +98,7 @@
     .food-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .delete-x { color: var(--muted); font-size: 18px; padding: 6px 10px; cursor: pointer; }
 
-    .page-h1 { font-size: 26px; font-weight: 800; margin: 10px 0 4px; color: var(--text); }
+    .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
@@ -188,11 +185,7 @@
   <!-- VIEW 1: DIARY -->
   <div id="view-diary" class="view active">
     <div class="header">
-      <div style="width: 38px;"></div>
-      <div class="header-center">
-        <h1 class="header-title">Daily Plate</h1>
-        <p class="header-subtitle" id="current-date-label">Today</p>
-      </div>
+      <h1 class="page-h1" id="current-date-label">Today</h1>
       <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
         <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
@@ -236,10 +229,7 @@
   <!-- VIEW 2: INGREDIENTS (PANTRY) -->
   <div id="view-ingredients" class="view">
     <div class="header">
-      <div style="width: 38px;"></div>
-      <div class="header-center">
-        <h1 class="header-title">Ingredients</h1>
-      </div>
+      <h1 class="page-h1">Ingredients</h1>
       <div style="display: flex; gap: 8px;">
         <button class="circle-btn" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -261,10 +251,7 @@
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
     <div class="header">
-      <div style="width: 38px;"></div>
-      <div class="header-center">
-        <h1 class="header-title">Statistics</h1>
-      </div>
+      <h1 class="page-h1">Statistics</h1>
       <div style="display: flex; gap: 8px;">
         <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -588,9 +575,10 @@
       let monday = getMonday(currentDateObj);
       
       const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       
-      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()]} ${currentDateObj.getFullYear()}`;
+      // Formatta la data selezionata come titolo principale (es. "12 Jun 2026" o simili)
+      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()].substring(0,3)} ${currentDateObj.getFullYear()}`;
 
       for (let i = 0; i < 7; i++) {
         let d = new Date(monday);
