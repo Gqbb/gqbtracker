@@ -88,7 +88,6 @@
     .macro-target.ok { color: var(--green); }
 
     .btn-primary { width: 100%; background: var(--green); color: white; border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
-    .btn-secondary { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
     .btn-danger { width: 100%; background: var(--card); color: var(--red); border: 1px solid var(--red); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
     
     .meal-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; }
@@ -105,6 +104,12 @@
     .page-h1 { font-size: 26px; font-weight: 800; margin: 10px 0 4px; color: var(--text); }
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+
+    /* Statistiche specifiche */
+    .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-label { color: var(--muted); font-weight: 500; }
+    .stat-value { font-weight: 700; color: var(--text); }
 
     /* Navbar Fluttuante e Rotondeggiata */
     .bottom-nav { 
@@ -145,12 +150,7 @@
       border-top: 1px solid var(--border);
     }
     
-    .modal-header-title {
-      font-size: 20px;
-      font-weight: 800;
-      letter-spacing: -0.3px;
-      color: var(--text);
-    }
+    .modal-header-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
 
     .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -166,10 +166,7 @@
       outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
-    .input-field:focus {
-      border-color: var(--green);
-      box-shadow: 0 0 0 3px rgba(20, 125, 68, 0.15);
-    }
+    .input-field:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(20, 125, 68, 0.15); }
 
     /* Modern Toggle Switch */
     .switch { position: relative; display: inline-block; width: 48px; height: 26px; flex-shrink: 0; }
@@ -197,7 +194,7 @@
         <p class="header-subtitle" id="current-date-label">Today</p>
       </div>
       <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
     </div>
 
@@ -258,13 +255,63 @@
 
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
-    <div class="container" style="padding-top: 20px;">
-      <h1 class="page-h1" style="margin-bottom: 16px;">Stats & Backup</h1>
-      <div class="card">
-        <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">Data Management</div>
-        <button class="btn-secondary" onclick="exportBackup()">Export JSON Backup</button>
-        <button class="btn-secondary" onclick="document.getElementById('import-file').click()" style="margin-bottom:0;">Import JSON Backup</button>
+    <div class="header" style="justify-content: space-between; align-items: center; padding: 18px 20px 10px;">
+      <h1 class="page-h1" style="margin: 0; font-size: 24px;">Statistics</h1>
+      <div style="display: flex; gap: 8px;">
+        <!-- Export / Download JSON Backup -->
+        <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+        </button>
+        <!-- Import / Upload JSON Backup -->
+        <button class="circle-btn" onclick="document.getElementById('import-file').click()" title="Import JSON Backup">
+          <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+        </button>
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </div>
+    </div>
+
+    <div class="container" style="padding-top: 10px;">
+      <!-- Streak Card -->
+      <div class="card" style="display: flex; align-items: center; gap: 16px; background: var(--macro-bg);">
+        <div style="font-size: 28px; background: var(--card); width: 56px; height: 56px; border-radius: 16px; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow);">🔥</div>
+        <div>
+          <div style="font-size: 22px; font-weight: 800; color: var(--text);" id="stat-streak">0 Days</div>
+          <div style="font-size: 13px; color: var(--muted); margin-top: 2px;">Current logging streak</div>
+        </div>
+      </div>
+
+      <!-- 7-Day Averages Card -->
+      <div class="card">
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Last 7 Days Averages</div>
+        <div class="stat-row">
+          <span class="stat-label">Average Calories</span>
+          <span class="stat-value" id="stat-avg-kcal">0 kcal</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Average Protein</span>
+          <span class="stat-value" id="stat-avg-prot">0g</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Average Carbs</span>
+          <span class="stat-value" id="stat-avg-carb">0g</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Average Fat</span>
+          <span class="stat-value" id="stat-avg-fat">0g</span>
+        </div>
+      </div>
+
+      <!-- General Totals Card -->
+      <div class="card">
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Repository & History</div>
+        <div class="stat-row">
+          <span class="stat-label">Total Ingredients in Pantry</span>
+          <span class="stat-value" id="stat-total-pantry">0</span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">Total Logged Meals (Entries)</span>
+          <span class="stat-value" id="stat-total-entries">0</span>
+        </div>
       </div>
     </div>
   </div>
@@ -293,7 +340,6 @@
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       
-      <!-- Sezione 1: Aspetto & Visualizzazione -->
       <div class="settings-section-title" style="margin-top:0;">Display & Appearance</div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;">Dark Theme</span>
@@ -317,7 +363,6 @@
         </label>
       </div>
 
-      <!-- Sezione 2: Obiettivi Giornalieri -->
       <div class="settings-section-title">Daily Macro Targets</div>
       <div class="row-2">
         <div class="input-group"><label>Protein (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
@@ -352,7 +397,7 @@
     </div>
   </div>
 
-  <!-- MODAL: GRAMS INPUT (ENHANCED PREVIEW) -->
+  <!-- MODAL: GRAMS INPUT -->
   <div class="modal-backdrop" id="modal-grams">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0;">
@@ -360,7 +405,6 @@
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
 
-      <!-- Food Preview Card inside Modal -->
       <div class="card" style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--macro-bg);">
         <div class="food-icon" id="grams-preview-icon" style="width: 52px; height: 52px; font-size: 26px; border-radius: 16px;">🌿</div>
         <div style="flex: 1; min-width: 0;">
@@ -369,7 +413,6 @@
         </div>
       </div>
 
-      <!-- Real-time Calculated Preview -->
       <div class="card" style="margin-bottom: 20px; background: var(--card); border: 1px solid var(--border);">
         <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">Live Preview</div>
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
@@ -460,12 +503,9 @@
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
 
-    // Gestione chiusura al click fuori dal menu/modale
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) {
-          closeModals();
-        }
+        if (e.target === backdrop) closeModals();
       });
     });
 
@@ -491,9 +531,9 @@
       document.getElementById('nav-' + tab).classList.add('active');
       if (tab === 'diary') renderDiary();
       if (tab === 'ingredients') renderPantry();
+      if (tab === 'stats') renderStats();
     }
 
-    // Gestione Swipe Touch (Destra / Sinistra)
     let touchStartX = 0;
     let touchEndX = 0;
 
@@ -512,15 +552,11 @@
       const threshold = 50;
       if (touchEndX < touchStartX - threshold) {
         let currentIndex = tabsOrder.indexOf(currentTab);
-        if (currentIndex < tabsOrder.length - 1) {
-          switchTab(tabsOrder[currentIndex + 1]);
-        }
+        if (currentIndex < tabsOrder.length - 1) switchTab(tabsOrder[currentIndex + 1]);
       }
       if (touchEndX > touchStartX + threshold) {
         let currentIndex = tabsOrder.indexOf(currentTab);
-        if (currentIndex > 0) {
-          switchTab(tabsOrder[currentIndex - 1]);
-        }
+        if (currentIndex > 0) switchTab(tabsOrder[currentIndex - 1]);
       }
     }
 
@@ -630,6 +666,58 @@
       });
     }
 
+    function renderStats() {
+      let streak = 0;
+      let d = new Date();
+      while (true) {
+        let iso = d.toISOString().split('T')[0];
+        let hasLogged = diary.some(e => e.date === iso);
+        if (hasLogged) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          if (streak === 0) {
+            d.setDate(d.getDate() - 1);
+            let yesterdayIso = d.toISOString().split('T')[0];
+            if (diary.some(e => e.date === yesterdayIso)) {
+              streak++;
+              d.setDate(d.getDate() - 1);
+              continue;
+            }
+          }
+          break;
+        }
+      }
+      document.getElementById('stat-streak').innerText = streak + (streak === 1 ? ' Day' : ' Days');
+
+      let sumKcal = 0, sumProt = 0, sumCarb = 0, sumFat = 0;
+      let activeDaysCount = 0;
+      for (let i = 0; i < 7; i++) {
+        let checkDate = new Date();
+        checkDate.setDate(checkDate.getDate() - i);
+        let iso = checkDate.toISOString().split('T')[0];
+        let dayEntries = diary.filter(e => e.date === iso);
+        if (dayEntries.length > 0) {
+          activeDaysCount++;
+          dayEntries.forEach(e => {
+            sumKcal += e.kcal;
+            sumProt += e.prot;
+            sumCarb += e.carb;
+            sumFat += e.fat;
+          });
+        }
+      }
+
+      const divisor = activeDaysCount > 0 ? activeDaysCount : 1;
+      document.getElementById('stat-avg-kcal').innerText = Math.round(sumKcal / divisor) + ' kcal';
+      document.getElementById('stat-avg-prot').innerText = Math.round(sumProt / divisor) + 'g';
+      document.getElementById('stat-avg-carb').innerText = Math.round(sumCarb / divisor) + 'g';
+      document.getElementById('stat-avg-fat').innerText = Math.round(sumFat / divisor) + 'g';
+
+      document.getElementById('stat-total-pantry').innerText = pantry.length;
+      document.getElementById('stat-total-entries').innerText = diary.length;
+    }
+
     function openSettingsModal() {
       document.getElementById('setting-dark-mode').checked = settings.darkMode;
       document.getElementById('setting-show-icons').checked = settings.showIcons !== false;
@@ -698,9 +786,7 @@
         freqHeader.innerText = `Frequent for ${activeMeal}`;
         list.appendChild(freqHeader);
 
-        frequentItems.forEach(item => {
-          list.appendChild(createPickerRow(item));
-        });
+        frequentItems.forEach(item => { list.appendChild(createPickerRow(item)); });
 
         const sep = document.createElement('hr');
         sep.style.cssText = 'border: none; border-top: 1px solid var(--border); margin: 12px 0;';
@@ -712,9 +798,7 @@
         list.appendChild(allHeader);
       }
 
-      otherItems.forEach(item => {
-        list.appendChild(createPickerRow(item));
-      });
+      otherItems.forEach(item => { list.appendChild(createPickerRow(item)); });
 
       if (frequentItems.length === 0 && otherItems.length === 0) {
         list.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px; text-align:center;">No ingredients found.</div>`;
@@ -834,11 +918,8 @@
       document.getElementById('ing-fat').value = prefill.fat !== undefined ? prefill.fat : '';
       
       const delBtn = document.getElementById('btn-delete-ing');
-      if (prefill.id) {
-        delBtn.style.display = 'flex';
-      } else {
-        delBtn.style.display = 'none';
-      }
+      if (prefill.id) delBtn.style.display = 'flex';
+      else delBtn.style.display = 'none';
 
       document.getElementById('modal-new-ing').classList.add('open');
     }
@@ -868,25 +949,10 @@
       if (editId) {
         const idx = pantry.findIndex(i => i.id === editId);
         if (idx !== -1) {
-          pantry[idx].name = name;
-          pantry[idx].icon = icon;
-          pantry[idx].barcode = barcode;
-          pantry[idx].kcal = kcal;
-          pantry[idx].prot = prot;
-          pantry[idx].carb = carb;
-          pantry[idx].fat = fat;
+          pantry[idx] = { id: editId, name, icon, barcode, kcal, prot, carb, fat };
         }
       } else {
-        const newIng = {
-          id: Date.now().toString(),
-          name: name,
-          icon: icon,
-          barcode: barcode,
-          kcal: kcal,
-          prot: prot,
-          carb: carb,
-          fat: fat
-        };
+        const newIng = { id: Date.now().toString(), name, icon, barcode, kcal, prot, carb, fat };
         pantry.unshift(newIng);
         if (scannerTarget === 'meal') {
           selectedIngredient = newIng;
