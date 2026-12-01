@@ -102,6 +102,11 @@
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
+    /* Controlli Filtri e View Mode nella dispensa */
+    .pantry-controls { display: flex; gap: 8px; margin-bottom: 14px; }
+    .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
+    .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
+
     /* Statistiche specifiche */
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
@@ -240,11 +245,25 @@
       </div>
     </div>
     <div class="container">
-      <p class="page-sub" style="margin-top: 4px;">Pantry repository (per 100g)</p>
-      <div class="input-group">
-        <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
+      <div class="pantry-controls" style="margin-top: 4px;">
+        <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')">All Ingredients</div>
+        <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')">Group by Meal</div>
       </div>
-      <div class="card" id="pantry-list-card" style="padding: 6px 16px;"></div>
+
+      <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
+        <div class="input-group" style="flex: 1; margin-bottom: 0;">
+          <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
+        </div>
+        <div class="input-group" style="width: 140px; margin-bottom: 0;">
+          <select id="pantry-sort" class="input-field" style="padding: 14px 10px;" onchange="renderPantry()">
+            <option value="name">Sort: A-Z</option>
+            <option value="kcal">Sort: Kcal</option>
+            <option value="date">Sort: Added</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="pantry-content-container"></div>
     </div>
   </div>
 
@@ -495,6 +514,7 @@
 
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
+    let pantryViewMode = 'all'; // 'all' o 'meals'
 
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
@@ -577,8 +597,7 @@
       const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
       
-      // Formatta la data selezionata come titolo principale (es. "12 Jun 2026" o simili)
-      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()].substring(0,3)} ${currentDateObj.getFullYear()}`;
+      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()]} ${currentDateObj.getFullYear()}`;
 
       for (let i = 0; i < 7; i++) {
         let d = new Date(monday);
@@ -658,6 +677,105 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    function setPantryView(mode) {
+      pantryViewMode = mode;
+      document.getElementById('pantry-tab-all').className = 'pantry-tab-btn' + (mode === 'all' ? ' active' : '');
+      document.getElementById('pantry-tab-meals').className = 'pantry-tab-btn' + (mode === 'meals' ? ' active' : '');
+      renderPantry();
+    }
+
+    function sortItems(arr, sortBy) {
+      return arr.sort((a, b) => {
+        if (sortBy === 'name') {
+          return a.name.localeCompare(b.name);
+        } else if (sortBy === 'kcal') {
+          return b.kcal - a.kcal; // dal più calorico
+        } else if (sortBy === 'date') {
+          return parseInt(b.id) - parseInt(a.id); // più recente prima
+        }
+        return 0;
+      });
+    }
+
+    function renderPantry() {
+      const q = (document.getElementById('pantry-search').value || '').toLowerCase();
+      const sortBy = document.getElementById('pantry-sort').value;
+      const container = document.getElementById('pantry-content-container');
+      container.innerHTML = '';
+
+      let filtered = pantry.filter(i => i.name.toLowerCase().includes(q));
+
+      if (pantryViewMode === 'all') {
+        const sorted = sortItems([...filtered], sortBy);
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.padding = '6px 16px';
+
+        if (sorted.length === 0) {
+          card.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px; text-align:center;">No ingredients found.</div>`;
+        } else {
+          sorted.forEach(item => {
+            card.appendChild(createPantryRowElement(item));
+          });
+        }
+        container.appendChild(card);
+
+      } else {
+        // Visualizzazione divisa per pasto
+        const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+        
+        // Mappatura pasto -> ingredienti utilizzati in quel pasto nello storico
+        const mealToIngredientsMap = { Breakfast: [], Lunch: [], Dinner: [], Snack: [] };
+        
+        meals.forEach(meal => {
+          const namesInMeal = [...new Set(diary.filter(e => e.meal === meal).map(e => e.name))];
+          let matched = pantry.filter(i => namesInMeal.includes(i.name) && i.name.toLowerCase().includes(q));
+          mealToIngredientsMap[meal] = sortItems([...matched], sortBy);
+        });
+
+        meals.forEach(meal => {
+          const items = mealToIngredientsMap[meal];
+          const card = document.createElement('div');
+          card.className = 'card';
+          
+          let rowsHtml = '';
+          if (items.length === 0) {
+            rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">No ingredients logged for ${meal}</div>`;
+          } else {
+            items.forEach(item => {
+              // Creiamo un contenitore temporaneo per estrarre l'HTML della riga
+              const tempDiv = document.createElement('div');
+              tempDiv.appendChild(createPantryRowElement(item));
+              rowsHtml += tempDiv.innerHTML;
+            });
+          }
+
+          card.innerHTML = `
+            <div style="font-size: 17px; font-weight: 700; color: var(--text); margin-bottom: 10px;">${meal}</div>
+            ${rowsHtml}
+          `;
+          container.appendChild(card);
+        });
+      }
+    }
+
+    function createPantryRowElement(item) {
+      const div = document.createElement('div');
+      div.className = 'pantry-item';
+      div.innerHTML = `
+        <div style="display:flex; align-items:center; flex:1;">
+          <div class="food-icon">${item.icon || '🌿'}</div>
+          <div>
+            <div class="food-name" style="color:var(--text);">${item.name}</div>
+            <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
+          </div>
+        </div>
+        <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
+      `;
+      div.onclick = () => openEditIngredientModal(item);
+      return div;
     }
 
     function renderStats() {
@@ -871,33 +989,6 @@
       diary = diary.filter(e => e.id !== id);
       persist();
       renderDiary();
-    }
-
-    function renderPantry() {
-      const q = (document.getElementById('pantry-search').value || '').toLowerCase();
-      const filtered = pantry.filter(i => i.name.toLowerCase().includes(q));
-      const box = document.getElementById('pantry-list-card');
-      box.innerHTML = '';
-      if (filtered.length === 0) {
-        box.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px;">No ingredients found.</div>`;
-        return;
-      }
-      filtered.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'pantry-item';
-        div.innerHTML = `
-          <div style="display:flex; align-items:center; flex:1;">
-            <div class="food-icon">${item.icon || '🌿'}</div>
-            <div>
-              <div class="food-name" style="color:var(--text);">${item.name}</div>
-              <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
-            </div>
-          </div>
-          <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
-        `;
-        div.onclick = () => openEditIngredientModal(item);
-        box.appendChild(div);
-      });
     }
 
     function openNewIngredientModal(prefill = {}) {
