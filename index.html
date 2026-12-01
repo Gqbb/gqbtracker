@@ -58,7 +58,7 @@
 
     body { padding-bottom: 110px; }
 
-    .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 10px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 12px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
     .header-center { text-align: center; flex: 1; }
     .header-title { font-size: 18px; font-weight: 700; margin: 0; color: var(--text); }
     .header-subtitle { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
@@ -187,7 +187,7 @@
 
   <!-- VIEW 1: DIARY -->
   <div id="view-diary" class="view active">
-    <div class="header" style="justify-content: flex-end; gap: 8px;">
+    <div class="header">
       <div style="width: 38px;"></div>
       <div class="header-center">
         <h1 class="header-title">Daily Plate</h1>
@@ -235,17 +235,22 @@
 
   <!-- VIEW 2: INGREDIENTS (PANTRY) -->
   <div id="view-ingredients" class="view">
-    <div class="header" style="justify-content: flex-end; gap: 8px;">
-      <button class="circle-btn" onclick="startScannerForPantry()" title="Scan Barcode">
-        <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
-      </button>
-      <button class="circle-btn" onclick="openNewIngredientModal()" title="Add Manually">
-        <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-      </button>
+    <div class="header">
+      <div style="width: 38px;"></div>
+      <div class="header-center">
+        <h1 class="header-title">Ingredients</h1>
+      </div>
+      <div style="display: flex; gap: 8px;">
+        <button class="circle-btn" onclick="startScannerForPantry()" title="Scan Barcode">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </button>
+        <button class="circle-btn" onclick="openNewIngredientModal()" title="Add Manually">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </button>
+      </div>
     </div>
     <div class="container">
-      <h1 class="page-h1">Ingredients</h1>
-      <p class="page-sub">Pantry repository (per 100g)</p>
+      <p class="page-sub" style="margin-top: 4px;">Pantry repository (per 100g)</p>
       <div class="input-group">
         <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
       </div>
@@ -255,14 +260,15 @@
 
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
-    <div class="header" style="justify-content: space-between; align-items: center; padding: 18px 20px 10px;">
-      <h1 class="page-h1" style="margin: 0; font-size: 24px;">Statistics</h1>
+    <div class="header">
+      <div style="width: 38px;"></div>
+      <div class="header-center">
+        <h1 class="header-title">Statistics</h1>
+      </div>
       <div style="display: flex; gap: 8px;">
-        <!-- Export / Download JSON Backup -->
         <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </button>
-        <!-- Import / Upload JSON Backup -->
         <button class="circle-btn" onclick="document.getElementById('import-file').click()" title="Import JSON Backup">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
         </button>
@@ -335,7 +341,7 @@
   <!-- MODAL: SETTINGS -->
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 18px 0;">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
         <span class="modal-header-title">Settings</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
@@ -377,7 +383,7 @@
   <!-- MODAL: PICK INGREDIENT FROM PANTRY -->
   <div class="modal-backdrop" id="modal-picker">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 18px 0;">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
         <span class="modal-header-title" id="picker-modal-title">Select from Pantry</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
@@ -400,7 +406,7 @@
   <!-- MODAL: GRAMS INPUT -->
   <div class="modal-backdrop" id="modal-grams">
     <div class="modal-sheet" style="padding-top: 30px;">
-      <div class="header" style="padding: 0 0 20px 0;">
+      <div class="header" style="padding: 0 0 20px 0; position: static;">
         <span class="modal-header-title">Log Ingredient</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
@@ -447,7 +453,7 @@
   <!-- MODAL: EDIT / NEW INGREDIENT FORM -->
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 18px 0;">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
         <span class="modal-header-title" id="ing-modal-title">New Ingredient (per 100g)</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
@@ -473,7 +479,7 @@
   <!-- MODAL: SCANNER -->
   <div class="modal-backdrop" id="modal-scanner">
     <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 18px 0;">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
         <span class="modal-header-title">Scan Barcode</span>
         <button class="circle-btn" onclick="stopScanner()">✕</button>
       </div>
