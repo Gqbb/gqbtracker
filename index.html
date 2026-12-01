@@ -56,7 +56,6 @@
       overflow-x: hidden;
     }
 
-    /* CORRETTO: tiene conto della tacca/foro in alto e della gesture bar in basso */
     body { 
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); 
@@ -125,7 +124,7 @@
     .stat-label { color: var(--muted); font-weight: 500; }
     .stat-value { font-weight: 700; color: var(--text); }
 
-    /* Navbar Fluttuante e Rotondeggiata - Adattata al safe-area inferiore */
+    /* Navbar Fluttuante */
     .bottom-nav { 
       position: fixed; 
       bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px))); 
@@ -146,8 +145,18 @@
     .nav-item.active { color: var(--green); }
     .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .view { display: none; }
-    .view.active { display: block; }
+    /* Viste con animazione fluida */
+    .view { 
+      display: none; 
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .view.active { 
+      display: block; 
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 100; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
@@ -552,27 +561,34 @@
 
     let touchStartX = 0;
     let touchEndX = 0;
+    let touchStartY = 0;
+    let touchEndY = 0;
 
     window.addEventListener('touchstart', e => {
       if (document.querySelector('.modal-backdrop.open')) return;
       touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
     }, false);
 
     window.addEventListener('touchend', e => {
       if (document.querySelector('.modal-backdrop.open')) return;
       touchEndX = e.changedTouches[0].screenX;
+      touchEndY = e.changedTouches[0].screenY;
       handleSwipe();
     }, false);
 
     function handleSwipe() {
-      const threshold = 50;
-      if (touchEndX < touchStartX - threshold) {
+      const diffX = touchEndX - touchStartX;
+      const diffY = touchEndY - touchStartY;
+      
+      // Assicura che il movimento sia prevalentemente orizzontale e supera la soglia di 120px
+      if (Math.abs(diffX) > Math.abs(diffY) && Math.abs(diffX) > 120) {
         let currentIndex = tabsOrder.indexOf(currentTab);
-        if (currentIndex < tabsOrder.length - 1) switchTab(tabsOrder[currentIndex + 1]);
-      }
-      if (touchEndX > touchStartX + threshold) {
-        let currentIndex = tabsOrder.indexOf(currentTab);
-        if (currentIndex > 0) switchTab(tabsOrder[currentIndex - 1]);
+        if (diffX < 0 && currentIndex < tabsOrder.length - 1) {
+          switchTab(tabsOrder[currentIndex + 1]);
+        } else if (diffX > 0 && currentIndex > 0) {
+          switchTab(tabsOrder[currentIndex - 1]);
+        }
       }
     }
 
@@ -1097,8 +1113,7 @@
       }
     }
 
-    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-    }
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     function exportBackup() {
       const blob = new Blob([JSON.stringify({ pantry, diary, settings }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
