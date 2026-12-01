@@ -28,7 +28,7 @@
     .header-center { text-align: center; flex: 1; }
     .header-title { font-size: 18px; font-weight: 700; margin: 0; }
     .header-subtitle { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
-    .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
+    .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
     .week-strip { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0 18px; }
     .day-pill { flex: 1; background: #F1F1F3; border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; }
@@ -74,6 +74,7 @@
     .input-field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--bg); }
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
+    .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding: 4px 0; }
   </style>
 </head>
 <body>
@@ -81,10 +82,12 @@
   <!-- VIEW 1: DIARY (MAIN) -->
   <div id="view-diary" class="view active">
     <div class="header">
+      <button class="circle-btn" onclick="openSettingsModal()" title="Settings">⚙️</button>
       <div class="header-center">
         <h1 class="header-title">Daily Plate</h1>
         <p class="header-subtitle" id="current-date-label">Today</p>
       </div>
+      <div style="width: 38px;"></div> <!-- Spacer per centrare perfettamente il titolo -->
     </div>
 
     <div class="container">
@@ -95,7 +98,7 @@
           <span class="kcal-big" id="tot-kcal">0</span>
           <span class="kcal-label">kcal today</span>
         </div>
-        <div class="macro-grid">
+        <div class="macro-grid" id="macro-grid-container">
           <div class="macro-box">
             <span class="macro-name">Protein</span>
             <span class="macro-val" id="tot-prot">0g</span>
@@ -163,7 +166,30 @@
     </div>
   </div>
 
-  <!-- MODAL: MEAL DETAILS (Clicking Breakfast/Lunch/Dinner/Snack) -->
+  <!-- MODAL: SETTINGS (TARGETS & TOGGLES) -->
+  <div class="modal-backdrop" id="modal-settings">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 16px 0;">
+        <span class="modal-title" style="font-size: 20px; font-weight: 800;">Settings & Targets</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+
+      <div class="toggle-row">
+        <span style="font-size: 15px; font-weight: 600;">Show Macro Goals/Targets</span>
+        <input type="checkbox" id="setting-show-targets" style="width: 22px; height: 22px; accent-color: var(--green);" onchange="toggleMacroDisplay()" />
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 16px 0;" />
+
+      <div class="input-group"><label>Protein Target (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
+      <div class="input-group"><label>Carbs Target (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
+      <div class="input-group"><label>Fat Target (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
+
+      <button class="btn-primary" onclick="saveSettings()">Save Settings</button>
+    </div>
+  </div>
+
+  <!-- MODAL: MEAL DETAILS -->
   <div class="modal-backdrop" id="modal-meal-detail">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 16px 0;">
@@ -253,16 +279,18 @@
 
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let targets = { prot: 140, carb: 200, fat: 65 };
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { showTargets: true, prot: 140, carb: 200, fat: 65 };
+    
     let selectedDate = new Date().toISOString().split('T')[0];
     let activeMeal = 'Breakfast';
     let selectedIngredient = null;
-    let scannerTarget = 'pantry'; // 'pantry' or 'meal'
+    let scannerTarget = 'pantry';
     let html5QrCode = null;
 
     function persist() {
       localStorage.setItem('dp_pantry', JSON.stringify(pantry));
       localStorage.setItem('dp_diary', JSON.stringify(diary));
+      localStorage.setItem('dp_settings', JSON.stringify(settings));
     }
 
     function switchTab(tab) {
@@ -305,6 +333,22 @@
       document.getElementById('tot-carb').innerText = Math.round(totC) + 'g';
       document.getElementById('tot-fat').innerText = Math.round(totF) + 'g';
 
+      // Mostra o nascondi i target in base alle impostazioni
+      const gridContainer = document.getElementById('macro-grid-container');
+      if (settings.showTargets) {
+        gridContainer.style.display = 'grid';
+        const updateTarget = (elId, cur, tgt) => {
+          const el = document.getElementById(elId);
+          el.innerText = (cur >= tgt ? '✓ ' : '↘ ') + tgt + 'g';
+          el.className = 'macro-target' + (cur >= tgt ? ' ok' : '');
+        };
+        updateTarget('target-prot', totP, settings.prot);
+        updateTarget('target-carb', totC, settings.carb);
+        updateTarget('target-fat', totF, settings.fat);
+      } else {
+        gridContainer.style.display = 'none';
+      }
+
       const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
       const container = document.getElementById('meals-list-container');
       container.innerHTML = '';
@@ -325,6 +369,30 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    function openSettingsModal() {
+      document.getElementById('setting-show-targets').checked = settings.showTargets;
+      document.getElementById('t-prot').value = settings.prot;
+      document.getElementById('t-carb').value = settings.carb;
+      document.getElementById('t-fat').value = settings.fat;
+      document.getElementById('modal-settings').classList.add('open');
+    }
+
+    function toggleMacroDisplay() {
+      settings.showTargets = document.getElementById('setting-show-targets').checked;
+      persist();
+      renderDiary();
+    }
+
+    function saveSettings() {
+      settings.showTargets = document.getElementById('setting-show-targets').checked;
+      settings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
+      settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
+      settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
+      persist();
+      closeModals();
+      renderDiary();
     }
 
     function openMealDetail(meal) {
@@ -542,7 +610,7 @@
 
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, diary }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ pantry, diary, settings }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
@@ -552,7 +620,7 @@
       reader.onload = (ev) => {
         try {
           const d = JSON.parse(ev.target.result);
-          if (d.pantry) pantry = d.pantry; if (d.diary) diary = d.diary;
+          if (d.pantry) pantry = d.pantry; if (d.diary) diary = d.diary; if (d.settings) settings = d.settings;
           persist(); renderDiary(); alert('Restored!');
         } catch { alert('Invalid file'); }
       };
