@@ -180,15 +180,15 @@
 
   <!-- VIEW 1: DIARY -->
   <div id="view-diary" class="view active">
-    <div class="header">
-      <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
+    <div class="header" style="justify-content: flex-end; gap: 8px;">
+      <div style="width: 38px;"></div>
       <div class="header-center">
         <h1 class="header-title">Daily Plate</h1>
         <p class="header-subtitle" id="current-date-label">Today</p>
       </div>
-      <div style="width: 38px;"></div>
+      <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+      </button>
     </div>
 
     <div class="container">
@@ -433,6 +433,15 @@
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
 
+    // Gestione chiusura al click fuori dal menu/modale
+    document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+      backdrop.addEventListener('click', (e) => {
+        if (e.target === backdrop) {
+          closeModals();
+        }
+      });
+    });
+
     function applyTheme() {
       if (settings.darkMode) {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -648,9 +657,7 @@
       const list = document.getElementById('picker-list');
       list.innerHTML = '';
 
-      // Trova gli ingredienti tipici/frequenti per questo pasto basandosi sullo storico del diario
       const mealEntries = diary.filter(e => e.meal === activeMeal);
-      // Conta le frequenze e mantieni l'ordine dal più usato
       const counts = {};
       mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
       const frequentNames = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
@@ -709,11 +716,9 @@
       document.getElementById('grams-preview-icon').innerText = selectedIngredient.icon || '🌿';
       document.getElementById('grams-food-base-meta').innerText = `Per 100g: ${Math.round(selectedIngredient.kcal)} kcal · ${selectedIngredient.prot}p · ${selectedIngredient.carb}c · ${selectedIngredient.fat}f`;
       
-      // Cerca l'ultima grammatura usata per questo ingrediente specifico
       let lastGrams = 100;
       const matchingEntries = diary.filter(e => e.name === selectedIngredient.name);
       if (matchingEntries.length > 0) {
-        // Prendi l'ultima voce aggiunta in ordine temporale
         const lastEntry = matchingEntries[matchingEntries.length - 1];
         lastGrams = lastEntry.grams;
       }
