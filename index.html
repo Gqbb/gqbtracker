@@ -84,9 +84,7 @@
     .btn-secondary { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
     .btn-danger { width: 100%; background: var(--card); color: var(--red); border: 1px solid var(--red); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
     
-    .meal-card-clickable { cursor: pointer; transition: transform 0.1s ease; }
-    .meal-card-clickable:active { transform: scale(0.98); }
-    .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .meal-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; }
     .meal-title { font-size: 17px; font-weight: 700; color: var(--text); }
     .meal-kcal { font-size: 14px; font-weight: 700; color: var(--green); }
     
@@ -241,23 +239,11 @@
     </div>
   </div>
 
-  <!-- MODAL: MEAL DETAILS -->
-  <div class="modal-backdrop" id="modal-meal-detail">
-    <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title" id="meal-detail-title" style="font-size: 20px; font-weight: 800;">Breakfast</span>
-        <button class="circle-btn" onclick="closeModals()">✕</button>
-      </div>
-      <div id="meal-detail-items" style="margin-bottom: 16px;"></div>
-      <button class="btn-primary" onclick="openPantryPickerForCurrentMeal()">+ Add Ingredient</button>
-    </div>
-  </div>
-
   <!-- MODAL: PICK INGREDIENT FROM PANTRY -->
   <div class="modal-backdrop" id="modal-picker">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 16px 0;">
-        <span class="modal-title">Select from Pantry</span>
+        <span class="modal-title" id="picker-modal-title">Select from Pantry</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="input-group">
@@ -434,14 +420,32 @@
         const mealKcal = mealEntries.reduce((s, e) => s + e.kcal, 0);
 
         const card = document.createElement('div');
-        card.className = 'card meal-card-clickable';
-        card.onclick = () => openMealDetail(meal);
+        card.className = 'card';
+        
+        let rowsHtml = '';
+        if (mealEntries.length === 0) {
+          rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">No ingredients logged</div>`;
+        } else {
+          mealEntries.forEach(item => {
+            rowsHtml += `
+              <div class="food-row">
+                <div class="food-icon">${item.icon || '🌿'}</div>
+                <div class="food-info">
+                  <div class="food-name">${item.name} (${item.grams}g)</div>
+                  <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
+                </div>
+                <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
+              </div>
+            `;
+          });
+        }
+
         card.innerHTML = `
-          <div class="meal-header">
+          <div class="meal-card-header" onclick="openPantryPickerForMeal('${meal}')">
             <span class="meal-title">${meal}</span>
-            <span class="meal-kcal">${Math.round(mealKcal)} kcal ›</span>
+            <span class="meal-kcal">${Math.round(mealKcal)} kcal +</span>
           </div>
-          <div style="font-size: 13px; color: var(--muted);">${mealEntries.length} ingredients logged</div>
+          ${rowsHtml}
         `;
         container.appendChild(card);
       });
@@ -480,46 +484,9 @@
       renderDiary();
     }
 
-    function openMealDetail(meal) {
+    function openPantryPickerForMeal(meal) {
       activeMeal = meal;
-      document.getElementById('meal-detail-title').innerText = meal;
-      renderMealDetailItems();
-      document.getElementById('modal-meal-detail').classList.add('open');
-    }
-
-    function renderMealDetailItems() {
-      const entries = diary.filter(e => e.date === selectedDate && e.meal === activeMeal);
-      const container = document.getElementById('meal-detail-items');
-      container.innerHTML = '';
-
-      if (entries.length === 0) {
-        container.innerHTML = `<div style="color:var(--muted); font-size:14px; padding: 10px 0;">No ingredients in ${activeMeal} yet.</div>`;
-        return;
-      }
-
-      entries.forEach(item => {
-        container.innerHTML += `
-          <div class="food-row">
-            <div class="food-icon">${item.icon || '🌿'}</div>
-            <div class="food-info">
-              <div class="food-name">${item.name} (${item.grams}g)</div>
-              <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
-            </div>
-            <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
-          </div>
-        `;
-      });
-    }
-
-    function deleteEntry(id) {
-      diary = diary.filter(e => e.id !== id);
-      persist();
-      renderMealDetailItems();
-      renderDiary();
-    }
-
-    function openPantryPickerForCurrentMeal() {
-      closeModals();
+      document.getElementById('picker-modal-title').innerText = `Add to ${meal}`;
       document.getElementById('picker-search').value = '';
       renderPickerList();
       document.getElementById('modal-picker').classList.add('open');
@@ -575,7 +542,12 @@
       persist();
       closeModals();
       renderDiary();
-      openMealDetail(activeMeal);
+    }
+
+    function deleteEntry(id) {
+      diary = diary.filter(e => e.id !== id);
+      persist();
+      renderDiary();
     }
 
     function renderPantry() {
@@ -641,7 +613,6 @@
       const barcode = document.getElementById('ing-barcode').value.trim();
 
       if (editId) {
-        // Modifica esistente
         const idx = pantry.findIndex(i => i.id === editId);
         if (idx !== -1) {
           pantry[idx].name = name;
@@ -652,7 +623,6 @@
           pantry[idx].fat = fat;
         }
       } else {
-        // Nuovo inserimento
         const newIng = {
           id: Date.now().toString(),
           name: name,
@@ -673,6 +643,7 @@
       persist();
       closeModals();
       renderPantry();
+      renderDiary();
     }
 
     function deleteCurrentIngredient() {
