@@ -102,7 +102,7 @@
     .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
-    /* Controlli Filtri e View Mode nella dispensa */
+    /* Controlli View Mode nella dispensa */
     .pantry-controls { display: flex; gap: 8px; margin-bottom: 14px; }
     .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
     .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
@@ -250,17 +250,8 @@
         <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')">Group by Meal</div>
       </div>
 
-      <div style="display: flex; gap: 8px; margin-bottom: 12px; align-items: center;">
-        <div class="input-group" style="flex: 1; margin-bottom: 0;">
-          <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
-        </div>
-        <div class="input-group" style="width: 140px; margin-bottom: 0;">
-          <select id="pantry-sort" class="input-field" style="padding: 14px 10px;" onchange="renderPantry()">
-            <option value="name">Sort: A-Z</option>
-            <option value="kcal">Sort: Kcal</option>
-            <option value="date">Sort: Added</option>
-          </select>
-        </div>
+      <div class="input-group" style="margin-bottom: 14px;">
+        <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
       </div>
 
       <div id="pantry-content-container"></div>
@@ -514,7 +505,7 @@
 
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
-    let pantryViewMode = 'all'; // 'all' o 'meals'
+    let pantryViewMode = 'all';
 
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
@@ -686,66 +677,42 @@
       renderPantry();
     }
 
-    function sortItems(arr, sortBy) {
-      return arr.sort((a, b) => {
-        if (sortBy === 'name') {
-          return a.name.localeCompare(b.name);
-        } else if (sortBy === 'kcal') {
-          return b.kcal - a.kcal; // dal più calorico
-        } else if (sortBy === 'date') {
-          return parseInt(b.id) - parseInt(a.id); // più recente prima
-        }
-        return 0;
-      });
-    }
-
     function renderPantry() {
       const q = (document.getElementById('pantry-search').value || '').toLowerCase();
-      const sortBy = document.getElementById('pantry-sort').value;
       const container = document.getElementById('pantry-content-container');
       container.innerHTML = '';
 
       let filtered = pantry.filter(i => i.name.toLowerCase().includes(q));
 
       if (pantryViewMode === 'all') {
-        const sorted = sortItems([...filtered], sortBy);
         const card = document.createElement('div');
         card.className = 'card';
         card.style.padding = '6px 16px';
 
-        if (sorted.length === 0) {
+        if (filtered.length === 0) {
           card.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px; text-align:center;">No ingredients found.</div>`;
         } else {
-          sorted.forEach(item => {
+          filtered.forEach(item => {
             card.appendChild(createPantryRowElement(item));
           });
         }
         container.appendChild(card);
 
       } else {
-        // Visualizzazione divisa per pasto
         const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
-        
-        // Mappatura pasto -> ingredienti utilizzati in quel pasto nello storico
-        const mealToIngredientsMap = { Breakfast: [], Lunch: [], Dinner: [], Snack: [] };
         
         meals.forEach(meal => {
           const namesInMeal = [...new Set(diary.filter(e => e.meal === meal).map(e => e.name))];
           let matched = pantry.filter(i => namesInMeal.includes(i.name) && i.name.toLowerCase().includes(q));
-          mealToIngredientsMap[meal] = sortItems([...matched], sortBy);
-        });
-
-        meals.forEach(meal => {
-          const items = mealToIngredientsMap[meal];
+          
           const card = document.createElement('div');
           card.className = 'card';
           
           let rowsHtml = '';
-          if (items.length === 0) {
+          if (matched.length === 0) {
             rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">No ingredients logged for ${meal}</div>`;
           } else {
-            items.forEach(item => {
-              // Creiamo un contenitore temporaneo per estrarre l'HTML della riga
+            matched.forEach(item => {
               const tempDiv = document.createElement('div');
               tempDiv.appendChild(createPantryRowElement(item));
               rowsHtml += tempDiv.innerHTML;
