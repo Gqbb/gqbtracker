@@ -1,6 +1,6 @@
 {
-  "name": "Mio Food Tracker",
-  "short_name": "FoodTracker",
+  "name": "GqbTracker",
+  "short_name": "GqbT",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
