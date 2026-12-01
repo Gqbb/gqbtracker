@@ -182,7 +182,7 @@
   <div id="view-diary" class="view active">
     <div class="header">
       <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
       </button>
       <div class="header-center">
         <h1 class="header-title">Daily Plate</h1>
@@ -647,29 +647,78 @@
       const q = (document.getElementById('picker-search').value || '').toLowerCase();
       const list = document.getElementById('picker-list');
       list.innerHTML = '';
-      pantry.filter(i => i.name.toLowerCase().includes(q)).forEach(item => {
-        const row = document.createElement('div');
-        row.className = 'pantry-item';
-        row.innerHTML = `
-          <div style="display:flex; align-items:center;">
-            <div class="food-icon">${item.icon || '🌿'}</div>
-            <div>
-              <div class="food-name" style="color:var(--text);">${item.name}</div>
-              <div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div>
-            </div>
-          </div>
-          <span style="color:var(--green); font-weight:700;">+</span>
-        `;
-        row.onclick = () => { closeModals(); selectedIngredient = item; openGramsModal(); };
-        list.appendChild(row);
+
+      // Trova gli ingredienti tipici/frequenti per questo pasto basandosi sullo storico del diario
+      const mealEntries = diary.filter(e => e.meal === activeMeal);
+      // Conta le frequenze e mantieni l'ordine dal più usato
+      const counts = {};
+      mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
+      const frequentNames = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      
+      const frequentItems = pantry.filter(i => frequentNames.includes(i.name) && i.name.toLowerCase().includes(q));
+      const otherItems = pantry.filter(i => !frequentNames.includes(i.name) && i.name.toLowerCase().includes(q));
+
+      if (frequentItems.length > 0 && !q) {
+        const freqHeader = document.createElement('div');
+        freqHeader.style.cssText = 'font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;';
+        freqHeader.innerText = `Frequent for ${activeMeal}`;
+        list.appendChild(freqHeader);
+
+        frequentItems.forEach(item => {
+          list.appendChild(createPickerRow(item));
+        });
+
+        const sep = document.createElement('hr');
+        sep.style.cssText = 'border: none; border-top: 1px solid var(--border); margin: 12px 0;';
+        list.appendChild(sep);
+
+        const allHeader = document.createElement('div');
+        allHeader.style.cssText = 'font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 6px; letter-spacing: 0.5px;';
+        allHeader.innerText = 'All Ingredients';
+        list.appendChild(allHeader);
+      }
+
+      otherItems.forEach(item => {
+        list.appendChild(createPickerRow(item));
       });
+
+      if (frequentItems.length === 0 && otherItems.length === 0) {
+        list.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px; text-align:center;">No ingredients found.</div>`;
+      }
+    }
+
+    function createPickerRow(item) {
+      const row = document.createElement('div');
+      row.className = 'pantry-item';
+      row.innerHTML = `
+        <div style="display:flex; align-items:center;">
+          <div class="food-icon">${item.icon || '🌿'}</div>
+          <div>
+            <div class="food-name" style="color:var(--text);">${item.name}</div>
+            <div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div>
+          </div>
+        </div>
+        <span style="color:var(--green); font-weight:700;">+</span>
+      `;
+      row.onclick = () => { closeModals(); selectedIngredient = item; openGramsModal(); };
+      return row;
     }
 
     function openGramsModal() {
       document.getElementById('grams-food-name').innerText = selectedIngredient.name;
       document.getElementById('grams-preview-icon').innerText = selectedIngredient.icon || '🌿';
       document.getElementById('grams-food-base-meta').innerText = `Per 100g: ${Math.round(selectedIngredient.kcal)} kcal · ${selectedIngredient.prot}p · ${selectedIngredient.carb}c · ${selectedIngredient.fat}f`;
-      document.getElementById('input-grams').value = 100;
+      
+      // Cerca l'ultima grammatura usata per questo ingrediente specifico
+      let lastGrams = 100;
+      const matchingEntries = diary.filter(e => e.name === selectedIngredient.name);
+      if (matchingEntries.length > 0) {
+        // Prendi l'ultima voce aggiunta in ordine temporale
+        const lastEntry = matchingEntries[matchingEntries.length - 1];
+        lastGrams = lastEntry.grams;
+      }
+
+      document.getElementById('input-grams').value = lastGrams;
       updateGramsPreview();
       document.getElementById('modal-grams').classList.add('open');
     }
