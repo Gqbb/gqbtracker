@@ -212,8 +212,9 @@
 
   <!-- VIEW 2: INGREDIENTS (PANTRY) -->
   <div id="view-ingredients" class="view">
-    <div class="header" style="justify-content: flex-end;">
-      <button class="circle-btn" onclick="openNewIngredientModal()">+</button>
+    <div class="header" style="justify-content: flex-end; gap: 8px;">
+      <button class="circle-btn" onclick="startScannerForPantry()" title="Scan Barcode">📷</button>
+      <button class="circle-btn" onclick="openNewIngredientModal()" title="Add Manually">+</button>
     </div>
     <div class="container">
       <h1 class="page-h1">Ingredients</h1>
@@ -222,9 +223,6 @@
         <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
       </div>
       <div class="card" id="pantry-list-card" style="padding: 6px 16px;"></div>
-      <button class="btn-primary" onclick="startScannerForPantry()">
-        <span>📷</span> Scan & Add New Ingredient
-      </button>
     </div>
   </div>
 
