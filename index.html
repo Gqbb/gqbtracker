@@ -6,10 +6,8 @@
   <meta name="theme-color" content="#147D44" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <title>Daily Plate</title>
   <link rel="manifest" href="./manifest.json" />
-  <!-- Libreria leggera per scanner barcode via fotocamera -->
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
   <style>
     :root {
@@ -24,529 +22,74 @@
       --red: #D9383A;
       --shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
-    }
-
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      padding-bottom: 110px;
-      user-select: none;
-    }
-
-    /* Header */
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 18px 20px 10px;
-      background: var(--bg);
-      position: sticky;
-      top: 0;
-      z-index: 10;
-    }
-
-    .header-center {
-      text-align: center;
-      flex: 1;
-      margin-left: 36px;
-    }
-
-    .header-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .header-subtitle {
-      font-size: 13px;
-      color: var(--muted);
-      margin: 2px 0 0;
-    }
-
-    .circle-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      color: var(--text);
-      box-shadow: var(--shadow);
-      cursor: pointer;
-    }
-
-    .container {
-      padding: 0 18px;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    /* Week Strip */
-    .week-strip {
-      display: flex;
-      justify-content: space-between;
-      gap: 6px;
-      margin: 10px 0 18px;
-    }
-
-    .day-pill {
-      flex: 1;
-      background: #F1F1F3;
-      border-radius: 14px;
-      padding: 10px 4px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .day-pill.active {
-      background: var(--green);
-      color: #FFFFFF;
-      box-shadow: 0 4px 12px rgba(20, 125, 68, 0.25);
-    }
-
-    .day-letter {
-      font-size: 11px;
-      font-weight: 600;
-      opacity: 0.7;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .day-num {
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    /* Cards */
-    .card {
-      background: var(--card);
-      border-radius: 20px;
-      padding: 18px;
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      margin-bottom: 16px;
-    }
-
-    /* Summary Box */
-    .kcal-hero {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .kcal-big {
-      font-size: 46px;
-      font-weight: 800;
-      letter-spacing: -1.5px;
-      line-height: 1;
-    }
-
-    .kcal-label {
-      font-size: 15px;
-      color: var(--muted);
-      font-weight: 500;
-    }
-
-    .macro-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .macro-box {
-      background: var(--bg);
-      border: 1px solid #EFEFF1;
-      border-radius: 16px;
-      padding: 12px;
-    }
-
-    .macro-name {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-      display: block;
-    }
-
-    .macro-val {
-      font-size: 20px;
-      font-weight: 700;
-      display: block;
-      margin-bottom: 4px;
-    }
-
-    .macro-target {
-      font-size: 12px;
-      color: var(--red);
-      font-weight: 600;
-    }
-
-    .macro-target.ok {
-      color: var(--green);
-    }
-
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      background: var(--green);
-      color: white;
-      border: none;
-      border-radius: 14px;
-      padding: 15px;
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      margin-bottom: 10px;
-      box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2);
-    }
-
-    .btn-secondary {
-      width: 100%;
-      background: var(--card);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 15px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      cursor: pointer;
-      margin-bottom: 18px;
-    }
-
-    /* Meal Sections */
-    .meal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    .meal-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    .meal-kcal {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--green);
-    }
-
-    .food-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 10px 0;
-      border-top: 1px solid #F3F3F5;
-    }
-
-    .food-row:first-of-type {
-      border-top: none;
-      padding-top: 0;
-    }
-
-    .food-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: #F4F4F6;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-right: 12px;
-      flex-shrink: 0;
-    }
-
-    .food-info {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .food-name {
-      font-size: 15px;
-      font-weight: 600;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .food-meta {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 3px;
-    }
-
-    .delete-x {
-      color: var(--muted);
-      font-size: 18px;
-      padding: 6px 10px;
-      cursor: pointer;
-    }
-
-    /* Pantry List */
-    .page-h1 {
-      font-size: 28px;
-      font-weight: 800;
-      margin: 10px 0 4px;
-    }
-
-    .page-sub {
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 16px;
-    }
-
-    .pantry-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 14px 0;
-      border-bottom: 1px solid #F1F1F3;
-      cursor: pointer;
-    }
-
-    .pantry-item:last-child {
-      border-bottom: none;
-    }
-
-    .pantry-kcal {
-      text-align: right;
-      margin-left: 10px;
-    }
-
-    .pantry-kcal strong {
-      font-size: 17px;
-      display: block;
-    }
-
-    .pantry-kcal span {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* Stats Chart */
-    .chart-bars {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      height: 150px;
-      padding-top: 20px;
-      gap: 10px;
-    }
-
-    .bar-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      height: 100%;
-      justify-content: flex-end;
-    }
-
-    .bar-fill {
-      width: 100%;
-      background: #848489;
-      border-radius: 8px 8px 2px 2px;
-      min-height: 4px;
-      transition: height 0.3s ease;
-    }
-
-    .bar-fill.today {
-      background: var(--green);
-    }
-
-    .bar-day {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 8px;
-    }
-
-    .stats-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    /* Bottom Floating Nav */
-    .bottom-nav-wrapper {
-      position: fixed;
-      bottom: 18px;
-      left: 0;
-      right: 0;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      padding: 0 18px;
-      z-index: 50;
-      pointer-events: none;
-    }
-
-    .nav-pill {
-      pointer-events: auto;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(10px);
-      border: 1px solid var(--border);
-      border-radius: 40px;
-      padding: 6px;
-      display: flex;
-      gap: 4px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 20px;
-      border-radius: 30px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text);
-      cursor: pointer;
-      gap: 3px;
-    }
-
-    .nav-item.active {
-      background: #E6E6E8;
-      color: var(--green);
-    }
-
-    .cam-fab {
-      pointer-events: auto;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 1px solid var(--border);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--green);
-      cursor: pointer;
-      flex-shrink: 0;
-    }
-
-    /* Views */
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); padding-bottom: 90px; user-select: none; }
+    .header { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px 10px; background: var(--bg); position: sticky; top: 0; z-index: 10; }
+    .header-center { text-align: center; flex: 1; }
+    .header-title { font-size: 18px; font-weight: 700; margin: 0; }
+    .header-subtitle { font-size: 13px; color: var(--muted); margin: 2px 0 0; }
+    .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; }
+    .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
+    .week-strip { display: flex; justify-content: space-between; gap: 6px; margin: 10px 0 18px; }
+    .day-pill { flex: 1; background: #F1F1F3; border-radius: 14px; padding: 10px 4px; text-align: center; cursor: pointer; }
+    .day-pill.active { background: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.25); }
+    .day-letter { font-size: 11px; font-weight: 600; opacity: 0.7; display: block; margin-bottom: 4px; }
+    .day-num { font-size: 14px; font-weight: 700; }
+    .card { background: var(--card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; }
+    .kcal-hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    .kcal-big { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; }
+    .kcal-label { font-size: 15px; color: var(--muted); font-weight: 500; }
+    .macro-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .macro-box { background: var(--bg); border: 1px solid #EFEFF1; border-radius: 16px; padding: 12px; }
+    .macro-name { font-size: 12px; color: var(--muted); margin-bottom: 6px; display: block; }
+    .macro-val { font-size: 18px; font-weight: 700; display: block; margin-bottom: 2px; }
+    .macro-target { font-size: 11px; color: var(--red); font-weight: 600; }
+    .macro-target.ok { color: var(--green); }
+    .btn-primary { width: 100%; background: var(--green); color: white; border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
+    .btn-secondary { width: 100%; background: var(--card); color: var(--text); border: 1px solid var(--border); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
+    .meal-card-clickable { cursor: pointer; transition: transform 0.1s ease; }
+    .meal-card-clickable:active { transform: scale(0.98); }
+    .meal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .meal-title { font-size: 17px; font-weight: 700; }
+    .meal-kcal { font-size: 14px; font-weight: 700; color: var(--green); }
+    .food-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid #F3F3F5; }
+    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: #F4F4F6; display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; }
+    .food-info { flex: 1; min-width: 0; }
+    .food-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .food-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .delete-x { color: var(--muted); font-size: 18px; padding: 6px 10px; cursor: pointer; }
+    .page-h1 { font-size: 26px; font-weight: 800; margin: 10px 0 4px; }
+    .page-sub { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
+    .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #F1F1F3; cursor: pointer; }
+    .bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(10px); border-top: 1px solid var(--border); display: flex; justify-content: space-around; padding: 12px 0 env(safe-area-inset-bottom, 12px); z-index: 50; }
+    .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; gap: 4px; }
+    .nav-item.active { color: var(--green); }
     .view { display: none; }
     .view.active { display: block; }
-
-    /* Modals */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.45);
-      z-index: 100;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
+    .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.45); z-index: 100; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
-
-    .modal-sheet {
-      background: var(--card);
-      width: 100%;
-      max-width: 480px;
-      border-radius: 24px 24px 0 0;
-      padding: 22px 20px 34px;
-      max-height: 88vh;
-      overflow-y: auto;
-      animation: slideUp 0.2s ease-out;
-    }
-
-    @keyframes slideUp {
-      from { transform: translateY(100%); }
-      to { transform: translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 18px;
-      font-weight: 700;
-    }
-
-    .input-group {
-      margin-bottom: 14px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .input-field {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      font-size: 15px;
-      background: var(--bg);
-    }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    #reader {
-      width: 100%;
-      border-radius: 16px;
-      overflow: hidden;
-      margin-bottom: 14px;
-    }
+    .modal-sheet { background: var(--card); width: 100%; max-width: 480px; border-radius: 24px 24px 0 0; padding: 22px 20px 34px; max-height: 88vh; overflow-y: auto; }
+    .input-group { margin-bottom: 14px; }
+    .input-group label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; }
+    .input-field { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--border); font-size: 15px; background: var(--bg); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
   </style>
 </head>
 <body>
 
-  <!-- VIEW 1: DIARY -->
+  <!-- VIEW 1: DIARY (MAIN) -->
   <div id="view-diary" class="view active">
     <div class="header">
       <div class="header-center">
         <h1 class="header-title">Daily Plate</h1>
         <p class="header-subtitle" id="current-date-label">Today</p>
       </div>
-      <button class="circle-btn" onclick="openPantryPicker()">+</button>
     </div>
 
     <div class="container">
-      <!-- Week Strip -->
       <div class="week-strip" id="week-strip"></div>
 
-      <!-- Summary Card -->
       <div class="card">
         <div class="kcal-hero">
           <span class="kcal-big" id="tot-kcal">0</span>
@@ -571,36 +114,25 @@
         </div>
       </div>
 
-      <!-- Action Buttons -->
-      <button class="btn-primary" onclick="openPantryPicker()">
-        <span>☰</span> Choose from Pantry
-      </button>
-      <button class="btn-secondary" onclick="startScanner()">
-        <span>⛶</span> Scan & Add Ingredient
-      </button>
-
-      <!-- Meals Container -->
-      <div id="meals-container"></div>
+      <!-- Meal Cards -->
+      <div id="meals-list-container"></div>
     </div>
   </div>
 
   <!-- VIEW 2: INGREDIENTS (PANTRY) -->
   <div id="view-ingredients" class="view">
-    <div class="header" style="justify-content: flex-end; padding-bottom: 0;">
+    <div class="header" style="justify-content: flex-end;">
       <button class="circle-btn" onclick="openNewIngredientModal()">+</button>
     </div>
     <div class="container">
       <h1 class="page-h1">Ingredients</h1>
-      <p class="page-sub">Single ingredients · nutrition per 100 g</p>
-
+      <p class="page-sub">Pantry repository (per 100g)</p>
       <div class="input-group">
-        <input type="text" id="pantry-search" class="input-field" placeholder="Search saved ingredients..." oninput="renderPantry()" />
+        <input type="text" id="pantry-search" class="input-field" placeholder="Search ingredient..." oninput="renderPantry()" />
       </div>
-
       <div class="card" id="pantry-list-card" style="padding: 6px 16px;"></div>
-
-      <button class="btn-secondary" onclick="openNewIngredientModal()">
-        + Add Ingredient
+      <button class="btn-primary" onclick="startScannerForPantry()">
+        <span>📷</span> Scan & Add New Ingredient
       </button>
     </div>
   </div>
@@ -608,210 +140,131 @@
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
     <div class="container" style="padding-top: 20px;">
-      <h1 class="page-h1" style="margin-bottom: 16px;">Stats</h1>
-
+      <h1 class="page-h1" style="margin-bottom: 16px;">Stats & Backup</h1>
       <div class="card">
-        <div style="font-size: 18px; font-weight: 700;">Daily intake (7 days)</div>
-        <div style="font-size: 13px; color: var(--muted); margin-top: 2px;" id="stats-avg-sub">Average 0 kcal per logged day</div>
-        <div class="chart-bars" id="stats-chart"></div>
-      </div>
-
-      <div class="stats-grid-2">
-        <div class="card" style="margin-bottom: 0;">
-          <span class="macro-name">Avg daily calories</span>
-          <span class="kcal-big" style="font-size: 30px;" id="stat-avg-kcal">0</span>
-          <div style="font-size: 12px; color: var(--green); font-weight: 600; margin-top: 6px;" id="stat-days-count">↗ 0 days tracked</div>
-        </div>
-        <div class="card" style="margin-bottom: 0;">
-          <span class="macro-name">Total tracked</span>
-          <span class="kcal-big" style="font-size: 30px;" id="stat-tot-kcal">0</span>
-          <div style="font-size: 12px; color: var(--green); font-weight: 600; margin-top: 6px;">↗ kcal in window</div>
-        </div>
-      </div>
-
-      <div style="font-size: 18px; font-weight: 700; margin: 18px 0 10px;">Average macro distribution</div>
-      <div class="card">
-        <div class="macro-grid">
-          <div>
-            <span class="macro-name">Protein</span>
-            <span class="macro-val" id="stat-p-g">0g</span>
-            <span class="macro-name" id="stat-p-pct">0%</span>
-          </div>
-          <div>
-            <span class="macro-name">Carbs</span>
-            <span class="macro-val" id="stat-c-g">0g</span>
-            <span class="macro-name" id="stat-c-pct">0%</span>
-          </div>
-          <div>
-            <span class="macro-name">Fat</span>
-            <span class="macro-val" id="stat-f-g">0g</span>
-            <span class="macro-name" id="stat-f-pct">0%</span>
-          </div>
-        </div>
-      </div>
-
-      <div style="font-size: 18px; font-weight: 700; margin: 18px 0 10px;">Offline Data & Targets</div>
-      <div class="card">
-        <div class="row-2" style="margin-bottom: 12px;">
-          <button class="btn-secondary" style="margin:0;" onclick="exportBackup()">Export JSON</button>
-          <button class="btn-secondary" style="margin:0;" onclick="document.getElementById('import-file').click()">Import JSON</button>
-          <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
-        </div>
-        <button class="btn-secondary" style="margin:0;" onclick="openTargetsModal()">Edit Daily Targets</button>
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 10px;">Data Management</div>
+        <button class="btn-secondary" onclick="exportBackup()">Export JSON Backup</button>
+        <button class="btn-secondary" onclick="document.getElementById('import-file').click()" style="margin-bottom:0;">Import JSON Backup</button>
+        <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
       </div>
     </div>
   </div>
 
-  <!-- FLOATING BOTTOM NAVIGATION -->
-  <div class="bottom-nav-wrapper">
-    <div class="nav-pill">
-      <div class="nav-item active" id="nav-diary" onclick="switchTab('diary')">
-        <span style="font-size:18px;">📋</span>
-        <span>Diary</span>
-      </div>
-      <div class="nav-item" id="nav-ingredients" onclick="switchTab('ingredients')">
-        <span style="font-size:18px;">🌿</span>
-        <span>Ingredients</span>
-      </div>
-      <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
-        <span style="font-size:18px;">📈</span>
-        <span>Stats</span>
-      </div>
+  <!-- BOTTOM NAVIGATION -->
+  <div class="bottom-nav">
+    <div class="nav-item active" id="nav-diary" onclick="switchTab('diary')">
+      <span>📋</span><span>Diary</span>
     </div>
-    <button class="cam-fab" onclick="startScanner()" title="Scan Barcode">
-      <span style="font-size:24px;">📷</span>
-    </button>
+    <div class="nav-item" id="nav-ingredients" onclick="switchTab('ingredients')">
+      <span>🌿</span><span>Ingredients</span>
+    </div>
+    <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
+      <span>📈</span><span>Stats</span>
+    </div>
   </div>
 
-  <!-- MODAL 1: SELECT FROM PANTRY TO LOG -->
+  <!-- MODAL: MEAL DETAILS (Clicking Breakfast/Lunch/Dinner/Snack) -->
+  <div class="modal-backdrop" id="modal-meal-detail">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 16px 0;">
+        <span class="modal-title" id="meal-detail-title" style="font-size: 20px; font-weight: 800;">Breakfast</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div id="meal-detail-items" style="margin-bottom: 16px;"></div>
+      <button class="btn-primary" onclick="openPantryPickerForCurrentMeal()">
+        + Add Ingredient
+      </button>
+    </div>
+  </div>
+
+  <!-- MODAL: PICK INGREDIENT FROM PANTRY -->
   <div class="modal-backdrop" id="modal-picker">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <span class="modal-title">Choose Ingredient</span>
+      <div class="header" style="padding: 0 0 16px 0;">
+        <span class="modal-title">Select from Pantry</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-      <input type="text" id="picker-search" class="input-field" placeholder="Search ingredient..." oninput="renderPickerList()" style="margin-bottom: 12px;" />
-      <div id="picker-list"></div>
+      <div class="input-group">
+        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" />
+      </div>
+      <div id="picker-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 14px;"></div>
+      <button class="btn-secondary" onclick="startScannerForMeal()" style="margin-bottom:0;">
+        📷 Or Scan Barcode
+      </button>
     </div>
   </div>
 
-  <!-- MODAL 2: LOG GRAMS & MEAL -->
-  <div class="modal-backdrop" id="modal-log">
+  <!-- MODAL: GRAMS INPUT -->
+  <div class="modal-backdrop" id="modal-grams">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <span class="modal-title" id="log-food-title">Log Ingredient</span>
+      <div class="header" style="padding: 0 0 16px 0;">
+        <span class="modal-title" id="grams-food-name">Quantity</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-      <p class="page-sub" id="log-food-macros" style="margin-top:-8px;"></p>
+      <p class="page-sub" id="grams-food-macros" style="margin-top:-8px;"></p>
       <div class="input-group">
-        <label>Quantity (grams)</label>
-        <input type="number" id="log-grams" class="input-field" value="100" inputmode="decimal" />
+        <label>Grams</label>
+        <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" />
       </div>
-      <div class="input-group">
-        <label>Meal</label>
-        <select id="log-meal" class="input-field">
-          <option value="Breakfast">Breakfast</option>
-          <option value="Lunch">Lunch</option>
-          <option value="Dinner">Dinner</option>
-          <option value="Snack">Snack</option>
-        </select>
-      </div>
-      <button class="btn-primary" onclick="confirmLogEntry()">Add to Diary</button>
+      <button class="btn-primary" onclick="confirmAddEntry()">Confirm & Log</button>
     </div>
   </div>
 
-  <!-- MODAL 3: ADD / SAVE INGREDIENT -->
+  <!-- MODAL: NEW INGREDIENT FORM -->
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
-      <div class="modal-header">
-        <span class="modal-title">Save Ingredient (per 100g)</span>
+      <div class="header" style="padding: 0 0 16px 0;">
+        <span class="modal-title">New Ingredient (per 100g)</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-      <div class="input-group">
-        <label>Ingredient Name</label>
-        <input type="text" id="ing-name" class="input-field" placeholder="e.g. Chicken breast" />
-      </div>
+      <div class="input-group"><label>Name</label><input type="text" id="ing-name" class="input-field" /></div>
       <div class="row-2">
-        <div class="input-group">
-          <label>Barcode (optional)</label>
-          <input type="text" id="ing-barcode" class="input-field" placeholder="EAN" />
-        </div>
-        <div class="input-group">
-          <label>Calories (kcal)</label>
-          <input type="number" id="ing-kcal" class="input-field" inputmode="decimal" />
-        </div>
+        <div class="input-group"><label>Barcode</label><input type="text" id="ing-barcode" class="input-field" /></div>
+        <div class="input-group"><label>Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" /></div>
       </div>
       <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="input-group">
-          <label>Protein (g)</label>
-          <input type="number" id="ing-prot" class="input-field" inputmode="decimal" />
-        </div>
-        <div class="input-group">
-          <label>Carbs (g)</label>
-          <input type="number" id="ing-carb" class="input-field" inputmode="decimal" />
-        </div>
-        <div class="input-group">
-          <label>Fat (g)</label>
-          <input type="number" id="ing-fat" class="input-field" inputmode="decimal" />
-        </div>
+        <div class="input-group"><label>Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label>Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label>Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" /></div>
       </div>
-      <button class="btn-primary" onclick="saveIngredient(false)">Save to Pantry</button>
-      <button class="btn-secondary" style="margin-bottom:0;" onclick="saveIngredient(true)">Save & Log Now</button>
+      <button class="btn-primary" onclick="saveNewIngredient()">Save to Pantry</button>
     </div>
   </div>
 
-  <!-- MODAL 4: BARCODE SCANNER -->
+  <!-- MODAL: SCANNER -->
   <div class="modal-backdrop" id="modal-scanner">
     <div class="modal-sheet">
-      <div class="modal-header">
+      <div class="header" style="padding: 0 0 16px 0;">
         <span class="modal-title">Scan Barcode</span>
         <button class="circle-btn" onclick="stopScanner()">✕</button>
       </div>
       <div id="reader"></div>
-      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);">Point camera at product barcode...</p>
-    </div>
-  </div>
-
-  <!-- MODAL 5: TARGETS -->
-  <div class="modal-backdrop" id="modal-targets">
-    <div class="modal-sheet">
-      <div class="modal-header">
-        <span class="modal-title">Daily Macro Targets</span>
-        <button class="circle-btn" onclick="closeModals()">✕</button>
-      </div>
-      <div class="input-group"><label>Protein Target (g)</label><input type="number" id="t-prot" class="input-field" /></div>
-      <div class="input-group"><label>Carbs Target (g)</label><input type="number" id="t-carb" class="input-field" /></div>
-      <div class="input-group"><label>Fat Target (g)</label><input type="number" id="t-fat" class="input-field" /></div>
-      <button class="btn-primary" onclick="saveTargets()">Save Targets</button>
+      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);">Align barcode...</p>
     </div>
   </div>
 
   <script>
-    // Default Starter Ingredients
     const DEFAULT_PANTRY = [
-      { id: '1', name: 'Plain Greek yogurt', barcode: '', kcal: 77, prot: 10.6, carb: 3.5, fat: 0.0, icon: '🥣' },
-      { id: '2', name: 'Rolled oats', barcode: '', kcal: 375, prot: 12.5, carb: 67.5, fat: 7.5, icon: '🌾' },
-      { id: '3', name: 'Chicken breast', barcode: '', kcal: 147, prot: 28.0, carb: 0.0, fat: 2.7, icon: '🍗' },
-      { id: '4', name: 'Salmon fillet', barcode: '', kcal: 200, prot: 18.9, carb: 0.0, fat: 12.2, icon: '🐟' },
-      { id: '5', name: 'Gala apple', barcode: '', kcal: 52, prot: 0.3, carb: 13.7, fat: 0.0, icon: '🍎' },
-      { id: '6', name: 'Almond butter', barcode: '', kcal: 594, prot: 21.9, carb: 18.8, fat: 53.1, icon: '🥜' }
+      { id: '1', name: 'Greek Yogurt', barcode: '', kcal: 77, prot: 10.6, carb: 3.5, fat: 0.0, icon: '🥣' },
+      { id: '2', name: 'Rolled Oats', barcode: '', kcal: 375, prot: 12.5, carb: 67.5, fat: 7.5, icon: '🌾' },
+      { id: '3', name: 'Chicken Breast', barcode: '', kcal: 147, prot: 28.0, carb: 0.0, fat: 2.7, icon: '🍗' },
+      { id: '4', name: 'Rice Basmati', barcode: '', kcal: 350, prot: 7.0, carb: 78.0, fat: 0.6, icon: '🍚' }
     ];
 
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let targets = JSON.parse(localStorage.getItem('dp_targets')) || { prot: 140, carb: 200, fat: 65 };
-
+    let targets = { prot: 140, carb: 200, fat: 65 };
     let selectedDate = new Date().toISOString().split('T')[0];
-    let selectedIngredientForLog = null;
+    let activeMeal = 'Breakfast';
+    let selectedIngredient = null;
+    let scannerTarget = 'pantry'; // 'pantry' or 'meal'
     let html5QrCode = null;
 
     function persist() {
       localStorage.setItem('dp_pantry', JSON.stringify(pantry));
       localStorage.setItem('dp_diary', JSON.stringify(diary));
-      localStorage.setItem('dp_targets', JSON.stringify(targets));
     }
 
-    // Navigation
     function switchTab(tab) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -819,17 +272,14 @@
       document.getElementById('nav-' + tab).classList.add('active');
       if (tab === 'diary') renderDiary();
       if (tab === 'ingredients') renderPantry();
-      if (tab === 'stats') renderStats();
     }
 
-    // Week Strip & Diary Rendering
     function renderWeekStrip() {
       const strip = document.getElementById('week-strip');
       strip.innerHTML = '';
       const base = new Date(selectedDate + 'T12:00:00');
       const dayNames = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
       const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
-
       document.getElementById('current-date-label').innerText = `${base.getDate()} ${months[base.getMonth()]} ${base.getFullYear()}`;
 
       for (let i = -3; i <= 3; i++) {
@@ -848,113 +298,75 @@
       renderWeekStrip();
       const entries = diary.filter(e => e.date === selectedDate);
       let totKcal = 0, totP = 0, totC = 0, totF = 0;
-
-      entries.forEach(e => {
-        totKcal += e.kcal;
-        totP += e.prot;
-        totC += e.carb;
-        totF += e.fat;
-      });
+      entries.forEach(e => { totKcal += e.kcal; totP += e.prot; totC += e.carb; totF += e.fat; });
 
       document.getElementById('tot-kcal').innerText = Math.round(totKcal);
       document.getElementById('tot-prot').innerText = Math.round(totP) + 'g';
       document.getElementById('tot-carb').innerText = Math.round(totC) + 'g';
       document.getElementById('tot-fat').innerText = Math.round(totF) + 'g';
 
-      const updateTarget = (elId, cur, tgt) => {
-        const el = document.getElementById(elId);
-        el.innerText = (cur >= tgt ? '✓ ' : '↘ ') + tgt + 'g';
-        el.className = 'macro-target' + (cur >= tgt ? ' ok' : '');
-      };
-      updateTarget('target-prot', totP, targets.prot);
-      updateTarget('target-carb', totC, targets.carb);
-      updateTarget('target-fat', totF, targets.fat);
-
       const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
-      const container = document.getElementById('meals-container');
+      const container = document.getElementById('meals-list-container');
       container.innerHTML = '';
 
       meals.forEach(meal => {
         const mealEntries = entries.filter(e => e.meal === meal);
-        const mealKcal = mealEntries.reduce((sum, e) => sum + e.kcal, 0);
+        const mealKcal = mealEntries.reduce((s, e) => s + e.kcal, 0);
 
         const card = document.createElement('div');
-        card.className = 'card';
-        let rowsHtml = '';
-
-        if (mealEntries.length === 0) {
-          rowsHtml = `<div style="font-size:13px; color:var(--muted);">No ingredients logged</div>`;
-        } else {
-          mealEntries.forEach(item => {
-            rowsHtml += `
-              <div class="food-row">
-                <div class="food-icon">${item.icon || '🌿'}</div>
-                <div class="food-info">
-                  <div class="food-name">${item.name} (${item.grams}g)</div>
-                  <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
-                </div>
-                <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
-              </div>
-            `;
-          });
-        }
-
+        card.className = 'card meal-card-clickable';
+        card.onclick = () => openMealDetail(meal);
         card.innerHTML = `
           <div class="meal-header">
             <span class="meal-title">${meal}</span>
-            <span class="meal-kcal">${Math.round(mealKcal)} kcal</span>
+            <span class="meal-kcal">${Math.round(mealKcal)} kcal ›</span>
           </div>
-          ${rowsHtml}
+          <div style="font-size: 13px; color: var(--muted);">${mealEntries.length} ingredients logged</div>
         `;
         container.appendChild(card);
+      });
+    }
+
+    function openMealDetail(meal) {
+      activeMeal = meal;
+      document.getElementById('meal-detail-title').innerText = meal;
+      renderMealDetailItems();
+      document.getElementById('modal-meal-detail').classList.add('open');
+    }
+
+    function renderMealDetailItems() {
+      const entries = diary.filter(e => e.date === selectedDate && e.meal === activeMeal);
+      const container = document.getElementById('meal-detail-items');
+      container.innerHTML = '';
+
+      if (entries.length === 0) {
+        container.innerHTML = `<div style="color:var(--muted); font-size:14px; padding: 10px 0;">No ingredients in ${activeMeal} yet.</div>`;
+        return;
+      }
+
+      entries.forEach(item => {
+        container.innerHTML += `
+          <div class="food-row">
+            <div class="food-icon">${item.icon || '🌿'}</div>
+            <div class="food-info">
+              <div class="food-name">${item.name} (${item.grams}g)</div>
+              <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
+            </div>
+            <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
+          </div>
+        `;
       });
     }
 
     function deleteEntry(id) {
       diary = diary.filter(e => e.id !== id);
       persist();
+      renderMealDetailItems();
       renderDiary();
     }
 
-    // Pantry Rendering
-    function renderPantry() {
-      const q = (document.getElementById('pantry-search').value || '').toLowerCase();
-      const filtered = pantry.filter(i => i.name.toLowerCase().includes(q));
-      const box = document.getElementById('pantry-list-card');
-      box.innerHTML = '';
-
-      if (filtered.length === 0) {
-        box.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px;">No ingredients found.</div>`;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const div = document.createElement('div');
-        div.className = 'pantry-item';
-        div.innerHTML = `
-          <div style="display:flex; align-items:center; flex:1; min-width:0;">
-            <div class="food-icon">${item.icon || '🌿'}</div>
-            <div class="food-info">
-              <div class="food-name">${item.name}</div>
-              <div class="food-meta">per 100 g · ${item.prot}p · ${item.carb}c · ${item.fat}f</div>
-            </div>
-          </div>
-          <div class="pantry-kcal">
-            <strong>${Math.round(item.kcal)}</strong>
-            <span>kcal</span>
-          </div>
-        `;
-        div.onclick = () => openLogModal(item);
-        box.appendChild(div);
-      });
-    }
-
-    // Modals & Logging Flow
-    function closeModals() {
-      document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open'));
-    }
-
-    function openPantryPicker() {
+    function openPantryPickerForCurrentMeal() {
+      closeModals();
       document.getElementById('picker-search').value = '';
       renderPickerList();
       document.getElementById('modal-picker').classList.add('open');
@@ -975,43 +387,67 @@
               <div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div>
             </div>
           </div>
-          <span style="color:var(--green); font-weight:700;">Select →</span>
+          <span style="color:var(--green); font-weight:700;">+</span>
         `;
-        row.onclick = () => { closeModals(); openLogModal(item); };
+        row.onclick = () => { closeModals(); selectedIngredient = item; openGramsModal(); };
         list.appendChild(row);
       });
     }
 
-    function openLogModal(ingredient) {
-      selectedIngredientForLog = ingredient;
-      document.getElementById('log-food-title').innerText = ingredient.name;
-      document.getElementById('log-food-macros').innerText = `Per 100g: ${ingredient.kcal} kcal · ${ingredient.prot}g P · ${ingredient.carb}g C · ${ingredient.fat}g F`;
-      document.getElementById('log-grams').value = 100;
-      document.getElementById('modal-log').classList.add('open');
+    function openGramsModal() {
+      document.getElementById('grams-food-name').innerText = selectedIngredient.name;
+      document.getElementById('grams-food-macros').innerText = `Per 100g: ${selectedIngredient.kcal} kcal · ${selectedIngredient.prot}p · ${selectedIngredient.carb}c · ${selectedIngredient.fat}f`;
+      document.getElementById('input-grams').value = 100;
+      document.getElementById('modal-grams').classList.add('open');
     }
 
-    function confirmLogEntry() {
-      const grams = parseFloat(document.getElementById('log-grams').value) || 0;
-      if (grams <= 0 || !selectedIngredientForLog) return;
-      const ratio = grams / 100;
-      const ing = selectedIngredientForLog;
+    function confirmAddEntry() {
+      const grams = parseFloat(document.getElementById('input-grams').value) || 0;
+      if (grams <= 0 || !selectedIngredient) return;
+      const r = grams / 100;
 
       diary.push({
         id: Date.now().toString(),
         date: selectedDate,
-        meal: document.getElementById('log-meal').value,
-        name: ing.name,
-        icon: ing.icon || '🌿',
+        meal: activeMeal,
+        name: selectedIngredient.name,
+        icon: selectedIngredient.icon || '🌿',
         grams: grams,
-        kcal: ing.kcal * ratio,
-        prot: ing.prot * ratio,
-        carb: ing.carb * ratio,
-        fat: ing.fat * ratio
+        kcal: selectedIngredient.kcal * r,
+        prot: selectedIngredient.prot * r,
+        carb: selectedIngredient.carb * r,
+        fat: selectedIngredient.fat * r
       });
 
       persist();
       closeModals();
-      switchTab('diary');
+      renderDiary();
+      openMealDetail(activeMeal);
+    }
+
+    function renderPantry() {
+      const q = (document.getElementById('pantry-search').value || '').toLowerCase();
+      const filtered = pantry.filter(i => i.name.toLowerCase().includes(q));
+      const box = document.getElementById('pantry-list-card');
+      box.innerHTML = '';
+      if (filtered.length === 0) {
+        box.innerHTML = `<div style="padding:16px 0; color:var(--muted); font-size:14px;">No ingredients found.</div>`;
+        return;
+      }
+      filtered.forEach(item => {
+        box.innerHTML += `
+          <div class="pantry-item">
+            <div style="display:flex; align-items:center;">
+              <div class="food-icon">${item.icon || '🌿'}</div>
+              <div>
+                <div class="food-name">${item.name}</div>
+                <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
+              </div>
+            </div>
+            <div style="text-align:right;"><strong>${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
+          </div>
+        `;
+      });
     }
 
     function openNewIngredientModal(prefill = {}) {
@@ -1024,10 +460,9 @@
       document.getElementById('modal-new-ing').classList.add('open');
     }
 
-    function saveIngredient(andLog) {
+    function saveNewIngredient() {
       const name = document.getElementById('ing-name').value.trim();
-      if (!name) return alert('Enter ingredient name');
-
+      if (!name) return alert('Enter name');
       const newIng = {
         id: Date.now().toString(),
         name: name,
@@ -1038,19 +473,22 @@
         fat: parseFloat(document.getElementById('ing-fat').value) || 0,
         icon: '🌿'
       };
-
       pantry.unshift(newIng);
       persist();
       closeModals();
       renderPantry();
-      if (andLog) openLogModal(newIng);
+      if (scannerTarget === 'meal') {
+        selectedIngredient = newIng;
+        openGramsModal();
+      }
     }
 
-    // Barcode Scanner + Open Food Facts API
+    function startScannerForPantry() { scannerTarget = 'pantry'; startScanner(); }
+    function startScannerForMeal() { closeModals(); scannerTarget = 'meal'; startScanner(); }
+
     function startScanner() {
       document.getElementById('modal-scanner').classList.add('open');
       document.getElementById('scanner-status').innerText = 'Starting camera...';
-
       html5QrCode = new Html5Qrcode("reader");
       html5QrCode.start(
         { facingMode: "environment" },
@@ -1060,25 +498,26 @@
           handleScannedBarcode(decodedText);
         },
         () => {}
-      ).catch(err => {
-        document.getElementById('scanner-status').innerText = 'Camera permission denied or unavailable.';
-      });
+      ).catch(() => { document.getElementById('scanner-status').innerText = 'Camera error.'; });
     }
 
     async function stopScanner() {
-      if (html5QrCode && html5QrCode.isScanning) {
-        await html5QrCode.stop();
-      }
+      if (html5QrCode && html5QrCode.isScanning) await html5QrCode.stop();
       closeModals();
     }
 
     async function handleScannedBarcode(code) {
       const existing = pantry.find(i => i.barcode === code);
       if (existing) {
-        openLogModal(existing);
+        if (scannerTarget === 'meal') {
+          selectedIngredient = existing;
+          openGramsModal();
+        } else {
+          alert('Ingredient already in pantry: ' + existing.name);
+          renderPantry();
+        }
         return;
       }
-
       try {
         const res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`);
         const data = await res.json();
@@ -1096,115 +535,30 @@
         } else {
           openNewIngredientModal({ barcode: code });
         }
-      } catch (e) {
+      } catch {
         openNewIngredientModal({ barcode: code });
       }
     }
 
-    // Stats Rendering
-    function renderStats() {
-      const chart = document.getElementById('stats-chart');
-      chart.innerHTML = '';
-      const today = new Date();
-      const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-      let daysData = [];
-      let totalKcal = 0, loggedDays = 0, totP = 0, totC = 0, totF = 0;
-
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(today);
-        d.setDate(today.getDate() - i);
-        const iso = d.toISOString().split('T')[0];
-        const dayEntries = diary.filter(e => e.date === iso);
-        const k = dayEntries.reduce((s, e) => s + e.kcal, 0);
-        if (k > 0) {
-          loggedDays++;
-          totalKcal += k;
-          totP += dayEntries.reduce((s, e) => s + e.prot, 0);
-          totC += dayEntries.reduce((s, e) => s + e.carb, 0);
-          totF += dayEntries.reduce((s, e) => s + e.fat, 0);
-        }
-        daysData.push({ label: dayNames[d.getDay()], kcal: k, isToday: i === 0 });
-      }
-
-      const maxKcal = Math.max(...daysData.map(d => d.kcal), 2000);
-      daysData.forEach(d => {
-        const pct = Math.min(100, Math.round((d.kcal / maxKcal) * 100));
-        chart.innerHTML += `
-          <div class="bar-col">
-            <div class="bar-fill ${d.isToday ? 'today' : ''}" style="height: ${pct}%"></div>
-            <span class="bar-day">${d.label}</span>
-          </div>
-        `;
-      });
-
-      const avgKcal = loggedDays > 0 ? Math.round(totalKcal / loggedDays) : 0;
-      document.getElementById('stats-avg-sub').innerText = `Average ${avgKcal} kcal per logged day`;
-      document.getElementById('stat-avg-kcal').innerText = avgKcal;
-      document.getElementById('stat-days-count').innerText = `↗ ${loggedDays} days tracked`;
-      document.getElementById('stat-tot-kcal').innerText = Math.round(totalKcal);
-
-      const avgP = loggedDays ? Math.round(totP / loggedDays) : 0;
-      const avgC = loggedDays ? Math.round(totC / loggedDays) : 0;
-      const avgF = loggedDays ? Math.round(totF / loggedDays) : 0;
-      const macroSum = (avgP * 4) + (avgC * 4) + (avgF * 9) || 1;
-
-      document.getElementById('stat-p-g').innerText = avgP + 'g';
-      document.getElementById('stat-c-g').innerText = avgC + 'g';
-      document.getElementById('stat-f-g').innerText = avgF + 'g';
-      document.getElementById('stat-p-pct').innerText = Math.round(((avgP * 4) / macroSum) * 100) + '%';
-      document.getElementById('stat-c-pct').innerText = Math.round(((avgC * 4) / macroSum) * 100) + '%';
-      document.getElementById('stat-f-pct').innerText = Math.round(((avgF * 9) / macroSum) * 100) + '%';
-    }
-
-    // Targets & Backup
-    function openTargetsModal() {
-      document.getElementById('t-prot').value = targets.prot;
-      document.getElementById('t-carb').value = targets.carb;
-      document.getElementById('t-fat').value = targets.fat;
-      document.getElementById('modal-targets').classList.add('open');
-    }
-
-    function saveTargets() {
-      targets.prot = parseInt(document.getElementById('t-prot').value) || 140;
-      targets.carb = parseInt(document.getElementById('t-carb').value) || 200;
-      targets.fat = parseInt(document.getElementById('t-fat').value) || 65;
-      persist();
-      closeModals();
-      renderDiary();
-    }
-
+    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, diary, targets }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `daily-plate-backup-${selectedDate}.json`;
-      a.click();
+      const blob = new Blob([JSON.stringify({ pantry, diary }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+      a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
-
     function importBackup(e) {
-      const file = e.target.files[0];
-      if (!file) return;
+      const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
       reader.onload = (ev) => {
         try {
-          const data = JSON.parse(ev.target.result);
-          if (data.pantry) pantry = data.pantry;
-          if (data.diary) diary = data.diary;
-          if (data.targets) targets = data.targets;
-          persist();
-          renderDiary();
-          alert('Backup restored successfully!');
-        } catch {
-          alert('Invalid JSON file.');
-        }
+          const d = JSON.parse(ev.target.result);
+          if (d.pantry) pantry = d.pantry; if (d.diary) diary = d.diary;
+          persist(); renderDiary(); alert('Restored!');
+        } catch { alert('Invalid file'); }
       };
       reader.readAsText(file);
     }
 
-    // Init
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    }
     renderDiary();
   </script>
 </body>
