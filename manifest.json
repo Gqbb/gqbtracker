@@ -1,0 +1,9 @@
+{
+  "name": "GqbTracker",
+  "short_name": "GqbT",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f9fafb",
+  "theme_color": "#4f46e5",
+  "icons": []
+}

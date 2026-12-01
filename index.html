@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mio Food Tracker</title>
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#4f46e5">
+    <!-- Libreria per la scansione dei barcode tramite fotocamera -->
+    <script src="https://unpkg.com/html5-qrcode" type="text/javascript"></script>
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --bg: #f9fafb;
+            --card: #ffffff;
+            --text: #1f2937;
+            --border: #e5e7eb;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px;
+        }
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            font-size: 1.25rem;
+            font-weight: bold;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 0.5rem;
+            font-weight: 600;
+        }
+        button:active { opacity: 0.9; }
+        input, select {
+            width: 100%;
+            padding: 0.75rem;
+            margin-top: 0.5rem;
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+        }
+        .nav-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-around;
+            padding: 0.5rem 0;
+        }
+        .nav-item {
+            background: none;
+            color: #6b7280;
+            border: none;
+            font-size: 0.8rem;
+            width: auto;
+            margin: 0;
+            padding: 0.5rem;
+        }
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: bold;
+        }
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+        #reader { width: 100%; border-radius: 8px; overflow: hidden; margin-bottom: 1rem; }
+    </style>
+</head>
+<body>
+
+    <header>Mio Food Tracker 🥗</header>
+
+    <div class="container">
+        <!-- SEZIONE DIARIO -->
+        <div id="tab-diario" class="tab-content active">
+            <div class="card">
+                <h2>Oggi</h2>
+                <p>Calorie Totali: <strong id="total-kcal">0</strong> kcal</p>
+                <button onclick="apriScanner()">📷 Scansiona e Aggiungi Pasto</button>
+            </div>
+            <div class="card">
+                <h3>Cosa hai mangiato oggi:</h3>
+                <div id="lista-oggi">Nessun pasto registrato oggi.</div>
+            </div>
+        </div>
+
+        <!-- SEZIONE DISPENSA -->
+        <div id="tab-dispensa" class="tab-content">
+            <h2>Dispensa / Prodotti Salvati</h2>
+            <div id="lista-dispensa">Caricamento...</div>
+        </div>
+
+        <!-- SEZIONE IMPOSTAZIONI / BACKUP -->
+        <div id="tab-impostazioni" class="tab-content">
+            <h2>Backup e Dati</h2>
+            <button onclick="esportaBackup()">💾 Esporta Backup (JSON)</button>
+            <input type="file" id="import-file" style="margin-top:1rem;" onchange="importaBackup(event)">
+        </div>
+    </div>
+
+    <!-- MODALE INSERIMENTO GRAMMI -->
+    <div id="modale-grammi" class="card" style="display:none; position:fixed; top:20%; left:5%; right:5%; z-index:1000; background:white; border:2px solid var(--primary);">
+        <h3 id="nome-prodotto-scansionato">Prodotto</h3>
+        <label>Quantità in grammi (o ml):</label>
+        <input type="number" id="input-grammi" placeholder="es. 150" value="100">
+        <label>Pasto:</label>
+        <select id="seleziona-pasto">
+            <option value="Colazione">Colazione</option>
+            <option value="Pranzo" selected>Pranzo</option>
+            <option value="Cena">Cena</option>
+            <option value="Extra">Extra</option>
+        </select>
+        <button onclick="salvaPastoNelDiario()">Conferma e Aggiungi</button>
+        <button onclick="chiudiModale()" style="background-color:#6b7280; margin-top:0.5rem;">Annulla</button>
+    </div>
+
+    <!-- MODALE SCANNER -->
+    <div id="modale-scanner" class="card" style="display:none; position:fixed; top:10%; left:5%; right:5%; z-index:1000; background:white; border:2px solid var(--primary);">
+        <div id="reader"></div>
+        <button onclick="chiudiScanner()" style="background-color:#ef4444;">Chiudi Fotocamera</button>
+    </div>
+
+    <!-- BARRA DI NAVIGAZIONE IN BASSO -->
+    <div class="nav-bar">
+        <button class="nav-item active" onclick="cambiaTab('diario', this)">📅 Diario</button>
+        <button class="nav-item" onclick="cambiaTab('dispensa', this)">🥫 Dispensa</button>
+        <button class="nav-item" onclick="cambiaTab('impostazioni', this)">⚙️ Backup</button>
+    </div>
+
+    <script>
+        // Logica di base dell'app
+        let dispensa = JSON.parse(localStorage.getItem('dispensa') || '[]');
+        let diario = JSON.parse(localStorage.getItem('diario') || '[]');
+        let prodottoCorrente = null;
+        let html5QrCode = null;
+
+        function cambiaTab(tabName, el) {
+            document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            document.getElementById('tab-' + tabName).classList.add('active');
+            el.classList.add('active');
+            if(tabName === 'dispensa') aggiornaVistaDispensa();
+            if(tabName === 'diario') aggiornaVistaDiario();
+        }
+
+        function aggiornaVistaDiario() {
+            const oggi = new Date().toISOString().split('T')[0];
+            const pastiOggi = diario.filter(d => d.data === oggi);
+            const container = document.getElementById('lista-oggi');
+            const totalKcalEl = document.getElementById('total-kcal');
+            
+            if (pastiOggi.length === 0) {
+                container.innerHTML = 'Nessun pasto registrato oggi.';
+                totalKcalEl.innerText = '0';
+                return;
+            }
+
+            let html = '';
+            let totalKcal = 0;
+            pastiOggi.forEach(p => {
+                totalKcal += p.kcalTotali;
+                html += `<div style="border-bottom:1px solid #eee; padding:0.5rem 0;">
+                    <b>${p.pasto}</b>: ${p.nome} (${p.grammi}g) - <b>${p.kcalTotali.toFixed(0)} kcal</b>
+                </div>`;
+            });
+            container.innerHTML = html;
+            totalKcalEl.innerText = totalKcal.toFixed(0);
+        }
+
+        function aggiornaVistaDispensa() {
+            const container = document.getElementById('lista-dispensa');
+            if (dispensa.length === 0) {
+                container.innerHTML = 'Nessun prodotto salvato in dispensa.';
+                return;
+            }
+            let html = '';
+            dispensa.forEach(p => {
+                html += `<div style="border-bottom:1px solid #eee; padding:0.5rem 0;">
+                    <b>${p.nome}</b> (${p.kcal100g} kcal / 100g)
+                </div>`;
+            });
+            container.innerHTML = html;
+        }
+
+        function apriScanner() {
+            document.getElementById('modale-scanner').style.display = 'block';
+            html5QrCode = new Html5Qrcode("reader");
+            html5QrCode.start(
+                { facingMode: "environment" },
+                { fps: 10, qrbox: 250 },
+                async (decodedText) => {
+                    await fermaScanner();
+                    gestisciCodiceABarre(decodedText);
+                },
+                (errorMessage) => {}
+            ).catch(err => {
+                alert("Errore nell'avvio della fotocamera: " + err);
+                chiudiScanner();
+            });
+        }
+
+        async function fermaScanner() {
+            if (html5QrCode && html5QrCode.isScanning) {
+                await html5QrCode.stop();
+            }
+            document.getElementById('modale-scanner').style.display = 'none';
+        }
+
+        function chiudiScanner() {
+            fermaScanner();
+        }
+
+        async function gestisciCodiceABarre(barcode) {
+            let trovato = dispensa.find(p => p.barcode === barcode);
+            if (trovato) {
+                prodottoCorrente = trovato;
+                apriModaleGrammi();
+            } else {
+                alert("Prodotto non in dispensa. Interrogo Open Food Facts...");
+                try {
+                    let res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${barcode}.json`);
+                    let data = await res.json();
+                    if (data.status === 1) {
+                        let prod = data.product;
+                        let nome = prod.product_name || "Prodotto sconosciuto";
+                        let kcal = prod.nutriments && (prod.nutriments['energy-kcal_100g'] || prod.nutriments['energy-kcal']) ? Number(prod.nutriments['energy-kcal_100g'] || prod.nutriments['energy-kcal']) : 200;
+                        
+                        prodottoCorrente = { barcode: barcode, nome: nome, kcal100g: kcal };
+                        dispensa.push(prodottoCorrente);
+                        localStorage.setItem('dispensa', JSON.stringify(dispensa));
+                        apriModaleGrammi();
+                    } else {
+                        let nomeManuale = prompt("Prodotto non trovato online. Inserisci il nome del prodotto:");
+                        let kcalManuale = Number(prompt("Inserisci le calorie per 100g:", "200"));
+                        if (nomeManuale && !isNaN(kcalManuale)) {
+                            prodottoCorrente = { barcode: barcode, nome: nomeManuale, kcal100g: kcalManuale };
+                            dispensa.push(prodottoCorrente);
+                            localStorage.setItem('dispensa', JSON.stringify(dispensa));
+                            apriModaleGrammi();
+                        }
+                    }
+                } catch(e) {
+                    alert("Errore di connessione a Open Food Facts.");
+                }
+            }
+        }
+
+        function apriModaleGrammi() {
+            document.getElementById('nome-prodotto-scansionato').innerText = prodottoCorrente.nome;
+            document.getElementById('modale-grammi').style.display = 'block';
+        }
+
+        function chiudiModale() {
+            document.getElementById('modale-grammi').style.display = 'none';
+        }
+
+        function salvaPastoNelDiario() {
+            let grammi = Number(document.getElementById('input-grammi').value);
+            let pasto = document.getElementById('seleziona-pasto').value;
+            let oggi = new Date().toISOString().split('T')[0];
+            let kcalTotali = (prodottoCorrente.kcal100g / 100) * grammi;
+
+            diario.push({
+                data: oggi,
+                nome: prodottoCorrente.nome,
+                pasto: pasto,
+                grammi: grammi,
+                kcalTotali: kcalTotali
+            });
+
+            localStorage.setItem('diario', JSON.stringify(diario));
+            chiudiModale();
+            aggiornaVistaDiario();
+        }
+
+        function esportaBackup() {
+            let data = { dispensa, diario };
+            let blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
+            let url = URL.createObjectURL(blob);
+            let a = document.createElement('a');
+            a.href = url;
+            a.download = 'backup_food_tracker.json';
+            a.click();
+        }
+
+        function importaBackup(event) {
+            let file = event.target.files[0];
+            if (!file) return;
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    let data = JSON.parse(e.target.result);
+                    if (data.dispensa && data.diario) {
+                        dispensa = data.dispensa;
+                        diario = data.diario;
+                        localStorage.setItem('dispensa', JSON.stringify(dispensa));
+                        localStorage.setItem('diario', JSON.stringify(diario));
+                        aggiornaVistaDiario();
+                        alert("Backup importato con successo!");
+                    } else {
+                        alert("File di backup non valido.");
+                    }
+                } catch(err) {
+                    alert("Errore nella lettura del file.");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Avvio iniziale
+        aggiornaVistaDiario();
+    </script>
+</body>
+</html>
