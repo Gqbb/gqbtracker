@@ -314,7 +314,6 @@
       </div>
       <div id="picker-list" style="max-height: 42vh; overflow-y: auto; margin-bottom: 20px;"></div>
       
-      <!-- Due pulsanti tondi in basso: sinistra (fotocamera) e destra (+) -->
       <div style="display: flex; justify-content: space-between; align-items: center; padding: 0 4px;">
         <button class="circle-btn" onclick="startScannerForMeal()" title="Scan Barcode" style="width: 48px; height: 48px; background: var(--green); color: #FFF; border-color: var(--green);">
           <svg viewBox="0 0 24 24" style="width: 24px; height: 24px;"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -326,18 +325,51 @@
     </div>
   </div>
 
-  <!-- MODAL: GRAMS INPUT -->
+  <!-- MODAL: GRAMS INPUT (ENHANCED PREVIEW) -->
   <div class="modal-backdrop" id="modal-grams">
-    <div class="modal-sheet">
-      <div class="header" style="padding: 0 0 18px 0;">
-        <span class="modal-header-title" id="grams-food-name">Quantity</span>
+    <div class="modal-sheet" style="padding-top: 30px;">
+      <div class="header" style="padding: 0 0 20px 0;">
+        <span class="modal-header-title">Log Ingredient</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-      <p class="page-sub" id="grams-food-macros" style="margin-top:-8px;"></p>
-      <div class="input-group">
-        <label>Grams</label>
-        <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" />
+
+      <!-- Food Preview Card inside Modal -->
+      <div class="card" style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--macro-bg);">
+        <div class="food-icon" id="grams-preview-icon" style="width: 52px; height: 52px; font-size: 26px; border-radius: 16px;">🌿</div>
+        <div style="flex: 1; min-width: 0;">
+          <div id="grams-food-name" style="font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Food Name</div>
+          <div id="grams-food-base-meta" style="font-size: 13px; color: var(--muted); margin-top: 3px;">Per 100g: 0 kcal</div>
+        </div>
       </div>
+
+      <!-- Real-time Calculated Preview -->
+      <div class="card" style="margin-bottom: 20px; background: var(--card); border: 1px solid var(--border);">
+        <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">Live Preview</div>
+        <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
+          <span style="font-size: 32px; font-weight: 800; color: var(--green); line-height: 1;" id="preview-kcal">0</span>
+          <span style="font-size: 14px; color: var(--muted); font-weight: 600;">Total Calories (kcal)</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;">
+          <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
+            <span style="font-size: 10px; color: var(--muted); display: block;">PROTEIN</span>
+            <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-prot">0g</span>
+          </div>
+          <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
+            <span style="font-size: 10px; color: var(--muted); display: block;">CARBS</span>
+            <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-carb">0g</span>
+          </div>
+          <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
+            <span style="font-size: 10px; color: var(--muted); display: block;">FAT</span>
+            <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-fat">0g</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label>Quantity (Grams)</label>
+        <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" oninput="updateGramsPreview()" />
+      </div>
+
       <button class="btn-primary" onclick="confirmAddEntry()">Confirm & Log</button>
     </div>
   </div>
@@ -635,9 +667,22 @@
 
     function openGramsModal() {
       document.getElementById('grams-food-name').innerText = selectedIngredient.name;
-      document.getElementById('grams-food-macros').innerText = `Per 100g: ${selectedIngredient.kcal} kcal · ${selectedIngredient.prot}p · ${selectedIngredient.carb}c · ${selectedIngredient.fat}f`;
+      document.getElementById('grams-preview-icon').innerText = selectedIngredient.icon || '🌿';
+      document.getElementById('grams-food-base-meta').innerText = `Per 100g: ${Math.round(selectedIngredient.kcal)} kcal · ${selectedIngredient.prot}p · ${selectedIngredient.carb}c · ${selectedIngredient.fat}f`;
       document.getElementById('input-grams').value = 100;
+      updateGramsPreview();
       document.getElementById('modal-grams').classList.add('open');
+    }
+
+    function updateGramsPreview() {
+      const grams = parseFloat(document.getElementById('input-grams').value) || 0;
+      const r = grams / 100;
+      if (selectedIngredient) {
+        document.getElementById('preview-kcal').innerText = Math.round(selectedIngredient.kcal * r);
+        document.getElementById('preview-prot').innerText = Math.round(selectedIngredient.prot * r) + 'g';
+        document.getElementById('preview-carb').innerText = Math.round(selectedIngredient.carb * r) + 'g';
+        document.getElementById('preview-fat').innerText = Math.round(selectedIngredient.fat * r) + 'g';
+      }
     }
 
     function confirmAddEntry() {
