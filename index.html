@@ -27,9 +27,6 @@
     }
 
     [data-theme="dark"] {
-      --green: #1DB954;
-      --green-dark: #1aa34a;
-      --green-light: #0d2b19;
       --bg: #121212;
       --card: #1E1E1E;
       --text: #E4E4E7;
@@ -128,6 +125,10 @@
     .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
     .quick-add-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+
+    .color-picker-row { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; }
+    .color-circle { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; }
+    .color-circle.selected { border-color: var(--text); transform: scale(1.15); }
 
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
@@ -362,6 +363,9 @@
         <label class="switch"><input type="checkbox" id="setting-show-targets" onchange="toggleMacroDisplay()" /><span class="slider"></span></label>
       </div>
 
+      <div class="settings-section-title">Accent Color</div>
+      <div class="color-picker-row" id="color-picker-container"></div>
+
       <div class="settings-section-title">Daily Macro Targets</div>
       <div class="row-2">
         <div class="input-group"><label>Protein (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
@@ -552,10 +556,19 @@
       { id: '4', name: 'Rice Basmati', barcode: '', kcal: 350, prot: 7.0, carb: 78.0, fat: 0.6, icon: '🍚' }
     ];
 
+    const PALETTE = [
+      { name: 'Green', hex: '#147D44', darkHex: '#0F6335', lightHex: '#E8F5EE' },
+      { name: 'Blue', hex: '#2563EB', darkHex: '#1D4ED8', lightHex: '#EFF6FF' },
+      { name: 'Purple', hex: '#7C3AED', darkHex: '#6D28D9', lightHex: '#F5F3FF' },
+      { name: 'Pink', hex: '#DB2777', darkHex: '#BE185D', lightHex: '#FDF2F8' },
+      { name: 'Orange', hex: '#EA580C', darkHex: '#C2410C', lightHex: '#FFF7ED' },
+      { name: 'Red', hex: '#DC2626', darkHex: '#B91C1C', lightHex: '#FEF2F2' }
+    ];
+
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let recipes = JSON.parse(localStorage.getItem('dp_recipes')) || [];
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65 };
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44' };
     
     function getTodayIsoString() {
       const d = new Date();
@@ -586,6 +599,11 @@
     function applyTheme() {
       if (settings.darkMode) document.documentElement.setAttribute('data-theme', 'dark');
       else document.documentElement.removeAttribute('data-theme');
+
+      let colorObj = PALETTE.find(p => p.hex === settings.accentColor) || PALETTE[0];
+      document.documentElement.style.setProperty('--green', colorObj.hex);
+      document.documentElement.style.setProperty('--green-dark', colorObj.darkHex);
+      document.documentElement.style.setProperty('--green-light', colorObj.lightHex);
     }
 
     function persist() {
@@ -1296,6 +1314,22 @@
       document.getElementById('stat-total-entries').innerText = diary.length;
     }
 
+    function renderColorPicker() {
+      const container = document.getElementById('color-picker-container');
+      container.innerHTML = '';
+      PALETTE.forEach(p => {
+        const circle = document.createElement('div');
+        circle.className = 'color-circle' + (settings.accentColor === p.hex ? ' selected' : '');
+        circle.style.backgroundColor = p.hex;
+        circle.onclick = () => {
+          settings.accentColor = p.hex;
+          applyTheme();
+          renderColorPicker();
+        };
+        container.appendChild(circle);
+      });
+    }
+
     function openSettingsModal() {
       document.getElementById('setting-dark-mode').checked = settings.darkMode;
       document.getElementById('setting-show-icons').checked = settings.showIcons !== false;
@@ -1303,6 +1337,7 @@
       document.getElementById('t-prot').value = settings.prot;
       document.getElementById('t-carb').value = settings.carb;
       document.getElementById('t-fat').value = settings.fat;
+      renderColorPicker();
       document.getElementById('modal-settings').classList.add('open');
     }
     function toggleTheme() { settings.darkMode = document.getElementById('setting-dark-mode').checked; applyTheme(); persist(); }
