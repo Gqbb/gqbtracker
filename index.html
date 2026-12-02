@@ -83,7 +83,8 @@
     .day-num { font-size: 13px; font-weight: 700; }
 
     .card { background: var(--card); border-radius: 20px; padding: 18px; border: 1px solid var(--border); box-shadow: var(--shadow); margin-bottom: 16px; transition: background 0.2s, border 0.2s; }
-    .kcal-hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; }
+    .kcal-hero { display: flex; align-items: baseline; gap: 8px; margin-bottom: 16px; cursor: pointer; }
+    .kcal-hero:hover opacity { opacity: 0.8; }
     .kcal-big { font-size: 42px; font-weight: 800; letter-spacing: -1.5px; line-height: 1; color: var(--text); }
     .kcal-label { font-size: 15px; color: var(--muted); font-weight: 500; }
     
@@ -135,6 +136,15 @@
     .stat-row:last-child { border-bottom: none; }
     .stat-label { color: var(--muted); font-weight: 500; }
     .stat-value { font-weight: 700; color: var(--text); }
+
+    /* Custom Chart & Stats Sections Styles */
+    .stats-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .stats-section-title { font-size: 17px; font-weight: 700; color: var(--text); }
+    .chart-container { display: flex; align-items: flex-end; gap: 6px; height: 140px; padding-top: 20px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
+    .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; min-width: 20px; }
+    .chart-bar { width: 100%; background: var(--macro-bg); border-radius: 6px 6px 0 0; transition: height 0.3s ease; }
+    .chart-bar.today { background: var(--green); }
+    .chart-label { font-size: 10px; color: var(--muted); margin-top: 6px; text-align: center; }
 
     .bottom-nav { 
       position: fixed; 
@@ -234,9 +244,9 @@
       </div>
 
       <div class="card">
-        <div class="kcal-hero">
+        <div class="kcal-hero" onclick="switchTab('stats')" title="Vai alle Statistiche">
           <span class="kcal-big" id="tot-kcal">0</span>
-          <span class="kcal-label">kcal today</span>
+          <span class="kcal-label">kcal today ↗</span>
         </div>
         <div class="macro-grid">
           <div class="macro-box">
@@ -309,12 +319,47 @@
     </div>
 
     <div class="container" style="padding-top: 10px;">
+      
+      <!-- SEZIONE 1: CALORIE & TREND -->
       <div class="card">
-        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Last 7 Days Averages</div>
-        <div class="stat-row"><span class="stat-label">Average Calories</span><span class="stat-value" id="stat-avg-kcal">0 kcal</span></div>
-        <div class="stat-row"><span class="stat-label">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g</span></div>
-        <div class="stat-row"><span class="stat-label">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g</span></div>
-        <div class="stat-row"><span class="stat-label">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g</span></div>
+        <div class="stats-section-header">
+          <span class="stats-section-title">🔥 Calorie Trend</span>
+          <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
+            <button class="main-type-btn active" id="chart-range-week" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;">7 Days</button>
+            <button class="main-type-btn" id="chart-range-month" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;">30 Days</button>
+          </div>
+        </div>
+        
+        <div class="chart-container" id="calorie-chart-bars"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
+          <span class="stat-label">Media Periodo</span>
+          <span class="stat-value" id="stat-avg-kcal">0 kcal</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
+          <span class="stat-label">Variazione vs Oggi</span>
+          <span class="stat-value" id="stat-kcal-diff">0%</span>
+        </div>
+      </div>
+
+      <!-- SEZIONE 2: MACRONUTRIENTI -->
+      <div class="card">
+        <div class="stats-section-header">
+          <span class="stats-section-title">🥗 Macronutrienti (Media)</span>
+        </div>
+        <div class="stat-row"><span class="stat-label">Proteine Medie</span><span class="stat-value" id="stat-avg-prot">0g</span></div>
+        <div class="stat-row"><span class="stat-label">Carboidrati Medi</span><span class="stat-value" id="stat-avg-carb">0g</span></div>
+        <div class="stat-row"><span class="stat-label">Grassi Medi</span><span class="stat-value" id="stat-avg-fat">0g</span></div>
+      </div>
+
+      <!-- SEZIONE 3: AI INSIGHTS & REPOSITORY -->
+      <div class="card" style="border: 1px solid var(--green); background: var(--macro-bg);">
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 8px; display: flex; align-items: center; gap: 8px;">
+          <span>✨ Daily Plate AI Insights</span>
+        </div>
+        <div id="ai-report-text" style="font-size: 14px; color: var(--text); line-height: 1.5;">
+          Generazione in corso...
+        </div>
       </div>
 
       <div class="card">
@@ -323,6 +368,7 @@
         <div class="stat-row"><span class="stat-label">Total Recipes</span><span class="stat-value" id="stat-total-recipes">0</span></div>
         <div class="stat-row"><span class="stat-label">Total Logged Meals (Entries)</span><span class="stat-value" id="stat-total-entries">0</span></div>
       </div>
+
     </div>
   </div>
 
@@ -583,6 +629,7 @@
     let pickerMode = 'ingredients';
     let scannerTarget = 'pantry';
     let html5QrCode = null;
+    let currentChartRange = 'week'; // 'week' o 'month'
 
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
@@ -606,7 +653,6 @@
       document.documentElement.style.setProperty('--green-dark', colorObj.darkHex);
       document.documentElement.style.setProperty('--green-light', colorObj.lightHex);
 
-      // Aggiorna il colore della barra di sistema in alto e in basso in base allo sfondo corrente
       const bgColor = settings.darkMode ? '#121212' : '#FAFAFA';
       const metaThemeColor = document.getElementById('meta-theme-color');
       if (metaThemeColor) metaThemeColor.setAttribute('content', bgColor);
@@ -1299,25 +1345,130 @@
       }
     }
 
+    function setChartRange(range) {
+      currentChartRange = range;
+      document.getElementById('chart-range-week').className = 'main-type-btn' + (range === 'week' ? ' active' : '');
+      document.getElementById('chart-range-month').className = 'main-type-btn' + (range === 'month' ? ' active' : '');
+      renderStats();
+    }
+
     function renderStats() {
+      let daysCount = currentChartRange === 'week' ? 7 : 30;
       let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
+      let chartData = [];
+      let maxKcal = 500; // per scalare le barre
+
+      let todayIso = getTodayIsoString();
+      let todayKcal = 0;
+
+      for (let i = daysCount - 1; i >= 0; i--) {
+        let d = new Date(); d.setDate(d.getDate() - i);
+        let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        let entries = diary.filter(e => e.date === iso);
+        let dayKcal = entries.reduce((s, e) => s + e.kcal, 0);
+        
+        if (iso === todayIso) todayKcal = dayKcal;
+
+        if (entries.length > 0) {
+          activeDays++;
+          let dayP = entries.reduce((s, e) => s + e.prot, 0);
+          let dayC = entries.reduce((s, e) => s + e.carb, 0);
+          let dayF = entries.reduce((s, e) => s + e.fat, 0);
+          sumK += dayKcal; sumP += dayP; sumC += dayC; sumF += dayF;
+        }
+        if (dayKcal > maxKcal) maxKcal = dayKcal;
+
+        let label = `${d.getDate()}/${d.getMonth()+1}`;
+        chartData.push({ label, kcal: dayKcal, isToday: (iso === todayIso) });
+      }
+
+      let div = activeDays > 0 ? activeDays : 1;
+      let avgKcal = Math.round(sumK / div);
+
+      // Rendering delle barre del grafico
+      const chartContainer = document.getElementById('calorie-chart-bars');
+      chartContainer.innerHTML = '';
+      chartData.forEach(item => {
+        let heightPercent = maxKcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 8;
+        const col = document.createElement('div');
+        col.className = 'chart-col';
+        col.innerHTML = `
+          <div style="font-size: 9px; color: var(--muted); margin-bottom: 2px;">${item.kcal > 0 ? Math.round(item.kcal) : ''}</div>
+          <div class="chart-bar ${item.isToday ? 'today' : ''}" style="height: ${heightPercent}%;"></div>
+          <div class="chart-label">${currentChartRange === 'month' ? '' : item.label}</div>
+        `;
+        chartContainer.appendChild(col);
+      });
+
+      document.getElementById('stat-avg-kcal').innerText = avgKcal + ' kcal';
+      
+      // Calcolo percentuale di discostamento tra oggi e la media
+      let diffPercent = avgKcal > 0 ? Math.round(((todayKcal - avgKcal) / avgKcal) * 100) : 0;
+      let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
+      const diffEl = document.getElementById('stat-kcal-diff');
+      diffEl.innerText = diffString;
+      diffEl.style.color = diffPercent > 10 ? 'var(--red)' : (diffPercent < -10 ? 'var(--muted)' : 'var(--green)');
+
+      // Macronutrienti medi
+      document.getElementById('stat-avg-prot').innerText = Math.round(sumP / div) + 'g';
+      document.getElementById('stat-avg-carb').innerText = Math.round(sumC / div) + 'g';
+      document.getElementById('stat-avg-fat').innerText = Math.round(sumF / div) + 'g';
+
+      // History & Repository
+      document.getElementById('stat-total-pantry').innerText = pantry.length;
+      document.getElementById('stat-total-recipes').innerText = recipes.length;
+      document.getElementById('stat-total-entries').innerText = diary.length;
+
+      generateAiReport();
+    }
+
+    function generateAiReport() {
+      const container = document.getElementById('ai-report-text');
+      if (!container) return;
+
+      let sumKcal = 0, loggedDays = 0;
+      let recentMeals = [];
+
       for (let i = 0; i < 7; i++) {
         let d = new Date(); d.setDate(d.getDate() - i);
         let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         let entries = diary.filter(e => e.date === iso);
         if (entries.length > 0) {
-          activeDays++;
-          entries.forEach(e => { sumK += e.kcal; sumP += e.prot; sumC += e.carb; sumF += e.fat; });
+          loggedDays++;
+          sumKcal += entries.reduce((sum, e) => sum + e.kcal, 0);
+          recentMeals.push(...entries);
         }
       }
-      let div = activeDays > 0 ? activeDays : 1;
-      document.getElementById('stat-avg-kcal').innerText = Math.round(sumK / div) + ' kcal';
-      document.getElementById('stat-avg-prot').innerText = Math.round(sumP / div) + 'g';
-      document.getElementById('stat-avg-carb').innerText = Math.round(sumC / div) + 'g';
-      document.getElementById('stat-avg-fat').innerText = Math.round(sumF / div) + 'g';
-      document.getElementById('stat-total-pantry').innerText = pantry.length;
-      document.getElementById('stat-total-recipes').innerText = recipes.length;
-      document.getElementById('stat-total-entries').innerText = diary.length;
+
+      if (loggedDays === 0) {
+        container.innerHTML = "Non ci sono abbastanza dati negli ultimi 7 giorni per generare un'analisi. Inizia a tracciare i tuoi pasti!";
+        return;
+      }
+
+      let avgKcal = Math.round(sumKcal / loggedDays);
+      let reportLines = [];
+
+      if (avgKcal < 1200) {
+        reportLines.push(`📉 Nell'ultima settimana hai registrato una media di <strong>${avgKcal} kcal/giorno</strong> su ${loggedDays} giorni attivi. È un apporto piuttosto basso.`);
+      } else {
+        reportLines.push(`📈 Ottimo ritmo! Negli ultimi ${loggedDays} giorni attivi hai mantenuto una media costante di circa <strong>${avgKcal} kcal al giorno</strong>.`);
+      }
+
+      if (loggedDays >= 5) {
+        reportLines.push(`🔥 Grande costanza: hai tracciato i pasti in <strong>${loggedDays} giorni su 7</strong>.`);
+      } else {
+        reportLines.push(`📌 Hai registrato dati in <strong>${loggedDays} giorni su 7</strong>: prova ad aumentare la frequenza.`);
+      }
+
+      let mealCounts = {};
+      recentMeals.forEach(m => { mealCounts[m.name] = (mealCounts[m.name] || 0) + 1; });
+      let favoriteFood = Object.keys(mealCounts).sort((a, b) => mealCounts[b] - mealCounts[a])[0];
+
+      if (favoriteFood) {
+        reportLines.push(`🥗 Il tuo alimento o ricetta più loggato di recente è <strong>${favoriteFood}</strong>.`);
+      }
+
+      container.innerHTML = reportLines.join('<br><br>');
     }
 
     function renderColorPicker() {
@@ -1381,7 +1532,7 @@
             name: p.product_name || 'Scanned', barcode: code,
             kcal: Math.round(n['energy-kcal_100g'] || 0),
             prot: Number((n.proteins_100g || 0).toFixed(1)),
-            carb: Number((n.carbohydrates_100g || 0), (n.carbohydrates_100g || 0).toFixed(1)),
+            carb: Number((n.carbohydrates_100g || 0).toFixed(1)),
             fat: Number((n.fat_100g || 0).toFixed(1))
           });
         } else { openNewIngredientModal({ barcode: code }); }
