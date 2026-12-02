@@ -125,8 +125,9 @@
     .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
 
     .search-row-flex { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
-    .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
-    .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); }
+    .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
+    .quick-add-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
 
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
@@ -387,7 +388,9 @@
 
       <div class="search-row-flex">
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" />
-        <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">⚡</div>
+        <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">
+          <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
+        </div>
       </div>
 
       <div id="picker-list" style="max-height: 36vh; overflow-y: auto; margin-bottom: 16px; margin-top: 10px;"></div>
