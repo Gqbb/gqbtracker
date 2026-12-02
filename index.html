@@ -136,21 +136,28 @@
     .stat-label { color: var(--muted); font-weight: 500; }
     .stat-value { font-weight: 700; color: var(--text); }
 
-    /* Stats Sections Styles */
+    /* Stats Section Header with Poligonal SVG Icon */
     .stats-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .stats-title-group { display: flex; align-items: center; gap: 8px; }
     .stats-section-title { font-size: 17px; font-weight: 700; color: var(--text); }
+    .stats-icon-svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
     .chart-container { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding-top: 20px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
     .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; min-width: 16px; }
     .chart-bar { width: 100%; background: var(--macro-bg); border-radius: 6px 6px 0 0; transition: height 0.3s ease; }
     .chart-bar.today { background: var(--green); }
     .chart-label { font-size: 9px; color: var(--muted); margin-top: 6px; text-align: center; }
 
-    /* Macro Progress Bars */
-    .macro-progress-item { margin-bottom: 14px; }
-    .macro-progress-item:last-child { margin-bottom: 0; }
-    .macro-progress-info { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
-    .macro-bar-bg { width: 100%; height: 10px; background: var(--macro-bg); border-radius: 6px; overflow: hidden; border: 1px solid var(--border); }
-    .macro-bar-fill { height: 100%; background: var(--green); border-radius: 6px; transition: width 0.3s ease; }
+    /* Macro 7-day Multi-bar Container */
+    .macro-day-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .macro-day-row:last-child { border-bottom: none; }
+    .macro-day-label { width: 50px; font-weight: 600; color: var(--muted); }
+    .macro-bars-group { display: flex; gap: 4px; flex: 1; height: 16px; align-items: flex-end; background: var(--macro-bg); border-radius: 4px; padding: 2px; }
+    .macro-sub-bar { flex: 1; height: 100%; border-radius: 2px; transition: height 0.3s; }
+    .bar-prot { background: var(--green); }
+    .bar-carb { background: #3B82F6; }
+    .bar-fat { background: #F59E0B; }
+    .macro-day-vals { width: 110px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
 
     .bottom-nav { 
       position: fixed; 
@@ -329,7 +336,10 @@
       <!-- SECTION 1: CALORIES & TREND -->
       <div class="card">
         <div class="stats-section-header">
-          <span class="stats-section-title">🔥 Calorie Trend</span>
+          <div class="stats-title-group">
+            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
+            <span class="stats-section-title">Calorie Trend</span>
+          </div>
           <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
             <button class="main-type-btn active" id="chart-range-week" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;">7 Days</button>
             <button class="main-type-btn" id="chart-range-month" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;">30 Days</button>
@@ -348,12 +358,22 @@
         </div>
       </div>
 
-      <!-- SECTION 2: MACRONUTRIENTS -->
+      <!-- SECTION 2: MACRONUTRIENTS (7-day Multi-bar breakdown) -->
       <div class="card">
         <div class="stats-section-header">
-          <span class="stats-section-title">🥗 Macronutrients (Average)</span>
+          <div class="stats-title-group">
+            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+            <span class="stats-section-title">Macronutrients Trend</span>
+          </div>
         </div>
-        <div id="macros-progress-container"></div>
+        
+        <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
+
+        <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+          <div class="stat-row"><span class="stat-label">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g <span id="diff-prot" style="font-size:11px; margin-left:4px;"></span></span></div>
+          <div class="stat-row"><span class="stat-label">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g <span id="diff-carb" style="font-size:11px; margin-left:4px;"></span></span></div>
+          <div class="stat-row"><span class="stat-label">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g <span id="diff-fat" style="font-size:11px; margin-left:4px;"></span></span></div>
+        </div>
       </div>
 
       <!-- SECTION 3: REPOSITORY & HISTORY -->
@@ -1350,39 +1370,44 @@
     function renderStats() {
       let daysCount = currentChartRange === 'week' ? 7 : 30;
       let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
-      let chartData = [];
-      let maxKcal = 100; // Valore di sicurezza iniziale
-
+      let maxKcal = 100;
       let todayIso = getTodayIsoString();
-      let todayKcal = 0;
+      let todayKcal = 0, todayP = 0, todayC = 0, todayF = 0;
 
-      // Prima passata per raccogliere i dati e trovare il massimo reale
       let rawDays = [];
       for (let i = daysCount - 1; i >= 0; i--) {
         let d = new Date(); d.setDate(d.getDate() - i);
         let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
         let entries = diary.filter(e => e.date === iso);
         let dayKcal = entries.reduce((s, e) => s + e.kcal, 0);
+        let dayP = entries.reduce((s, e) => s + e.prot, 0);
+        let dayC = entries.reduce((s, e) => s + e.carb, 0);
+        let dayF = entries.reduce((s, e) => s + e.fat, 0);
         
-        if (iso === todayIso) todayKcal = dayKcal;
+        if (iso === todayIso) {
+          todayKcal = dayKcal;
+          todayP = dayP;
+          todayC = dayC;
+          todayF = dayF;
+        }
 
         if (entries.length > 0) {
           activeDays++;
-          let dayP = entries.reduce((s, e) => s + e.prot, 0);
-          let dayC = entries.reduce((s, e) => s + e.carb, 0);
-          let dayF = entries.reduce((s, e) => s + e.fat, 0);
           sumK += dayKcal; sumP += dayP; sumC += dayC; sumF += dayF;
         }
         if (dayKcal > maxKcal) maxKcal = dayKcal;
 
         let label = `${d.getDate()}/${d.getMonth()+1}`;
-        rawDays.push({ label, kcal: dayKcal, isToday: (iso === todayIso) });
+        rawDays.push({ label, kcal: dayKcal, prot: dayP, carb: dayC, fat: dayF, isToday: (iso === todayIso) });
       }
 
       let div = activeDays > 0 ? activeDays : 1;
       let avgKcal = Math.round(sumK / div);
+      let avgP = Math.round(sumP / div);
+      let avgC = Math.round(sumC / div);
+      let avgF = Math.round(sumF / div);
 
-      // Rendering delle barre proporzionali
+      // Rendering Calorie Chart Bars (Proportional height)
       const chartContainer = document.getElementById('calorie-chart-bars');
       chartContainer.innerHTML = '';
       rawDays.forEach(item => {
@@ -1405,28 +1430,56 @@
       diffEl.innerText = diffString;
       diffEl.style.color = diffPercent > 10 ? 'var(--red)' : (diffPercent < -10 ? 'var(--muted)' : 'var(--green)');
 
-      // Macronutrienti medi con barre di progresso visive
-      let avgP = Math.round(sumP / div);
-      let avgC = Math.round(sumC / div);
-      let avgF = Math.round(sumF / div);
+      // Rendering 7-day Macronutrients Vertical Multi-bars
+      const macroWeeklyContainer = document.getElementById('macros-weekly-container');
+      macroWeeklyContainer.innerHTML = '';
+      
+      // Calcoliamo il massimo macro per scalare le barrette nei 7 giorni
+      let maxMacroVal = 50;
+      rawDays.slice(-7).forEach(d => {
+        if (d.prot > maxMacroVal) maxMacroVal = d.prot;
+        if (d.carb > maxMacroVal) maxMacroVal = d.carb;
+        if (d.fat > maxMacroVal) maxMacroVal = d.fat;
+      });
 
-      const macroContainer = document.getElementById('macros-progress-container');
-      macroContainer.innerHTML = `
-        <div class="macro-progress-item">
-          <div class="macro-progress-info"><span>Protein</span><span>${avgP}g / ${settings.prot}g</span></div>
-          <div class="macro-bar-bg"><div class="macro-bar-fill" style="width: ${Math.min(100, Math.round((avgP / settings.prot) * 100))}%;"></div></div>
-        </div>
-        <div class="macro-progress-item">
-          <div class="macro-progress-info"><span>Carbs</span><span>${avgC}g / ${settings.carb}g</span></div>
-          <div class="macro-bar-bg"><div class="macro-bar-fill" style="width: ${Math.min(100, Math.round((avgC / settings.carb) * 100))}%;"></div></div>
-        </div>
-        <div class="macro-progress-item">
-          <div class="macro-progress-info"><span>Fat</span><span>${avgF}g / ${settings.fat}g</span></div>
-          <div class="macro-bar-bg"><div class="macro-bar-fill" style="width: ${Math.min(100, Math.round((avgF / settings.fat) * 100))}%;"></div></div>
-        </div>
-      `;
+      rawDays.slice(-7).forEach(day => {
+        let pPct = Math.min(100, Math.round((day.prot / maxMacroVal) * 100));
+        let cPct = Math.min(100, Math.round((day.carb / maxMacroVal) * 100));
+        let fPct = Math.min(100, Math.round((day.fat / maxMacroVal) * 100));
 
-      // History & Repository
+        const row = document.createElement('div');
+        row.className = 'macro-day-row';
+        row.innerHTML = `
+          <span class="macro-day-label">${day.label}</span>
+          <div class="macro-bars-group">
+            <div class="macro-sub-bar bar-prot" style="height: ${pPct}%" title="Protein: ${Math.round(day.prot)}g"></div>
+            <div class="macro-sub-bar bar-carb" style="height: ${cPct}%" title="Carbs: ${Math.round(day.carb)}g"></div>
+            <div class="macro-sub-bar bar-fat" style="height: ${fPct}%" title="Fat: ${Math.round(day.fat)}g"></div>
+          </div>
+          <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
+        `;
+        macroWeeklyContainer.appendChild(row);
+      });
+
+      // Averages and variances for individual macros
+      document.getElementById('stat-avg-prot').innerHTML = `${avgP}g <span id="diff-prot" style="font-size:11px; margin-left:4px;"></span>`;
+      document.getElementById('stat-avg-carb').innerHTML = `${avgC}g <span id="diff-carb" style="font-size:11px; margin-left:4px;"></span>`;
+      document.getElementById('stat-avg-fat').innerHTML = `${avgF}g <span id="diff-fat" style="font-size:11px; margin-left:4px;"></span>`;
+
+      const renderMacroDiff = (elementId, todayVal, avgVal) => {
+        let el = document.getElementById(elementId);
+        if (!el) return;
+        let diff = avgVal > 0 ? Math.round(((todayVal - avgVal) / avgVal) * 100) : 0;
+        let str = (diff >= 0 ? '+' : '') + diff + '%';
+        el.innerText = `(${str} vs avg)`;
+        el.style.color = diff > 15 ? 'var(--red)' : (diff < -15 ? 'var(--muted)' : 'var(--green)');
+      };
+
+      renderMacroDiff('diff-prot', todayP, avgP);
+      renderMacroDiff('diff-carb', todayC, avgC);
+      renderMacroDiff('diff-fat', todayF, avgF);
+
+      // Repository & History counts
       document.getElementById('stat-total-pantry').innerText = pantry.length;
       document.getElementById('stat-total-recipes').innerText = recipes.length;
       document.getElementById('stat-total-entries').innerText = diary.length;
@@ -1468,6 +1521,13 @@
       settings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
       settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
       settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
+      
+      // Salvataggio sicuro del colore d'accento attivo
+      let activeCircle = document.querySelector('.color-circle.selected');
+      if (activeCircle) {
+        settings.accentColor = activeCircle.style.backgroundColor;
+      }
+
       applyTheme(); persist(); closeModals(); renderDiary();
     }
 
