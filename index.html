@@ -124,8 +124,9 @@
     .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
     .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
 
-    .quick-add-btn-banner { background: var(--green-light); border: 1px dashed var(--green); color: var(--green-dark); border-radius: 14px; padding: 12px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-    [data-theme="dark"] .quick-add-btn-banner { background: #15291e; color: var(--green); border-color: var(--green); }
+    .search-row-flex { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
+    .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; flex-shrink: 0; transition: background 0.2s; }
+    .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); }
 
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
@@ -379,25 +380,17 @@
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
 
-      <!-- Quick Add Banner -->
-      <div class="quick-add-btn-banner" onclick="openQuickAddModal()">
-        ⚡ Quick Add (Calorie al volo)
-      </div>
-
       <div class="pantry-controls" style="margin-bottom: 12px;">
         <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')">Ingredients</div>
         <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')">Recipes</div>
       </div>
 
-      <div class="pantry-controls" style="margin-bottom: 12px;">
-        <div class="pantry-tab-btn active" id="pick-view-all" onclick="setPickerViewMode('all')">All</div>
-        <div class="pantry-tab-btn" id="pick-view-meals" onclick="setPickerViewMode('meals')">Group by Meal</div>
+      <div class="search-row-flex">
+        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" />
+        <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">⚡</div>
       </div>
 
-      <div class="input-group">
-        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" />
-      </div>
-      <div id="picker-list" style="max-height: 32vh; overflow-y: auto; margin-bottom: 16px;"></div>
+      <div id="picker-list" style="max-height: 36vh; overflow-y: auto; margin-bottom: 16px; margin-top: 10px;"></div>
     </div>
   </div>
 
@@ -571,7 +564,6 @@
     let selectedItem = null;
     let isItemRecipe = false;
     let pickerMode = 'ingredients';
-    let pickerViewModel = 'all'; // 'all' or 'meals'
     let scannerTarget = 'pantry';
     let html5QrCode = null;
 
@@ -798,7 +790,6 @@
           });
         }
       } else {
-        // Recipes Tab with all/meals support
         let filtered = recipes.filter(r => r.name.toLowerCase().includes(q));
         if (pantryViewMode === 'all') {
           const card = document.createElement('div');
@@ -884,7 +875,6 @@
       document.getElementById('picker-modal-title').innerText = `Add to ${meal}`;
       document.getElementById('picker-search').value = '';
       setPickerMode('ingredients');
-      setPickerViewMode('all');
       document.getElementById('modal-picker').classList.add('open');
     }
 
@@ -892,13 +882,6 @@
       pickerMode = mode;
       document.getElementById('pick-tab-ing').className = 'pantry-tab-btn' + (mode === 'ingredients' ? ' active' : '');
       document.getElementById('pick-tab-rec').className = 'pantry-tab-btn' + (mode === 'recipes' ? ' active' : '');
-      renderPickerList();
-    }
-
-    function setPickerViewMode(vMode) {
-      pickerViewModel = vMode;
-      document.getElementById('pick-view-all').className = 'pantry-tab-btn' + (vMode === 'all' ? ' active' : '');
-      document.getElementById('pick-view-meals').className = 'pantry-tab-btn' + (vMode === 'meals' ? ' active' : '');
       renderPickerList();
     }
 
@@ -914,7 +897,7 @@
           return;
         }
 
-        if (pickerViewModel === 'all' && !q) {
+        if (!q) {
           let mealEntries = diary.filter(e => e.meal === activeMeal && !e.isRecipe);
           let counts = {};
           mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
@@ -944,14 +927,13 @@
           allItems.forEach(item => list.appendChild(createPickerRow(item)));
         }
       } else {
-        // Recipes Picker
         let allRecs = recipes.filter(r => r.name.toLowerCase().includes(q));
         if (allRecs.length === 0) {
           list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No recipes found</div>`;
           return;
         }
 
-        if (pickerViewModel === 'all' && !q) {
+        if (!q) {
           let mealEntries = diary.filter(e => e.meal === activeMeal && e.isRecipe);
           let counts = {};
           mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
