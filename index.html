@@ -116,8 +116,14 @@
     .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
+    /* Selettori Principali (Ingredients vs Recipes) */
+    .main-type-switch { display: flex; gap: 8px; margin-bottom: 12px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
+    .main-type-btn { flex: 1; background: transparent; border: none; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s; }
+    .main-type-btn.active { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
+
+    /* Sottocontrolli Filtro (All vs Grouped by Meal) */
     .pantry-controls { display: flex; gap: 8px; margin-bottom: 14px; }
-    .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px; font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
+    .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
     .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
 
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
@@ -259,17 +265,19 @@
         <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </button>
-        <button class="circle-btn" onclick="openNewIngredientModal()" title="Add Manually">
+        <button class="circle-btn" onclick="openGlobalAddModal()" title="Add New">
           <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
       </div>
     </div>
     <div class="container">
-      <div class="pantry-controls" style="margin-top: 4px;">
-        <div class="pantry-tab-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')">Ingredients</div>
-        <div class="pantry-tab-btn" id="p-tab-rec" onclick="setMainTab('recipes')">Recipes</div>
+      <!-- Tab Principale (Ingredients / Recipes) ben distinta -->
+      <div class="main-type-switch">
+        <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')">Ingredients</button>
+        <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')">Recipes</button>
       </div>
 
+      <!-- Sottocontrolli Filtro -->
       <div id="sub-pantry-controls" class="pantry-controls">
         <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')">All</div>
         <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')">Group by Meal</div>
@@ -656,7 +664,6 @@
           mealEntries.forEach(item => {
             const iconHtml = settings.showIcons !== false ? `<div class="food-icon">${item.icon || '🌿'}</div>` : '';
             
-            // Sotto-ingredienti indentati se è una ricetta
             let sublistHtml = '';
             if (item.isRecipe && item.subItems && item.subItems.length > 0) {
               let subItemsRows = item.subItems.map(sub => `
@@ -695,8 +702,8 @@
 
     function setMainTab(tab) {
       mainPantryTab = tab;
-      document.getElementById('p-tab-ing').className = 'pantry-tab-btn' + (tab === 'ingredients' ? ' active' : '');
-      document.getElementById('p-tab-rec').className = 'pantry-tab-btn' + (tab === 'recipes' ? ' active' : '');
+      document.getElementById('p-tab-ing').className = 'main-type-btn' + (tab === 'ingredients' ? ' active' : '');
+      document.getElementById('p-tab-rec').className = 'main-type-btn' + (tab === 'recipes' ? ' active' : '');
       
       const sub = document.getElementById('sub-pantry-controls');
       const scanBtn = document.getElementById('btn-scan-pantry');
@@ -719,6 +726,14 @@
       document.getElementById('pantry-tab-all').className = 'pantry-tab-btn' + (mode === 'all' ? ' active' : '');
       document.getElementById('pantry-tab-meals').className = 'pantry-tab-btn' + (mode === 'meals' ? ' active' : '');
       renderPantrySection();
+    }
+
+    function openGlobalAddModal() {
+      if (mainPantryTab === 'ingredients') {
+        openNewIngredientModal();
+      } else {
+        openNewRecipeModal();
+      }
     }
 
     function renderPantrySection() {
@@ -747,7 +762,6 @@
           });
         }
       } else {
-        // Recipes Tab
         let filtered = recipes.filter(r => r.name.toLowerCase().includes(q));
         const card = document.createElement('div');
         card.className = 'card'; card.style.padding = '6px 16px';
@@ -967,7 +981,6 @@
       renderDiary();
     }
 
-    // Recipe builder management
     function openNewRecipeModal(recipe = null) {
       if (recipe) {
         currentRecipeBuilder = JSON.parse(JSON.stringify(recipe));
@@ -1079,7 +1092,6 @@
       }
     }
 
-    // Ingredient modal management
     function openNewIngredientModal(prefill = {}) {
       document.getElementById('ing-edit-id').value = prefill.id || '';
       document.getElementById('ing-modal-title').innerText = prefill.id ? 'Edit Ingredient' : 'New Ingredient (per 100g)';
