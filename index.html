@@ -116,22 +116,22 @@
     .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
     .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
 
-    /* Selettori Principali (Ingredients vs Recipes) */
     .main-type-switch { display: flex; gap: 8px; margin-bottom: 12px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
     .main-type-btn { flex: 1; background: transparent; border: none; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s; }
     .main-type-btn.active { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
 
-    /* Sottocontrolli Filtro (All vs Grouped by Meal) */
     .pantry-controls { display: flex; gap: 8px; margin-bottom: 14px; }
     .pantry-tab-btn { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 9px; font-size: 12px; font-weight: 600; color: var(--muted); cursor: pointer; text-align: center; }
     .pantry-tab-btn.active { background: var(--green); border-color: var(--green); color: #FFF; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
+
+    .quick-add-btn-banner { background: var(--green-light); border: 1px dashed var(--green); color: var(--green-dark); border-radius: 14px; padding: 12px; font-size: 14px; font-weight: 700; text-align: center; cursor: pointer; margin-bottom: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+    [data-theme="dark"] .quick-add-btn-banner { background: #15291e; color: var(--green); border-color: var(--green); }
 
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
     .stat-label { color: var(--muted); font-weight: 500; }
     .stat-value { font-weight: 700; color: var(--text); }
 
-    /* Navbar Fluttuante */
     .bottom-nav { 
       position: fixed; 
       bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px))); 
@@ -271,14 +271,12 @@
       </div>
     </div>
     <div class="container">
-      <!-- Tab Principale (Ingredients / Recipes) ben distinta -->
       <div class="main-type-switch">
         <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')">Ingredients</button>
         <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')">Recipes</button>
       </div>
 
-      <!-- Sottocontrolli Filtro -->
-      <div id="sub-pantry-controls" class="pantry-controls">
+      <div class="pantry-controls">
         <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')">All</div>
         <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')">Group by Meal</div>
       </div>
@@ -380,14 +378,54 @@
         <span class="modal-header-title" id="picker-modal-title">Select Item</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
+
+      <!-- Quick Add Banner -->
+      <div class="quick-add-btn-banner" onclick="openQuickAddModal()">
+        ⚡ Quick Add (Calorie al volo)
+      </div>
+
       <div class="pantry-controls" style="margin-bottom: 12px;">
         <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')">Ingredients</div>
         <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')">Recipes</div>
       </div>
+
+      <div class="pantry-controls" style="margin-bottom: 12px;">
+        <div class="pantry-tab-btn active" id="pick-view-all" onclick="setPickerViewMode('all')">All</div>
+        <div class="pantry-tab-btn" id="pick-view-meals" onclick="setPickerViewMode('meals')">Group by Meal</div>
+      </div>
+
       <div class="input-group">
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" />
       </div>
-      <div id="picker-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 16px;"></div>
+      <div id="picker-list" style="max-height: 32vh; overflow-y: auto; margin-bottom: 16px;"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: QUICK ADD DIRECT -->
+  <div class="modal-backdrop" id="modal-quick-add">
+    <div class="modal-sheet" style="padding-top: 30px;">
+      <div class="header" style="padding: 0 0 20px 0; position: static;">
+        <span class="modal-header-title">Quick Add</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+
+      <div class="input-group">
+        <label>Food / Meal Name</label>
+        <input type="text" id="qa-name" class="input-field" placeholder="e.g. Snack bar, Restaurant meal" />
+      </div>
+
+      <div class="input-group">
+        <label>Calories (kcal) *</label>
+        <input type="number" id="qa-kcal" class="input-field" inputmode="decimal" placeholder="0" />
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>Protein (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label>Carbs (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+      </div>
+      <div class="input-group"><label>Fat (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
+
+      <button class="btn-primary" onclick="confirmQuickAdd()">Add to Diary</button>
     </div>
   </div>
 
@@ -533,12 +571,13 @@
     let selectedItem = null;
     let isItemRecipe = false;
     let pickerMode = 'ingredients';
+    let pickerViewModel = 'all'; // 'all' or 'meals'
     let scannerTarget = 'pantry';
     let html5QrCode = null;
 
     const tabsOrder = ['diary', 'ingredients', 'stats'];
     let currentTab = 'diary';
-    let mainPantryTab = 'ingredients'; // 'ingredients' or 'recipes'
+    let mainPantryTab = 'ingredients';
     let pantryViewMode = 'all';
 
     let currentRecipeBuilder = { id: '', name: '', icon: '🍳', items: [] };
@@ -679,7 +718,7 @@
               <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}">
                 ${iconHtml}
                 <div class="food-info">
-                  <div class="food-name">${item.name} (${item.quantityLabel || (item.grams + 'g')})</div>
+                  <div class="food-name">${item.name} ${item.quantityLabel ? '('+item.quantityLabel+')' : ''}</div>
                   <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
                 </div>
                 <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
@@ -705,16 +744,13 @@
       document.getElementById('p-tab-ing').className = 'main-type-btn' + (tab === 'ingredients' ? ' active' : '');
       document.getElementById('p-tab-rec').className = 'main-type-btn' + (tab === 'recipes' ? ' active' : '');
       
-      const sub = document.getElementById('sub-pantry-controls');
       const scanBtn = document.getElementById('btn-scan-pantry');
       const title = document.getElementById('pantry-header-title');
 
       if (tab === 'ingredients') {
-        sub.style.display = 'flex';
         scanBtn.style.display = 'flex';
         title.innerText = 'Ingredients';
       } else {
-        sub.style.display = 'none';
         scanBtn.style.display = 'none';
         title.innerText = 'Recipes';
       }
@@ -762,19 +798,33 @@
           });
         }
       } else {
+        // Recipes Tab with all/meals support
         let filtered = recipes.filter(r => r.name.toLowerCase().includes(q));
-        const card = document.createElement('div');
-        card.className = 'card'; card.style.padding = '6px 16px';
-        if (filtered.length === 0) {
-          card.innerHTML = `
-            <div style="padding:20px 0; text-align:center;">
-              <div style="color:var(--muted); font-size:14px; margin-bottom:12px;">No recipes created yet.</div>
-              <button class="btn-primary" onclick="openNewRecipeModal()" style="max-width:200px; margin:0 auto;">Create Recipe</button>
-            </div>`;
+        if (pantryViewMode === 'all') {
+          const card = document.createElement('div');
+          card.className = 'card'; card.style.padding = '6px 16px';
+          if (filtered.length === 0) {
+            card.innerHTML = `
+              <div style="padding:20px 0; text-align:center;">
+                <div style="color:var(--muted); font-size:14px; margin-bottom:12px;">No recipes created yet.</div>
+                <button class="btn-primary" onclick="openNewRecipeModal()" style="max-width:200px; margin:0 auto;">Create Recipe</button>
+              </div>`;
+          } else {
+            filtered.forEach(recipe => card.appendChild(createRecipeRow(recipe)));
+          }
+          container.appendChild(card);
         } else {
-          filtered.forEach(recipe => card.appendChild(createRecipeRow(recipe)));
+          ['Breakfast', 'Lunch', 'Dinner', 'Snack'].forEach(meal => {
+            let names = [...new Set(diary.filter(e => e.meal === meal && e.isRecipe).map(e => e.name))];
+            let matched = recipes.filter(r => names.includes(r.name) && r.name.toLowerCase().includes(q));
+            const card = document.createElement('div'); card.className = 'card';
+            let rows = matched.length === 0 ? `<div style="font-size:13px; color:var(--muted);">No recipes logged for ${meal}</div>` : matched.map(r => {
+              const d = document.createElement('div'); d.appendChild(createRecipeRow(r)); return d.innerHTML;
+            }).join('');
+            card.innerHTML = `<div style="font-size: 17px; font-weight: 700; margin-bottom: 10px;">${meal}</div>${rows}`;
+            container.appendChild(card);
+          });
         }
-        container.appendChild(card);
       }
     }
 
@@ -834,6 +884,7 @@
       document.getElementById('picker-modal-title').innerText = `Add to ${meal}`;
       document.getElementById('picker-search').value = '';
       setPickerMode('ingredients');
+      setPickerViewMode('all');
       document.getElementById('modal-picker').classList.add('open');
     }
 
@@ -844,39 +895,142 @@
       renderPickerList();
     }
 
+    function setPickerViewMode(vMode) {
+      pickerViewModel = vMode;
+      document.getElementById('pick-view-all').className = 'pantry-tab-btn' + (vMode === 'all' ? ' active' : '');
+      document.getElementById('pick-view-meals').className = 'pantry-tab-btn' + (vMode === 'meals' ? ' active' : '');
+      renderPickerList();
+    }
+
     function renderPickerList() {
       const q = (document.getElementById('picker-search').value || '').toLowerCase();
       const list = document.getElementById('picker-list');
       list.innerHTML = '';
 
       if (pickerMode === 'ingredients') {
-        let items = pantry.filter(i => i.name.toLowerCase().includes(q));
-        if (items.length === 0) list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No ingredients found</div>`;
-        items.forEach(item => {
-          const row = document.createElement('div');
-          row.className = 'pantry-item';
-          row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${item.icon || '🌿'}</div><div><div class="food-name">${item.name}</div><div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
-          row.onclick = () => { closeModals(); selectedItem = item; isItemRecipe = false; openGramsModal(); };
-          list.appendChild(row);
-        });
-      } else {
-        let recs = recipes.filter(r => r.name.toLowerCase().includes(q));
-        if (recs.length === 0) {
-          list.innerHTML = `
-            <div style="padding:20px; text-align:center;">
-              <div style="color:var(--muted); font-size:13px; margin-bottom:10px;">No recipes available</div>
-              <button class="btn-primary" onclick="closeModals(); switchTab('ingredients'); setMainTab('recipes'); openNewRecipeModal();" style="max-width:180px; margin:0 auto;">Create Recipe</button>
-            </div>`;
+        let allItems = pantry.filter(i => i.name.toLowerCase().includes(q));
+        if (allItems.length === 0) {
+          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No ingredients found</div>`;
+          return;
         }
-        recs.forEach(recipe => {
-          let t = calculateRecipeTotals(recipe);
-          const row = document.createElement('div');
-          row.className = 'pantry-item';
-          row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t.kcal)} kcal (${t.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
-          row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; openGramsModal(); };
-          list.appendChild(row);
-        });
+
+        if (pickerViewModel === 'all' && !q) {
+          let mealEntries = diary.filter(e => e.meal === activeMeal && !e.isRecipe);
+          let counts = {};
+          mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
+          let freqNames = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+          let frequent = allItems.filter(i => freqNames.includes(i.name));
+          let others = allItems.filter(i => !freqNames.includes(i.name));
+
+          if (frequent.length > 0) {
+            let fHead = document.createElement('div');
+            fHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
+            fHead.innerText = `Frequent for ${activeMeal}`;
+            list.appendChild(fHead);
+            frequent.forEach(item => list.appendChild(createPickerRow(item)));
+
+            let sep = document.createElement('hr');
+            sep.style.cssText = 'border:none; border-top:1px solid var(--border); margin:10px 0;';
+            list.appendChild(sep);
+
+            let oHead = document.createElement('div');
+            oHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
+            oHead.innerText = 'All Ingredients';
+            list.appendChild(oHead);
+          }
+          others.forEach(item => list.appendChild(createPickerRow(item)));
+        } else {
+          allItems.forEach(item => list.appendChild(createPickerRow(item)));
+        }
+      } else {
+        // Recipes Picker
+        let allRecs = recipes.filter(r => r.name.toLowerCase().includes(q));
+        if (allRecs.length === 0) {
+          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No recipes found</div>`;
+          return;
+        }
+
+        if (pickerViewModel === 'all' && !q) {
+          let mealEntries = diary.filter(e => e.meal === activeMeal && e.isRecipe);
+          let counts = {};
+          mealEntries.forEach(e => { counts[e.name] = (counts[e.name] || 0) + 1; });
+          let freqNames = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+
+          let frequent = allRecs.filter(r => freqNames.includes(r.name));
+          let others = allRecs.filter(r => !freqNames.includes(r.name));
+
+          if (frequent.length > 0) {
+            let fHead = document.createElement('div');
+            fHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
+            fHead.innerText = `Frequent Recipes for ${activeMeal}`;
+            list.appendChild(fHead);
+            frequent.forEach(rec => list.appendChild(createPickerRecipeRow(rec)));
+
+            let sep = document.createElement('hr');
+            sep.style.cssText = 'border:none; border-top:1px solid var(--border); margin:10px 0;';
+            list.appendChild(sep);
+          }
+          others.forEach(rec => list.appendChild(createPickerRecipeRow(rec)));
+        } else {
+          allRecs.forEach(rec => list.appendChild(createPickerRecipeRow(rec)));
+        }
       }
+    }
+
+    function createPickerRow(item) {
+      const row = document.createElement('div');
+      row.className = 'pantry-item';
+      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${item.icon || '🌿'}</div><div><div class="food-name">${item.name}</div><div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
+      row.onclick = () => { closeModals(); selectedItem = item; isItemRecipe = false; openGramsModal(); };
+      return row;
+    }
+
+    function createPickerRecipeRow(recipe) {
+      let t = calculateRecipeTotals(recipe);
+      const row = document.createElement('div');
+      row.className = 'pantry-item';
+      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t.kcal)} kcal (${t.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
+      row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; openGramsModal(); };
+      return row;
+    }
+
+    function openQuickAddModal() {
+      closeModals();
+      document.getElementById('qa-name').value = '';
+      document.getElementById('qa-kcal').value = '';
+      document.getElementById('qa-prot').value = '';
+      document.getElementById('qa-carb').value = '';
+      document.getElementById('qa-fat').value = '';
+      document.getElementById('modal-quick-add').classList.add('open');
+    }
+
+    function confirmQuickAdd() {
+      const kcal = parseFloat(document.getElementById('qa-kcal').value) || 0;
+      if (kcal <= 0) return alert('Enter at least calorie amount');
+      const name = document.getElementById('qa-name').value.trim() || 'Quick Meal';
+      const prot = parseFloat(document.getElementById('qa-prot').value) || 0;
+      const carb = parseFloat(document.getElementById('qa-carb').value) || 0;
+      const fat = parseFloat(document.getElementById('qa-fat').value) || 0;
+
+      diary.push({
+        id: Date.now().toString(),
+        date: selectedDate,
+        meal: activeMeal,
+        name: name,
+        icon: '⚡',
+        grams: 0,
+        quantityLabel: 'Quick Add',
+        kcal: kcal,
+        prot: prot,
+        carb: carb,
+        fat: fat,
+        isRecipe: false
+      });
+
+      persist();
+      closeModals();
+      renderDiary();
     }
 
     function openGramsModal() {
