@@ -1,6 +1,6 @@
 {
-  "name": "GqbTracker",
-  "short_name": "GqbT",
+  "name": "Daily Plate",
+  "short_name": "Daily Plate",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
