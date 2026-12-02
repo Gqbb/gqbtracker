@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#147D44" />
+  <meta name="theme-color" content="#FAFAFA" id="meta-theme-color" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <title>Daily Plate</title>
@@ -56,6 +56,7 @@
     body { 
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); 
+      background-color: var(--bg);
     }
 
     .header { 
@@ -604,6 +605,11 @@
       document.documentElement.style.setProperty('--green', colorObj.hex);
       document.documentElement.style.setProperty('--green-dark', colorObj.darkHex);
       document.documentElement.style.setProperty('--green-light', colorObj.lightHex);
+
+      // Aggiorna il colore della barra di sistema in alto e in basso in base allo sfondo corrente
+      const bgColor = settings.darkMode ? '#121212' : '#FAFAFA';
+      const metaThemeColor = document.getElementById('meta-theme-color');
+      if (metaThemeColor) metaThemeColor.setAttribute('content', bgColor);
     }
 
     function persist() {
@@ -1375,7 +1381,7 @@
             name: p.product_name || 'Scanned', barcode: code,
             kcal: Math.round(n['energy-kcal_100g'] || 0),
             prot: Number((n.proteins_100g || 0).toFixed(1)),
-            carb: Number((n.carbohydrates_100g || 0).toFixed(1)),
+            carb: Number((n.carbohydrates_100g || 0), (n.carbohydrates_100g || 0).toFixed(1)),
             fat: Number((n.fat_100g || 0).toFixed(1))
           });
         } else { openNewIngredientModal({ barcode: code }); }
