@@ -148,16 +148,14 @@
     .chart-bar.today { background: var(--green); }
     .chart-label { font-size: 9px; color: var(--muted); margin-top: 6px; text-align: center; }
 
-    /* Macro 7-day Multi-bar Container */
-    .macro-day-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    /* Macro 7-day Horizontal Multi-bar Container */
+    .macro-day-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
     .macro-day-row:last-child { border-bottom: none; }
-    .macro-day-label { width: 50px; font-weight: 600; color: var(--muted); }
-    .macro-bars-group { display: flex; gap: 4px; flex: 1; height: 16px; align-items: flex-end; background: var(--macro-bg); border-radius: 4px; padding: 2px; }
-    .macro-sub-bar { flex: 1; height: 100%; border-radius: 2px; transition: height 0.3s; }
-    .bar-prot { background: var(--green); }
-    .bar-carb { background: #3B82F6; }
-    .bar-fat { background: #F59E0B; }
-    .macro-day-vals { width: 110px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
+    .macro-day-label { width: 45px; font-weight: 600; color: var(--muted); font-size: 11px; }
+    .macro-bars-stack { display: flex; flex-direction: column; gap: 2px; flex: 1; margin: 0 10px; }
+    .macro-horiz-bar-bg { width: 100%; height: 5px; background: var(--macro-bg); border-radius: 3px; overflow: hidden; }
+    .macro-horiz-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+    .macro-day-vals { width: 90px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
 
     .bottom-nav { 
       position: fixed; 
@@ -358,7 +356,7 @@
         </div>
       </div>
 
-      <!-- SECTION 2: MACRONUTRIENTS (7-day Multi-bar breakdown) -->
+      <!-- SECTION 2: MACRONUTRIENTS (7-day Horizontal Multi-bar breakdown) -->
       <div class="card">
         <div class="stats-section-header">
           <div class="stats-title-group">
@@ -370,9 +368,9 @@
         <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
 
         <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-          <div class="stat-row"><span class="stat-label">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g <span id="diff-prot" style="font-size:11px; margin-left:4px;"></span></span></div>
-          <div class="stat-row"><span class="stat-label">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g <span id="diff-carb" style="font-size:11px; margin-left:4px;"></span></span></div>
-          <div class="stat-row"><span class="stat-label">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g <span id="diff-fat" style="font-size:11px; margin-left:4px;"></span></span></div>
+          <div class="stat-row"><span class="stat-label">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g <span id="diff-prot" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span></span></div>
+          <div class="stat-row"><span class="stat-label">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g <span id="diff-carb" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span></span></div>
+          <div class="stat-row"><span class="stat-label">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g <span id="diff-fat" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span></span></div>
         </div>
       </div>
 
@@ -1407,7 +1405,7 @@
       let avgC = Math.round(sumC / div);
       let avgF = Math.round(sumF / div);
 
-      // Rendering Calorie Chart Bars (Proportional height)
+      // Rendering Calorie Chart Bars
       const chartContainer = document.getElementById('calorie-chart-bars');
       chartContainer.innerHTML = '';
       rawDays.forEach(item => {
@@ -1428,13 +1426,12 @@
       let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
       const diffEl = document.getElementById('stat-kcal-diff');
       diffEl.innerText = diffString;
-      diffEl.style.color = diffPercent > 10 ? 'var(--red)' : (diffPercent < -10 ? 'var(--muted)' : 'var(--green)');
+      diffEl.style.color = 'var(--green)';
 
-      // Rendering 7-day Macronutrients Vertical Multi-bars
+      // Rendering 7-day Macronutrients Horizontal Multi-bars with accent color shades
       const macroWeeklyContainer = document.getElementById('macros-weekly-container');
       macroWeeklyContainer.innerHTML = '';
       
-      // Calcoliamo il massimo macro per scalare le barrette nei 7 giorni
       let maxMacroVal = 50;
       rawDays.slice(-7).forEach(d => {
         if (d.prot > maxMacroVal) maxMacroVal = d.prot;
@@ -1451,28 +1448,28 @@
         row.className = 'macro-day-row';
         row.innerHTML = `
           <span class="macro-day-label">${day.label}</span>
-          <div class="macro-bars-group">
-            <div class="macro-sub-bar bar-prot" style="height: ${pPct}%" title="Protein: ${Math.round(day.prot)}g"></div>
-            <div class="macro-sub-bar bar-carb" style="height: ${cPct}%" title="Carbs: ${Math.round(day.carb)}g"></div>
-            <div class="macro-sub-bar bar-fat" style="height: ${fPct}%" title="Fat: ${Math.round(day.fat)}g"></div>
+          <div class="macro-bars-stack">
+            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
+            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
+            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
           </div>
           <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
         `;
         macroWeeklyContainer.appendChild(row);
       });
 
-      // Averages and variances for individual macros
-      document.getElementById('stat-avg-prot').innerHTML = `${avgP}g <span id="diff-prot" style="font-size:11px; margin-left:4px;"></span>`;
-      document.getElementById('stat-avg-carb').innerHTML = `${avgC}g <span id="diff-carb" style="font-size:11px; margin-left:4px;"></span>`;
-      document.getElementById('stat-avg-fat').innerHTML = `${avgF}g <span id="diff-fat" style="font-size:11px; margin-left:4px;"></span>`;
+      // Averages and uniform accent-colored variances
+      document.getElementById('stat-avg-prot').innerHTML = `${avgP}g <span id="diff-prot" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span>`;
+      document.getElementById('stat-avg-carb').innerHTML = `${avgC}g <span id="diff-carb" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span>`;
+      document.getElementById('stat-avg-fat').innerHTML = `${avgF}g <span id="diff-fat" style="font-size:11px; margin-left:4px; font-weight:600; color:var(--green);"></span>`;
 
       const renderMacroDiff = (elementId, todayVal, avgVal) => {
         let el = document.getElementById(elementId);
         if (!el) return;
         let diff = avgVal > 0 ? Math.round(((todayVal - avgVal) / avgVal) * 100) : 0;
         let str = (diff >= 0 ? '+' : '') + diff + '%';
-        el.innerText = `(${str} vs avg)`;
-        el.style.color = diff > 15 ? 'var(--red)' : (diff < -15 ? 'var(--muted)' : 'var(--green)');
+        el.innerText = str;
+        el.style.color = 'var(--green)';
       };
 
       renderMacroDiff('diff-prot', todayP, avgP);
@@ -1522,7 +1519,6 @@
       settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
       settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
       
-      // Salvataggio sicuro del colore d'accento attivo
       let activeCircle = document.querySelector('.color-circle.selected');
       if (activeCircle) {
         settings.accentColor = activeCircle.style.backgroundColor;
