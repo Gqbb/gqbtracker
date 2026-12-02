@@ -69,10 +69,6 @@
       top: 0; 
       z-index: 10; 
     }
-
-    .modal-sheet .header {
-      background: transparent !important;
-    }
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
     .circle-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     
@@ -207,6 +203,10 @@
     }
     
     .modal-header-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
+    
+    .modal-sheet .header {
+      background: transparent !important;
+    }
 
     .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
@@ -454,6 +454,15 @@
 
       <div class="search-row-flex">
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" />
+        <!-- Tasto Scan Barcode -->
+        <div class="quick-add-icon-btn" onclick="startScannerForPicker()" title="Scan Barcode">
+          <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
+        </div>
+        <!-- Tasto Aggiungi Nuovo Ingrediente -->
+        <div class="quick-add-icon-btn" onclick="openNewIngredientFromPicker()" title="Add New Ingredient">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+        </div>
+        <!-- Tasto Quick Add (Fulmine) -->
         <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">
           <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
         </div>
@@ -1331,6 +1340,11 @@
     }
     function openEditIngredientModal(item) { openNewIngredientModal(item); }
 
+    function openNewIngredientFromPicker() {
+      closeModals();
+      openNewIngredientModal();
+    }
+
     function saveIngredientData() {
       const editId = document.getElementById('ing-edit-id').value;
       const name = document.getElementById('ing-name').value.trim();
@@ -1370,7 +1384,7 @@
     function renderStats() {
       let daysCount = currentChartRange === 'week' ? 7 : 30;
       let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
-      let maxKcal = 1; // Valore di sicurezza iniziale per evitare divisioni per zero
+      let maxKcal = 1;
       let todayIso = getTodayIsoString();
       let todayKcal = 0;
 
@@ -1404,7 +1418,6 @@
       let avgC = Math.round(sumC / div);
       let avgF = Math.round(sumF / div);
 
-      // Rendering Calorie Chart Bars con altezza proporzionale corretta
       const chartContainer = document.getElementById('calorie-chart-bars');
       chartContainer.innerHTML = '';
       rawDays.forEach(item => {
@@ -1427,7 +1440,6 @@
       diffEl.innerText = diffString;
       diffEl.style.color = 'var(--green)';
 
-      // Rendering 7-day Macronutrients Horizontal Multi-bars
       const macroWeeklyContainer = document.getElementById('macros-weekly-container');
       macroWeeklyContainer.innerHTML = '';
       
@@ -1473,6 +1485,7 @@
         const circle = document.createElement('div');
         circle.className = 'color-circle' + (settings.accentColor === p.hex ? ' selected' : '');
         circle.style.backgroundColor = p.hex;
+        circle.setAttribute('data-hex', p.hex);
         circle.onclick = () => {
           document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('selected'));
           circle.classList.add('selected');
@@ -1505,26 +1518,16 @@
       settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
       
       let activeCircle = document.querySelector('.color-circle.selected');
-      if (activeCircle) {
-        let matchedPalette = PALETTE.find(p => p.hex.toLowerCase() === rgbToHex(activeCircle.style.backgroundColor).toLowerCase() || p.hex.toLowerCase() === activeCircle.style.backgroundColor.toLowerCase());
-        if (matchedPalette) {
-          settings.accentColor = matchedPalette.hex;
-        }
+      if (activeCircle && activeCircle.getAttribute('data-hex')) {
+        settings.accentColor = activeCircle.getAttribute('data-hex');
       }
 
       applyTheme(); persist(); closeModals(); renderDiary();
     }
 
-    function rgbToHex(rgb) {
-      if (!rgb.startsWith('rgb')) return rgb;
-      let sep = rgb.indexOf(",") > -1 ? "," : " ";
-      rgb = rgb.substr(4).split(")")[0].split(sep);
-      let r = (+rgb[0]).toString(16), g = (+rgb[1]).toString(16), b = (+rgb[2]).toString(16);
-      if (r.length == 1) r = "0" + r; if (g.length == 1) g = "0" + g; if (b.length == 1) b = "0" + b;
-      return "#" + r + g + b;
-    }
-
     function startScannerForPantry() { scannerTarget = 'pantry'; startScanner(); }
+    function startScannerForPicker() { scannerTarget = 'picker'; startScanner(); }
+    
     function startScanner() {
       document.getElementById('modal-scanner').classList.add('open');
       document.getElementById('scanner-status').innerText = 'Starting camera...';
@@ -1536,7 +1539,16 @@
     async function stopScanner() { if (html5QrCode && html5QrCode.isScanning) await html5QrCode.stop(); closeModals(); }
     async function handleScannedBarcode(code) {
       let existing = pantry.find(i => i.barcode === code);
-      if (existing) { openEditIngredientModal(existing); return; }
+      if (existing) { 
+        if (scannerTarget === 'picker') {
+          selectedItem = existing;
+          isItemRecipe = false;
+          openGramsModal();
+        } else {
+          openEditIngredientModal(existing);
+        }
+        return; 
+      }
       try {
         let res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`);
         let data = await res.json();
