@@ -147,7 +147,6 @@
     .chart-bar.today { background: var(--green); }
     .chart-label { font-size: 9px; color: var(--muted); margin-top: 6px; text-align: center; }
 
-    /* Macro 7-day Horizontal Multi-bar Container */
     .macro-day-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
     .macro-day-row:last-child { border-bottom: none; }
     .macro-day-label { width: 45px; font-weight: 600; color: var(--muted); font-size: 11px; }
@@ -355,7 +354,7 @@
         </div>
       </div>
 
-      <!-- SECTION 2: MACRONUTRIENTS (7-day Horizontal Multi-bar breakdown) -->
+      <!-- SECTION 2: MACRONUTRIENTS -->
       <div class="card">
         <div class="stats-section-header">
           <div class="stats-title-group">
@@ -1367,7 +1366,7 @@
     function renderStats() {
       let daysCount = currentChartRange === 'week' ? 7 : 30;
       let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
-      let maxKcal = 100;
+      let maxKcal = 1; // Valore di sicurezza iniziale per evitare divisioni per zero
       let todayIso = getTodayIsoString();
       let todayKcal = 0;
 
@@ -1401,11 +1400,11 @@
       let avgC = Math.round(sumC / div);
       let avgF = Math.round(sumF / div);
 
-      // Rendering Calorie Chart Bars
+      // Rendering Calorie Chart Bars con altezza proporzionale corretta
       const chartContainer = document.getElementById('calorie-chart-bars');
       chartContainer.innerHTML = '';
       rawDays.forEach(item => {
-        let heightPercent = Math.max(6, Math.round((item.kcal / maxKcal) * 100));
+        let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
         const col = document.createElement('div');
         col.className = 'chart-col';
         col.innerHTML = `
@@ -1454,7 +1453,6 @@
         macroWeeklyContainer.appendChild(row);
       });
 
-      // Averages only (senza percentuali nei macronutrienti)
       document.getElementById('stat-avg-prot').innerText = `${avgP}g`;
       document.getElementById('stat-avg-carb').innerText = `${avgC}g`;
       document.getElementById('stat-avg-fat').innerText = `${avgF}g`;
