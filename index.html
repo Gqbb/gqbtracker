@@ -345,6 +345,34 @@
       outline: none;
       cursor: pointer;
     }
+    .silhouette-views-switch {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+      background: var(--macro-bg);
+      padding: 3px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .silhouette-view-btn {
+      flex: 1;
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 7px 4px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .silhouette-view-btn.active {
+      background: var(--card);
+      color: var(--text);
+      box-shadow: var(--shadow);
+    }
+
     .silhouette-wrapper {
       display: flex;
       align-items: center;
@@ -1709,6 +1737,7 @@
     let bodySectionOrder = JSON.parse(localStorage.getItem('dp_body_order')) || ['silhouette', 'bodygram'];
     let mainStatsTab = 'nutrition';
     let selectedSilhouetteExamId = null;
+    let activeSilhouetteMode = 'macro'; // 'macro', 'muscles', 'full'
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
@@ -1732,7 +1761,15 @@
       };
     }
     let activeBiaMetrics = new Set(['weight']);
-    let activeSilhouetteMetrics = new Set(['ffm', 'fm', 'bcm', 'smm', 'asmm', 'tbw', 'ecw', 'icw']);
+    let activeMacroSilhouette = new Set(['ffm', 'fm']);
+    let activeMusclesSilhouette = new Set(['smm', 'bcm', 'tbw']);
+    let activeFullSilhouette = new Set(['ffm', 'fm', 'bcm', 'smm', 'asmm', 'tbw', 'ecw', 'icw']);
+
+    function getActiveSilhouetteSet() {
+      if (activeSilhouetteMode === 'macro') return activeMacroSilhouette;
+      if (activeSilhouetteMode === 'muscles') return activeMusclesSilhouette;
+      return activeFullSilhouette;
+    }
 
     function t(key, vars = {}) {
       const dict = I18N[settings.lang] || I18N.en;
@@ -3337,13 +3374,19 @@
       renderStats();
     }
 
+    function setSilhouetteMode(mode) {
+      activeSilhouetteMode = mode;
+      renderStats();
+    }
+
     function toggleSilhouetteMetric(metricKey) {
-      if (activeSilhouetteMetrics.has(metricKey)) {
-        if (activeSilhouetteMetrics.size > 1) {
-          activeSilhouetteMetrics.delete(metricKey);
+      let activeSet = getActiveSilhouetteSet();
+      if (activeSet.has(metricKey)) {
+        if (activeSet.size > 1) {
+          activeSet.delete(metricKey);
         }
       } else {
-        activeSilhouetteMetrics.add(metricKey);
+        activeSet.add(metricKey);
       }
       renderStats();
     }
@@ -3392,36 +3435,46 @@
       const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
       const categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
-      const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
-      const liquidKeys = ['ecw', 'icw'];
+      let itemsToDisplay = [];
+      if (activeSilhouetteMode === 'macro') {
+        itemsToDisplay = [
+          { key: 'ffm', label: metricsMap['ffm'] || 'Lean Mass', val: Number(exam.ffm) || 0, color: biaConfig['ffm'].color },
+          { key: 'fm', label: metricsMap['fm'] || 'Fat Mass', val: Number(exam.fm) || 0, color: biaConfig['fm'].color }
+        ];
+      } else if (activeSilhouetteMode === 'muscles') {
+        itemsToDisplay = [
+          { key: 'smm', label: metricsMap['smm'] || 'Muscle', val: Number(exam.smm) || 0, color: biaConfig['smm'].color },
+          { key: 'bcm', label: metricsMap['bcm'] || 'Cell Mass', val: Number(exam.bcm) || 0, color: biaConfig['bcm'].color },
+          { key: 'tbw', label: metricsMap['tbw'] || 'Water', val: Number(exam.tbw) || 0, color: biaConfig['tbw'].color }
+        ];
+      } else {
+        const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
+        const liquidKeys = ['ecw', 'icw'];
+        let allKeys = [...kgKeys, ...liquidKeys];
+        itemsToDisplay = allKeys.map(k => ({
+          key: k, label: metricsMap[k] || k, val: Number(exam[k]) || 0, color: biaConfig[k].color
+        }));
+      }
 
-      const kgItems = kgKeys.map(k => {
-        const val = Number(exam[k]) || 0;
-        const pct = totalWeight > 0 ? Math.max(0, (val / totalWeight) * 100) : 0;
-        return { key: k, label: metricsMap[k] || k, val, pct, color: biaConfig[k].color };
-      }).filter(item => item.val > 0);
+      itemsToDisplay = itemsToDisplay.filter(it => it.val > 0);
+      const activeSet = getActiveSilhouetteSet();
+      const activeItems = itemsToDisplay.filter(it => activeSet.has(it.key));
 
-      const liquidItems = liquidKeys.map(k => {
-        const val = Number(exam[k]) || 0;
-        const pct = totalWeight > 0 ? Math.max(0, (val / totalWeight) * 100) : 0;
-        return { key: k, label: metricsMap[k] || k, val, pct, color: biaConfig[k].color };
-      }).filter(item => item.val > 0);
-
-      const allSegs = [...kgItems, ...liquidItems];
-      const activeSegs = allSegs.filter(s => activeSilhouetteMetrics.has(s.key));
-      const activeSumPct = activeSegs.reduce((s, item) => s + item.pct, 0);
+      // Calculate relative percentages among selected items for proportional silhouette filling
+      const activeSumVal = activeItems.reduce((s, it) => s + it.val, 0);
 
       const figTop = 10;
       const figHeight = 220;
       let currentY = figTop + figHeight;
       let fillRectsHtml = '';
 
-      if (activeSumPct > 0) {
-        activeSegs.forEach(seg => {
-          const proportionOfActive = seg.pct / activeSumPct;
-          const bandH = proportionOfActive * figHeight;
+      if (activeSumVal > 0) {
+        activeItems.forEach(item => {
+          let proportion = item.val / activeSumVal;
+          let bandH = proportion * figHeight;
           currentY -= bandH;
-          fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${seg.color}" opacity="0.9"><title>${seg.label}: ${seg.pct.toFixed(1)}%</title></rect>`;
+          let bodyPct = totalWeight > 0 ? ((item.val / totalWeight) * 100).toFixed(1) : 0;
+          fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${item.color}" opacity="0.9"><title>${item.label}: ${bodyPct}%</title></rect>`;
         });
       }
 
@@ -3430,28 +3483,20 @@
       const femalePolygonPoints = "50,10 56,13 59,21 57,30 53,35 54,41 69,47 77,67 80,109 75,111 70,72 64,61 60,92 67,118 63,168 60,222 52,222 50,144 48,144 40,222 37,168 33,118 40,92 36,61 30,72 25,111 20,109 23,67 31,47 46,41 47,35 43,30 41,21 44,13";
       const polyPoints = isFemale ? femalePolygonPoints : malePolygonPoints;
 
-      const renderLegendGroup = (title, items) => {
-        if (items.length === 0) return '';
-        const rows = items.map(it => {
-          const isActive = activeSilhouetteMetrics.has(it.key);
-          const inactiveClass = isActive ? '' : 'inactive';
-          return `
-            <div class="comp-item-row ${inactiveClass}" onclick="toggleSilhouetteMetric('${it.key}')">
-              <div class="comp-item-left">
-                <span class="comp-swatch" style="background:${it.color};"></span>
-                <span class="comp-label">${it.label}</span>
-              </div>
-              <span class="comp-val">${it.pct.toFixed(1)}%</span>
+      const legendRows = itemsToDisplay.map(it => {
+        const isActive = activeSet.has(it.key);
+        const inactiveClass = isActive ? '' : 'inactive';
+        let bodyPct = totalWeight > 0 ? ((it.val / totalWeight) * 100).toFixed(1) : 0;
+        return `
+          <div class="comp-item-row ${inactiveClass}" onclick="toggleSilhouetteMetric('${it.key}')">
+            <div class="comp-item-left">
+              <span class="comp-swatch" style="background:${it.color};"></span>
+              <span class="comp-label">${it.label}</span>
             </div>
-          `;
-        }).join('');
-        return `<div class="comp-cat-header">${title}</div>${rows}`;
-      };
-
-      const legendHtml = `
-        ${renderLegendGroup(categoriesMap.kilograms, kgItems)}
-        ${renderLegendGroup(categoriesMap.liters, liquidItems)}
-      `;
+            <span class="comp-val">${bodyPct}%</span>
+          </div>
+        `;
+      }).join('');
 
       card.innerHTML = `
         <div class="stats-section-header">
@@ -3462,6 +3507,12 @@
           <select class="exam-selector-select" onchange="onSilhouetteExamChange(this.value)">
             ${optionsHtml}
           </select>
+        </div>
+
+        <div class="silhouette-views-switch">
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'macro' ? 'active' : ''}" onclick="setSilhouetteMode('macro')">Macro (2)</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'muscles' ? 'active' : ''}" onclick="setSilhouetteMode('muscles')">Muscoli & Acqua</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'full' ? 'active' : ''}" onclick="setSilhouetteMode('full')">Completo</button>
         </div>
 
         <div class="silhouette-wrapper">
@@ -3480,7 +3531,7 @@
             </svg>
           </div>
           <div class="silhouette-legend-col">
-            ${legendHtml || `<div style="font-size:12px; color:var(--muted);">Add weight & body metrics to visualize breakdown.</div>`}
+            ${legendRows || `<div style="font-size:12px; color:var(--muted);">Add weight & body metrics to visualize breakdown.</div>`}
           </div>
         </div>
       `;
