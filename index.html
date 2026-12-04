@@ -355,15 +355,6 @@
       white-space: normal;
       line-height: 1.25;
     }
-    .bia-toggle-chip.active {
-      background: var(--green-light);
-      border-color: var(--green);
-      color: var(--green);
-    }
-    [data-theme="dark"] .bia-toggle-chip.active {
-      background: rgba(20, 125, 68, 0.25);
-      color: #FFFFFF;
-    }
     .bia-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
     /* Spotify Queue Reorder List Styles */
@@ -579,7 +570,6 @@
       </div>
 
       <div id="pantry-default-actions" style="display: flex; gap: 8px;">
-        <!-- SVG Polyline Info icon as requested -->
         <button class="circle-btn" onclick="openPantryStatsModal()" title="Pantry & Recipes Statistics">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         </button>
@@ -740,7 +730,7 @@
         <input type="date" id="bia-date" class="input-field" />
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.weight">Weight (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.weight">Total Body Mass (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.pa">Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
@@ -829,7 +819,7 @@
       <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Display & Appearance</div>
       <div class="input-group" style="margin-bottom: 14px;">
         <label data-i18n="languageLabel">Language</label>
-        <select id="setting-language" class="input-field">
+        <select id="setting-language" class="input-field" onchange="previewSettingsChange()">
           <option value="en">English (Default)</option>
           <option value="it">Italiano</option>
           <option value="es">Español</option>
@@ -837,15 +827,15 @@
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="darkTheme">Dark Theme</span>
-        <label class="switch"><input type="checkbox" id="setting-dark-mode" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-dark-mode" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="showIconsDiary">Show Emoji Icons in Diary</span>
-        <label class="switch"><input type="checkbox" id="setting-show-icons" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-show-icons" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="showMacroTargets">Show Macro Targets</span>
-        <label class="switch"><input type="checkbox" id="setting-show-targets" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-show-targets" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
 
       <div class="settings-section-title" data-i18n="accentColor">Accent Color</div>
@@ -1362,7 +1352,7 @@
           degrees: "Gradi"
         },
         biaMetrics: {
-          weight: "Massa Corporea Totale",
+          weight: "Total Body Mass",
           ffm: "Massa Magra / FFM",
           fm: "Massa Grassa",
           bcm: "Massa Cellulare Corporea",
@@ -1537,19 +1527,19 @@
           degrees: "Grados"
         },
         biaMetrics: {
-          weight: "Masa Corporal Total",
-          ffm: "Masa Magra / FFM",
-          fm: "Masa Grasa",
-          bcm: "Masa Celular Corporal",
-          smm: "Masa Musculoesquelética",
-          asmm: "Masa Magra Apendicular",
-          tbw: "Agua Corporal Total",
-          ecw: "Agua Extracelular",
-          icw: "Agua Intracelular",
-          bmr: "Tasa Metabólica Basal",
-          tee: "Gasto Energético Total",
-          bmi: "Índice de Masa Corporal",
-          pa: "Ángulo de Fase"
+          weight: "Total Body Mass",
+          ffm: "Lean Mass / FFM",
+          fm: "Fat Mass",
+          bcm: "Body Cell Mass",
+          smm: "Skeletal Muscle Mass",
+          asmm: "Appendicular Lean Mass",
+          tbw: "Total Body Water",
+          ecw: "Extracellular Water",
+          icw: "Intracellular Water",
+          bmr: "Basal Metabolic Rate",
+          tee: "Total Energy Expenditure",
+          bmi: "Body Mass Index",
+          pa: "Phase Angle"
         }
       }
     };
@@ -1576,26 +1566,33 @@
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
+    // Temporary draft state for settings modal before clicking Save
+    let draftSettings = JSON.parse(JSON.stringify(settings));
+
     let statsSectionOrder = JSON.parse(localStorage.getItem('dp_stats_order')) || ['calories', 'macros', 'bodygram'];
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
     
-    const BIA_METRICS_CONFIG = {
-      weight: { color: '#147D44', unitCategory: 'kilograms', showPct: false },
-      ffm: { color: '#06B6D4', unitCategory: 'kilograms', showPct: true },
-      fm: { color: '#84CC16', unitCategory: 'kilograms', showPct: true },
-      bcm: { color: '#F59E0B', unitCategory: 'kilograms', showPct: true },
-      smm: { color: '#6366F1', unitCategory: 'kilograms', showPct: true },
-      asmm: { color: '#EC4899', unitCategory: 'kilograms', showPct: true },
-      tbw: { color: '#7C3AED', unitCategory: 'liters', showPct: true },
-      ecw: { color: '#DB2777', unitCategory: 'liters', showPct: true },
-      icw: { color: '#EA580C', unitCategory: 'liters', showPct: true },
-      bmr: { color: '#10B981', unitCategory: 'calories', showPct: false },
-      tee: { color: '#3B82F6', unitCategory: 'calories', showPct: false },
-      bmi: { color: '#06B6D4', unitCategory: 'index', showPct: false },
-      pa: { color: '#2563EB', unitCategory: 'degrees', showPct: false }
-    };
+    // Dynamic BIA Metrics config: 'weight' color reflects current accent color dynamically
+    function getBiaMetricsConfig() {
+      const accent = settings.accentColor || '#147D44';
+      return {
+        weight: { color: accent, unitCategory: 'kilograms', showPct: false },
+        ffm: { color: '#06B6D4', unitCategory: 'kilograms', showPct: true },
+        fm: { color: '#84CC16', unitCategory: 'kilograms', showPct: true },
+        bcm: { color: '#F59E0B', unitCategory: 'kilograms', showPct: true },
+        smm: { color: '#6366F1', unitCategory: 'kilograms', showPct: true },
+        asmm: { color: '#EC4899', unitCategory: 'kilograms', showPct: true },
+        tbw: { color: '#7C3AED', unitCategory: 'liters', showPct: true },
+        ecw: { color: '#DB2777', unitCategory: 'liters', showPct: true },
+        icw: { color: '#EA580C', unitCategory: 'liters', showPct: true },
+        bmr: { color: '#10B981', unitCategory: 'calories', showPct: false },
+        tee: { color: '#3B82F6', unitCategory: 'calories', showPct: false },
+        bmi: { color: '#06B6D4', unitCategory: 'index', showPct: false },
+        pa: { color: '#8B5CF6', unitCategory: 'degrees', showPct: false }
+      };
+    }
     let activeBiaMetrics = new Set(['weight']);
 
     function t(key, vars = {}) {
@@ -1820,7 +1817,8 @@
               sublistHtml = `<div class="food-sublist">${subItemsRows}</div>`;
             }
 
-            let qLabelDisplay = item.quantityLabel ? `(${item.quantityLabel})` : '';
+            // Exclude the word "portion" entirely, display only the weight / quantity label
+            let qLabelDisplay = item.quantityLabel ? `${item.quantityLabel}` : '';
 
             rowsHtml += `
               <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}">
@@ -3123,10 +3121,11 @@
         bmiVal = Number((totalWeight / (heightM * heightM)).toFixed(1));
       }
 
-      Object.keys(BIA_METRICS_CONFIG).forEach(key => {
+      const biaConfig = getBiaMetricsConfig();
+      Object.keys(biaConfig).forEach(key => {
         let val = (key === 'bmi') ? bmiVal : exam[key];
         if (val !== undefined && val !== null && val !== 0) {
-          let cfg = BIA_METRICS_CONFIG[key];
+          let cfg = biaConfig[key];
           let unitSuffix = cfg.unitCategory === 'kilograms' ? 'kg' : (cfg.unitCategory === 'liters' ? 'L' : (cfg.unitCategory === 'calories' ? 'kcal' : (cfg.unitCategory === 'degrees' ? '°' : '')));
           let formattedVal = `${val} ${unitSuffix}`.trim();
           
@@ -3159,11 +3158,12 @@
     }
 
     function toggleBiaMetric(metricKey) {
-      const targetCategory = BIA_METRICS_CONFIG[metricKey]?.unitCategory;
+      const biaConfig = getBiaMetricsConfig();
+      const targetCategory = biaConfig[metricKey]?.unitCategory;
       
       let toRemove = [];
       activeBiaMetrics.forEach(existingKey => {
-        if (BIA_METRICS_CONFIG[existingKey]?.unitCategory !== targetCategory) {
+        if (biaConfig[existingKey]?.unitCategory !== targetCategory) {
           toRemove.push(existingKey);
         }
       });
@@ -3195,7 +3195,8 @@
       let heightM = bodygramProfile && bodygramProfile.height ? bodygramProfile.height / 100 : 1.75;
 
       let category = null;
-      activeBiaMetrics.forEach(k => { category = BIA_METRICS_CONFIG[k]?.unitCategory; });
+      const biaConfig = getBiaMetricsConfig();
+      activeBiaMetrics.forEach(k => { category = biaConfig[k]?.unitCategory; });
 
       let allValues = [];
       activeBiaMetrics.forEach(metricKey => {
@@ -3254,7 +3255,7 @@
           return Number(e[metricKey]) || 0;
         });
 
-        let color = BIA_METRICS_CONFIG[metricKey]?.color || '#147D44';
+        let color = biaConfig[metricKey]?.color || '#147D44';
 
         let points = sorted.map((e, idx) => {
           let tVal = new Date(e.date).getTime();
@@ -3458,7 +3459,6 @@
       let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
       let categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
-      // Ordered categories as requested: 1. kg, 2. liters, 3. kcal, 4. index, 5. degrees
       let catGroups = {
         kilograms: ['weight', 'ffm', 'fm', 'bcm', 'smm', 'asmm'],
         liters: ['tbw', 'ecw', 'icw'],
@@ -3467,15 +3467,23 @@
         degrees: ['pa']
       };
 
+      const biaConfig = getBiaMetricsConfig();
       let categoriesHtml = '';
       Object.keys(catGroups).forEach(catKey => {
         let keys = catGroups[catKey];
         let chipsHtml = '';
         keys.forEach(key => {
           let isActive = activeBiaMetrics.has(key);
-          let color = BIA_METRICS_CONFIG[key].color;
+          let color = biaConfig[key].color;
+          
+          // Custom chip style: when active, background is a soft tint of its color and NO border outline as requested
+          let chipStyle = '';
+          if (isActive) {
+            chipStyle = `background: ${color}22; color: ${color}; border-color: transparent;`;
+          }
+
           chipsHtml += `
-            <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
+            <div class="bia-toggle-chip ${isActive ? 'active' : ''}" style="${chipStyle}" onclick="toggleBiaMetric('${key}')">
               <div class="bia-dot" style="color: ${color};"></div>
               <span>${metricsMap[key] || key}</span>
             </div>
@@ -3540,25 +3548,43 @@
         circle.onclick = () => {
           document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('selected'));
           circle.classList.add('selected');
+          draftSettings.accentColor = p.hex;
+          previewSettingsChange();
         };
         container.appendChild(circle);
       });
     }
 
     function openSettingsModal() {
-      document.getElementById('setting-language').value = settings.lang;
-      document.getElementById('setting-dark-mode').checked = settings.darkMode;
-      document.getElementById('setting-show-icons').checked = settings.showIcons !== false;
-      document.getElementById('setting-show-targets').checked = settings.showTargets;
-      document.getElementById('t-prot').value = settings.prot;
-      document.getElementById('t-carb').value = settings.carb;
-      document.getElementById('t-fat').value = settings.fat;
-      renderColorPicker(settings.accentColor);
+      draftSettings = JSON.parse(JSON.stringify(settings));
+      syncDraftSettingsToModalUI();
       document.getElementById('modal-settings').classList.add('open');
     }
 
+    function syncDraftSettingsToModalUI() {
+      document.getElementById('setting-language').value = draftSettings.lang;
+      document.getElementById('setting-dark-mode').checked = draftSettings.darkMode;
+      document.getElementById('setting-show-icons').checked = draftSettings.showIcons !== false;
+      document.getElementById('setting-show-targets').checked = draftSettings.showTargets;
+      document.getElementById('t-prot').value = draftSettings.prot;
+      document.getElementById('t-carb').value = draftSettings.carb;
+      document.getElementById('t-fat').value = draftSettings.fat;
+      renderColorPicker(draftSettings.accentColor);
+    }
+
+    function previewSettingsChange() {
+      draftSettings.lang = document.getElementById('setting-language').value;
+      draftSettings.darkMode = document.getElementById('setting-dark-mode').checked;
+      draftSettings.showIcons = document.getElementById('setting-show-icons').checked;
+      draftSettings.showTargets = document.getElementById('setting-show-targets').checked;
+      let activeCircle = document.querySelector('.color-circle.selected');
+      if (activeCircle && activeCircle.getAttribute('data-hex')) {
+        draftSettings.accentColor = activeCircle.getAttribute('data-hex');
+      }
+    }
+
     function closeModalsSettings() {
-      // Closes modal without saving any in-progress changes
+      // Closes settings modal without saving draft changes (discards modifications)
       closeModals();
     }
 
@@ -3608,18 +3634,12 @@
     }
 
     function saveSettings() {
-      settings.lang = document.getElementById('setting-language').value;
-      settings.darkMode = document.getElementById('setting-dark-mode').checked;
-      settings.showIcons = document.getElementById('setting-show-icons').checked;
-      settings.showTargets = document.getElementById('setting-show-targets').checked;
-      settings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
-      settings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
-      settings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
-      
-      let activeCircle = document.querySelector('.color-circle.selected');
-      if (activeCircle && activeCircle.getAttribute('data-hex')) {
-        settings.accentColor = activeCircle.getAttribute('data-hex');
-      }
+      previewSettingsChange();
+      draftSettings.prot = parseFloat(document.getElementById('t-prot').value) || 140;
+      draftSettings.carb = parseFloat(document.getElementById('t-carb').value) || 200;
+      draftSettings.fat = parseFloat(document.getElementById('t-fat').value) || 65;
+
+      settings = JSON.parse(JSON.stringify(draftSettings));
 
       applyTheme();
       persist();
