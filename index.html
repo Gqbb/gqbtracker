@@ -579,8 +579,10 @@
       </div>
 
       <div id="pantry-default-actions" style="display: flex; gap: 8px;">
-        <!-- Hidden indicator/quick button in pantry header as requested -->
-        <button class="circle-btn" onclick="openHiddenPantryShortcut()" title="Pantry Quick Info" style="opacity: 0.85; font-size: 14px;">ℹ️</button>
+        <!-- SVG Polyline Info icon as requested -->
+        <button class="circle-btn" onclick="openPantryStatsModal()" title="Pantry & Recipes Statistics">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+        </button>
         <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </button>
@@ -634,7 +636,6 @@
     <div class="header">
       <h1 class="page-h1" data-i18n="statsTitle">Statistics</h1>
       <div style="display: flex; gap: 8px;">
-        <!-- Reorder button with pencil SVG -->
         <button class="circle-btn" onclick="openReorderStatsModal()" title="Reorder Sections">
           <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
         </button>
@@ -648,9 +649,7 @@
       </div>
     </div>
 
-    <div class="container" style="padding-top: 10px;" id="stats-dynamic-container">
-      <!-- Sections will be dynamically rendered here based on user order -->
-    </div>
+    <div class="container" style="padding-top: 10px;" id="stats-dynamic-container"></div>
   </div>
 
   <!-- BOTTOM NAVIGATION -->
@@ -669,7 +668,19 @@
     </div>
   </div>
 
-  <!-- MODAL: REORDER STATS SECTIONS (SPOTIFY QUEUE STYLE) -->
+  <!-- MODAL: PANTRY & RECIPES STATISTICS -->
+  <div class="modal-backdrop" id="modal-pantry-stats">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
+        <span class="modal-header-title" data-i18n="pantryStatsTitle">Pantry & Recipes Overview</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div id="pantry-stats-content" style="max-height: 60vh; overflow-y: auto; margin-bottom: 16px;"></div>
+      <button class="btn-primary" onclick="closeModals()" data-i18n="close">Close</button>
+    </div>
+  </div>
+
+  <!-- MODAL: REORDER STATS SECTIONS -->
   <div class="modal-backdrop" id="modal-reorder-stats">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
@@ -679,9 +690,7 @@
       <p style="font-size: 13px; color: var(--muted); margin-top: 0; margin-bottom: 16px;" data-i18n="reorderSectionsSubtitle">
         Use the up and down arrows to arrange how sections appear in your stats view.
       </p>
-
       <div class="reorder-list" id="reorder-list-container"></div>
-
       <button class="btn-primary" onclick="saveStatsOrder()" data-i18n="saveOrder">Save Order</button>
     </div>
   </div>
@@ -693,12 +702,10 @@
         <span class="modal-header-title" data-i18n="setupBodygramProfile">Setup Bodygram Profile</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div class="input-group">
         <label data-i18n="nameLabel">Name</label>
         <input type="text" id="bg-profile-name" class="input-field" placeholder="e.g. Mario Rossi" />
       </div>
-
       <div class="row-2">
         <div class="input-group">
           <label data-i18n="genderLabel">Gender</label>
@@ -712,12 +719,10 @@
           <input type="number" id="bg-profile-height" class="input-field" inputmode="decimal" placeholder="175" />
         </div>
       </div>
-
       <div class="input-group">
         <label data-i18n="birthDateLabel">Birth Date</label>
         <input type="date" id="bg-profile-dob" class="input-field" />
       </div>
-
       <button class="btn-primary" onclick="saveBodygramProfile()" data-i18n="saveProfile">Save Profile</button>
     </div>
   </div>
@@ -730,42 +735,34 @@
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="bia-edit-id" />
-
       <div class="input-group">
         <label data-i18n="examDateLabel">Exam Date</label>
         <input type="date" id="bia-date" class="input-field" />
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.weight">Weight (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.pa">Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.tbw">TBW (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.ecw">ECW (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.icw">ICW (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.ffm">FFM (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.fm">FM (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.bcm">BCM (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.smm">SMM (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.asmm">ASMM (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="biaMetrics.bmr">BMR (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
         <div class="input-group"><label data-i18n="biaMetrics.tee">TDEE (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-
       <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Save Exam</button>
       <button class="btn-danger" id="btn-delete-bia" onclick="deleteCurrentBiaExam()" style="display:none;" data-i18n="deleteExam">Delete Exam</button>
     </div>
@@ -790,11 +787,9 @@
         <span class="modal-header-title" data-i18n="tutTitle">App Guide & Tutorial</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div style="font-size: 13px; color: var(--muted); margin-bottom: 16px;" data-i18n="tutSubtitle">
         Tap any topic below to learn how to use every feature of Daily Plate.
       </div>
-
       <div id="tutorial-accordion-container"></div>
     </div>
   </div>
@@ -809,9 +804,7 @@
       <p id="import-modal-subtitle" style="font-size: 14px; color: var(--muted); margin-top: 0; margin-bottom: 12px; line-height: 1.4;" data-i18n="importSubtitle">
         Review incoming items and select which ones to add.
       </p>
-
       <div id="import-sections-container"></div>
-
       <div class="row-2" style="margin-top: 12px;">
         <button class="btn-danger" onclick="dismissSharedImport()" style="margin-bottom: 0;">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
@@ -830,31 +823,29 @@
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
         <span class="modal-header-title" data-i18n="settingsTitle">Settings</span>
-        <button class="circle-btn" onclick="closeModals()">✕</button>
+        <button class="circle-btn" onclick="closeModalsSettings()">✕</button>
       </div>
       
       <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Display & Appearance</div>
-      
       <div class="input-group" style="margin-bottom: 14px;">
         <label data-i18n="languageLabel">Language</label>
-        <select id="setting-language" class="input-field" onchange="previewLanguage()">
+        <select id="setting-language" class="input-field">
           <option value="en">English (Default)</option>
           <option value="it">Italiano</option>
           <option value="es">Español</option>
         </select>
       </div>
-
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="darkTheme">Dark Theme</span>
-        <label class="switch"><input type="checkbox" id="setting-dark-mode" onchange="toggleTheme()" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-dark-mode" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="showIconsDiary">Show Emoji Icons in Diary</span>
-        <label class="switch"><input type="checkbox" id="setting-show-icons" onchange="toggleIconDisplay()" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-show-icons" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
         <span style="font-size: 15px; font-weight: 500;" data-i18n="showMacroTargets">Show Macro Targets</span>
-        <label class="switch"><input type="checkbox" id="setting-show-targets" onchange="toggleMacroDisplay()" /><span class="slider"></span></label>
+        <label class="switch"><input type="checkbox" id="setting-show-targets" /><span class="slider"></span></label>
       </div>
 
       <div class="settings-section-title" data-i18n="accentColor">Accent Color</div>
@@ -878,12 +869,10 @@
         <span class="modal-header-title" id="picker-modal-title">Select Item</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div class="pantry-controls" style="margin-bottom: 12px;">
         <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')" data-i18n="ingredientsTab">Ingredients</div>
         <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')" data-i18n="recipesTab">Recipes</div>
       </div>
-
       <div class="search-row-flex">
         <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" data-i18n-placeholder="searchPlaceholder" />
         <div class="quick-add-icon-btn" onclick="startScannerForPicker()" title="Scan Barcode">
@@ -896,7 +885,6 @@
           <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
         </div>
       </div>
-
       <div id="picker-list" style="max-height: 36vh; overflow-y: auto; margin-bottom: 16px; margin-top: 10px;"></div>
     </div>
   </div>
@@ -908,23 +896,19 @@
         <span class="modal-header-title" data-i18n="quickAddTitle">Quick Add</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div class="input-group">
         <label data-i18n="foodMealName">Food / Meal Name</label>
         <input type="text" id="qa-name" class="input-field" placeholder="e.g. Snack bar, Restaurant meal" data-i18n-placeholder="quickAddPlaceholder" />
       </div>
-
       <div class="input-group">
         <label data-i18n="caloriesKcal">Calories (kcal) *</label>
         <input type="number" id="qa-kcal" class="input-field" inputmode="decimal" placeholder="0" />
       </div>
-
       <div class="row-2">
         <div class="input-group"><label data-i18n="protG">Protein (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
         <div class="input-group"><label data-i18n="carbG">Carbs (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <div class="input-group"><label data-i18n="fatG">Fat (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
-
       <button class="btn-primary" onclick="confirmQuickAdd()" data-i18n="addToDiary">Add to Diary</button>
     </div>
   </div>
@@ -936,7 +920,6 @@
         <span class="modal-header-title" id="grams-modal-title">Log Item</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
-
       <div class="card" style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--macro-bg);">
         <div class="food-icon" id="grams-preview-icon" style="width: 52px; height: 52px; font-size: 26px; border-radius: 16px;">🌿</div>
         <div style="flex: 1; min-width: 0;">
@@ -944,7 +927,6 @@
           <div id="grams-food-base-meta" style="font-size: 13px; color: var(--muted); margin-top: 3px;">Per 100g: 0 kcal</div>
         </div>
       </div>
-
       <div class="card" style="margin-bottom: 20px; background: var(--card); border: 1px solid var(--border);">
         <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;" data-i18n="livePreview">Live Preview</div>
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
@@ -966,12 +948,10 @@
           </div>
         </div>
       </div>
-
       <div class="input-group">
         <label id="grams-label-text" data-i18n="quantityGrams">Quantity (Grams)</label>
         <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" oninput="updateGramsPreview()" />
       </div>
-
       <button class="btn-primary" onclick="confirmAddEntry()" data-i18n="confirmAndLog">Confirm & Log</button>
     </div>
   </div>
@@ -1014,12 +994,9 @@
         <div class="input-group"><label data-i18n="emojiLabel">Emoji</label><input type="text" id="rec-icon" class="input-field" style="text-align:center; font-size:20px;" value="🍳" maxlength="4" /></div>
         <div class="input-group"><label data-i18n="recipeNameLabel">Recipe Name</label><input type="text" id="rec-name" class="input-field" placeholder="e.g. Protein Pancake" /></div>
       </div>
-
       <div class="settings-section-title" style="margin-top:0;" data-i18n="ingredientsInsideRecipe">Ingredients inside Recipe</div>
       <div id="recipe-ingredients-builder" style="margin-bottom: 14px; max-height: 30vh; overflow-y: auto;"></div>
-      
       <button class="btn-primary" onclick="openAddIngredientToRecipeModal()" style="background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; margin-bottom: 14px;" data-i18n="addIngredientBtn">+ Add Ingredient</button>
-
       <button class="btn-primary" onclick="saveRecipeData()" data-i18n="saveRecipe">Save Recipe</button>
       <button class="btn-danger" id="btn-delete-rec" onclick="deleteCurrentRecipe()" style="display:none;" data-i18n="deleteRecipe">Delete Recipe</button>
     </div>
@@ -1099,6 +1076,11 @@
         carbG: "Carbs (g)",
         fatG: "Fat (g)",
         saveSettings: "Save Settings",
+        close: "Close",
+        pantryStatsTitle: "Pantry & Recipes Overview",
+        totalIngredients: "Total Ingredients",
+        totalRecipes: "Total Recipes",
+        avgIngredientKcal: "Average Kcal per 100g",
         quickAddTitle: "Quick Add",
         foodMealName: "Food / Meal Name",
         quickAddPlaceholder: "e.g. Snack bar, Restaurant meal",
@@ -1200,24 +1182,24 @@
         biaCategories: {
           kilograms: "Kilograms",
           liters: "Liters",
+          calories: "Kilocalories",
           index: "Index",
-          degrees: "Degrees",
-          calories: "Calories"
+          degrees: "Degrees"
         },
         biaMetrics: {
-          weight: "Weight",
-          bmi: "BMI",
-          pa: "Phase Angle",
-          tbw: "Total Body Water",
-          ecw: "Extracellular Water",
-          icw: "Intracellular Water",
-          ffm: "Fat-Free Mass",
+          weight: "Total Body Mass",
+          ffm: "Lean Mass / FFM",
           fm: "Fat Mass",
           bcm: "Body Cell Mass",
           smm: "Skeletal Muscle Mass",
-          asmm: "Appendicular Skeletal Muscle",
+          asmm: "Appendicular Lean Mass",
+          tbw: "Total Body Water",
+          ecw: "Extracellular Water",
+          icw: "Intracellular Water",
           bmr: "Basal Metabolic Rate",
-          tee: "Total Energy Expenditure"
+          tee: "Total Energy Expenditure",
+          bmi: "Body Mass Index",
+          pa: "Phase Angle"
         }
       },
       it: {
@@ -1269,6 +1251,11 @@
         carbG: "Carboidrati (g)",
         fatG: "Grassi (g)",
         saveSettings: "Salva impostazioni",
+        close: "Chiudi",
+        pantryStatsTitle: "Panoramica Dispensa & Ricette",
+        totalIngredients: "Ingredienti Totali",
+        totalRecipes: "Ricette Totali",
+        avgIngredientKcal: "Kcal Medie per 100g",
         quickAddTitle: "Aggiunta Rapida",
         foodMealName: "Nome Alimento / Pasto",
         quickAddPlaceholder: "es. Barretta, Pranzo al ristorante",
@@ -1343,7 +1330,7 @@
         tut6Title: "6. Statistiche e Andamento",
         tut6Desc: "Monitora le medie a 7 o 30 giorni delle calorie, la percentuale di variazione, i grafici dei macro e lo stato del repository. Puoi anche esportare o importare i backup JSON.",
         tut7Title: "7. Bodygram (BIA)",
-        tut7Desc: "Configura il tuo profilo personale e traccia i parametri bioimpedenziometrici nel tempo (Angolo di fase, Acqua totale/extracellulare/intracellulare, Masse magre e grasse, BMR, TEE, ecc.) tramite grafici interattivi e storico degli esami.",
+        tut7Desc: "Configura il tuo profilo personale e traccia i parametri bioimpedenziometrici clinici nel tempo (Angolo di fase, Massa Magra, Acqua Corporea Totale, ecc.) tramite grafici interattivi e storico degli esami.",
         tut8Title: "8. Impostazioni e Lingue",
         tut8Desc: "Personalizza i tuoi obiettivi giornalieri di macro, attiva il tema scuro, scegli tra Inglese, Italiano e Spagnolo e personalizza il colore d'accento.",
         bodygramTitle: "Bodygram (BIA)",
@@ -1370,24 +1357,24 @@
         biaCategories: {
           kilograms: "Chilogrammi",
           liters: "Litri",
+          calories: "Kilocalorie",
           index: "Indice",
-          degrees: "Gradi",
-          calories: "Calorie"
+          degrees: "Gradi"
         },
         biaMetrics: {
-          weight: "Peso",
-          bmi: "BMI",
-          pa: "Angolo di Fase",
-          tbw: "Acqua Totale",
+          weight: "Massa Corporea Totale",
+          ffm: "Massa Magra / FFM",
+          fm: "Massa Grassa",
+          bcm: "Massa Cellulare Corporea",
+          smm: "Massa Muscoloscheletrica",
+          asmm: "Massa Magra Appendicolare",
+          tbw: "Acqua Corporea Totale",
           ecw: "Acqua Extracellulare",
           icw: "Acqua Intracellulare",
-          ffm: "Massa Magra",
-          fm: "Massa Grassa",
-          bcm: "Massa Cellulare",
-          smm: "Massa Muscoloscheletrica",
-          asmm: "Massa Appendicolare",
           bmr: "Metabolismo Basale",
-          tee: "TDEE (Dispendio Totale)"
+          tee: "Dispendio Energetico Totale",
+          bmi: "Indice di Massa Corporea",
+          pa: "Angolo di Fase"
         }
       },
       es: {
@@ -1439,6 +1426,11 @@
         carbG: "Carbohidratos (g)",
         fatG: "Grasas (g)",
         saveSettings: "Guardar ajustes",
+        close: "Cerrar",
+        pantryStatsTitle: "Resumen de Despensa y Recetas",
+        totalIngredients: "Ingredientes Totales",
+        totalRecipes: "Recetas Totales",
+        avgIngredientKcal: "Kcal Promedio por 100g",
         quickAddTitle: "Añadir Rápido",
         foodMealName: "Nombre del alimento / comida",
         quickAddPlaceholder: "ej. Barra de cereal, Comida de restaurante",
@@ -1513,7 +1505,7 @@
         tut6Title: "6. Estadísticas y Tendencias",
         tut6Desc: "Controla tus promedios de calorías de 7 o 30 días, porcentajes de variación, gráficos de macros y totales. Exporta o importa tus copias de seguridad en JSON.",
         tut7Title: "7. Bodygram (BIA)",
-        tut7Desc: "Configura tu perfil personal y registra métricas de bioimpedancia a lo largo del tiempo (Ángulo de fase, Agua total/extracelular/intracelular, Masas magra y grasa, BMR, TEE, etc.) con gráficos de tendencias interactivos y su historial.",
+        tut7Desc: "Configura tu perfil personal y registra métricas de bioimpedancia clínica a lo largo del tiempo (Ángulo de fase, Masa Magra, Agua Corporal Total, etc.) con gráficos de tendencias interactivos.",
         tut8Title: "8. Ajustes e Idiomas",
         tut8Desc: "Personaliza tus objetivos diarios de macros, activa el tema oscuro, cambia entre Inglés, Italiano o Español y elige tu color de acento.",
         bodygramTitle: "Bodygram (BIA)",
@@ -1540,24 +1532,24 @@
         biaCategories: {
           kilograms: "Kilogramos",
           liters: "Litros",
+          calories: "Kilocalorías",
           index: "Índice",
-          degrees: "Grados",
-          calories: "Calorías"
+          degrees: "Grados"
         },
         biaMetrics: {
-          weight: "Peso",
-          bmi: "BMI",
-          pa: "Ángulo de Fase",
-          tbw: "Agua Total",
+          weight: "Masa Corporal Total",
+          ffm: "Masa Magra / FFM",
+          fm: "Masa Grasa",
+          bcm: "Masa Celular Corporal",
+          smm: "Masa Musculoesquelética",
+          asmm: "Masa Magra Apendicular",
+          tbw: "Agua Corporal Total",
           ecw: "Agua Extracelular",
           icw: "Agua Intracelular",
-          ffm: "Masa Magra",
-          fm: "Masa Grasa",
-          bcm: "Masa Celular",
-          smm: "Masa Musculoesquelética",
-          asmm: "Masa Apendicular",
-          bmr: "Metabolismo Basal",
-          tee: "TDEE (Gasto Energético Total)"
+          bmr: "Tasa Metabólica Basal",
+          tee: "Gasto Energético Total",
+          bmi: "Índice de Masa Corporal",
+          pa: "Ángulo de Fase"
         }
       }
     };
@@ -1591,18 +1583,18 @@
     
     const BIA_METRICS_CONFIG = {
       weight: { color: '#147D44', unitCategory: 'kilograms', showPct: false },
-      bmi: { color: '#06B6D4', unitCategory: 'index', showPct: false },
-      pa: { color: '#2563EB', unitCategory: 'degrees', showPct: false },
-      tbw: { color: '#7C3AED', unitCategory: 'liters', showPct: true },
-      ecw: { color: '#DB2777', unitCategory: 'liters', showPct: true },
-      icw: { color: '#EA580C', unitCategory: 'liters', showPct: true },
       ffm: { color: '#06B6D4', unitCategory: 'kilograms', showPct: true },
       fm: { color: '#84CC16', unitCategory: 'kilograms', showPct: true },
       bcm: { color: '#F59E0B', unitCategory: 'kilograms', showPct: true },
       smm: { color: '#6366F1', unitCategory: 'kilograms', showPct: true },
       asmm: { color: '#EC4899', unitCategory: 'kilograms', showPct: true },
+      tbw: { color: '#7C3AED', unitCategory: 'liters', showPct: true },
+      ecw: { color: '#DB2777', unitCategory: 'liters', showPct: true },
+      icw: { color: '#EA580C', unitCategory: 'liters', showPct: true },
       bmr: { color: '#10B981', unitCategory: 'calories', showPct: false },
-      tee: { color: '#3B82F6', unitCategory: 'calories', showPct: false }
+      tee: { color: '#3B82F6', unitCategory: 'calories', showPct: false },
+      bmi: { color: '#06B6D4', unitCategory: 'index', showPct: false },
+      pa: { color: '#2563EB', unitCategory: 'degrees', showPct: false }
     };
     let activeBiaMetrics = new Set(['weight']);
 
@@ -1663,7 +1655,13 @@
 
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
-        if (e.target === backdrop) closeModals();
+        if (e.target === backdrop) {
+          if (backdrop.id === 'modal-settings') {
+            closeModalsSettings();
+          } else {
+            closeModals();
+          }
+        }
       });
     });
 
@@ -1866,8 +1864,20 @@
       renderPantrySection();
     }
 
-    function openHiddenPantryShortcut() {
-      alert(mainPantryTab === 'ingredients' ? `${pantry.length} ingredients in pantry` : `${recipes.length} recipes created`);
+    function openPantryStatsModal() {
+      const totalIngs = pantry.length;
+      const totalRecs = recipes.length;
+      let totalKcalSum = 0;
+      pantry.forEach(i => totalKcalSum += (Number(i.kcal) || 0));
+      const avgKcal = totalIngs > 0 ? Math.round(totalKcalSum / totalIngs) : 0;
+
+      let html = `
+        <div class="stat-row"><span class="stat-label" data-i18n="totalIngredients">${t('totalIngredients')}</span><span class="stat-value">${totalIngs}</span></div>
+        <div class="stat-row"><span class="stat-label" data-i18n="totalRecipes">${t('totalRecipes')}</span><span class="stat-value">${totalRecs}</span></div>
+        <div class="stat-row"><span class="stat-label" data-i18n="avgIngredientKcal">${t('avgIngredientKcal')}</span><span class="stat-value">${avgKcal} kcal</span></div>
+      `;
+      document.getElementById('pantry-stats-content').innerHTML = html;
+      document.getElementById('modal-pantry-stats').classList.add('open');
     }
 
     function updatePantryHeaderUI() {
@@ -2921,7 +2931,7 @@
     }
 
     // ==========================================
-    // STATS SECTIONS REORDERING (SPOTIFY QUEUE STYLE)
+    // STATS SECTIONS REORDERING
     // ==========================================
     function openReorderStatsModal() {
       const container = document.getElementById('reorder-list-container');
@@ -3218,18 +3228,22 @@
       let svgLines = '';
       let labelsHtml = '';
 
-      // Generate at least 7 tick marks on the vertical axis
-      let numTicks = 6; // 0 plus 6 ticks = 7 labels
+      let numTicks = 6;
       let tickStep = maxVal / numTicks;
 
       for (let i = 0; i <= numTicks; i++) {
         let valAtTick = Math.round((i * tickStep) * 10) / 10;
         let yPos = height - padding - ((i / numTicks) * (height - (padding * 2)));
         labelsHtml += `<text x="${width - rightPadding + 8}" y="${yPos + 3}" fill="var(--muted)" font-size="9" font-weight="600">${valAtTick}</text>`;
-        if (i > 0 && i < numTicks) {
-          svgLines += `<line x1="${padding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.3"/>`;
-        }
+        svgLines += `<line x1="${padding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>`;
       }
+
+      // Vertical dashed grid lines for each exam date
+      sorted.forEach(e => {
+        let tVal = new Date(e.date).getTime();
+        let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
+        svgLines += `<line x1="${x}" y1="${padding}" x2="${x}" y2="${height - padding}" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.55"/>`;
+      });
 
       activeBiaMetrics.forEach(metricKey => {
         let values = sorted.map(e => {
@@ -3257,7 +3271,7 @@
           pathD += ` L ${points[i].x} ${points[i].y}`;
         }
 
-        let circles = points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${p.date}: ${p.val}</title></circle>`).join('');
+        let circles = points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4.5" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${p.date}: ${p.val}</title></circle>`).join('');
 
         svgLines += `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />${circles}`;
       });
@@ -3266,7 +3280,7 @@
         <svg class="bia-svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
           <line x1="${padding}" y1="${height - padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
           <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
-          <line x1="${width - rightPadding}" y1="${padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" opacity="0.5" />
+          <line x1="${width - rightPadding}" y1="${padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
           ${svgLines}
           ${labelsHtml}
         </svg>
@@ -3341,7 +3355,6 @@
           `;
           dynamicContainer.appendChild(card);
 
-          // Render bars
           const chartContainer = card.querySelector('#calorie-chart-bars');
           rawDays.forEach(item => {
             let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
@@ -3445,12 +3458,13 @@
       let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
       let categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
+      // Ordered categories as requested: 1. kg, 2. liters, 3. kcal, 4. index, 5. degrees
       let catGroups = {
         kilograms: ['weight', 'ffm', 'fm', 'bcm', 'smm', 'asmm'],
         liters: ['tbw', 'ecw', 'icw'],
+        calories: ['bmr', 'tee'],
         index: ['bmi'],
-        degrees: ['pa'],
-        calories: ['bmr', 'tee']
+        degrees: ['pa']
       };
 
       let categoriesHtml = '';
@@ -3515,19 +3529,17 @@
       `;
     }
 
-    function renderColorPicker() {
+    function renderColorPicker(selectedHex) {
       const container = document.getElementById('color-picker-container');
       container.innerHTML = '';
       PALETTE.forEach(p => {
         const circle = document.createElement('div');
-        circle.className = 'color-circle' + (settings.accentColor === p.hex ? ' selected' : '');
+        circle.className = 'color-circle' + (selectedHex.toLowerCase() === p.hex.toLowerCase() ? ' selected' : '');
         circle.style.backgroundColor = p.hex;
         circle.setAttribute('data-hex', p.hex);
         circle.onclick = () => {
           document.querySelectorAll('.color-circle').forEach(c => c.classList.remove('selected'));
           circle.classList.add('selected');
-          settings.accentColor = p.hex;
-          applyTheme();
         };
         container.appendChild(circle);
       });
@@ -3541,18 +3553,14 @@
       document.getElementById('t-prot').value = settings.prot;
       document.getElementById('t-carb').value = settings.carb;
       document.getElementById('t-fat').value = settings.fat;
-      renderColorPicker();
+      renderColorPicker(settings.accentColor);
       document.getElementById('modal-settings').classList.add('open');
     }
 
-    function previewLanguage() {
-      settings.lang = document.getElementById('setting-language').value;
-      applyTranslations();
+    function closeModalsSettings() {
+      // Closes modal without saving any in-progress changes
+      closeModals();
     }
-
-    function toggleTheme() { settings.darkMode = document.getElementById('setting-dark-mode').checked; applyTheme(); persist(); }
-    function toggleIconDisplay() { settings.showIcons = document.getElementById('setting-show-icons').checked; persist(); renderDiary(); }
-    function toggleMacroDisplay() { settings.showTargets = document.getElementById('setting-show-targets').checked; persist(); renderDiary(); }
 
     function openTutorialModal() {
       renderTutorialAccordion();
