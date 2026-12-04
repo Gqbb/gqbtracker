@@ -333,6 +333,34 @@
     .macro-horiz-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
     .macro-day-vals { width: 90px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
 
+    /* Bodygram SVG Chart & Toggles */
+    .bia-svg-chart { width: 100%; height: 160px; overflow: visible; margin: 10px 0; }
+    .bia-toggles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+    .bia-toggle-chip {
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .bia-toggle-chip.active {
+      background: var(--green-light);
+      border-color: var(--green);
+      color: var(--green);
+    }
+    [data-theme="dark"] .bia-toggle-chip.active {
+      background: rgba(20, 125, 68, 0.25);
+      color: #FFFFFF;
+    }
+    .bia-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+
     /* Tutorial Accordion Styles */
     .tutorial-item {
       background: var(--macro-bg);
@@ -376,7 +404,7 @@
       line-height: 1.5;
     }
     .tutorial-item.open .tutorial-content {
-      max-height: 300px;
+      max-height: 350px;
       padding-bottom: 16px;
     }
 
@@ -629,6 +657,21 @@
         </div>
       </div>
 
+      <!-- BODYGRAM CARD (Posizionata esattamente sotto i macronutrienti e sopra alla repository history) -->
+      <div class="card" id="bodygram-card-section">
+        <div class="stats-section-header">
+          <div class="stats-title-group">
+            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+            <span class="stats-section-title" data-i18n="bodygramTitle">Bodygram (BIA)</span>
+          </div>
+          <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
+        </div>
+
+        <div id="bodygram-content-wrapper">
+          <!-- Dinamicamente popolato: se non c'è profilo mostra Setup, altrimenti grafico e lista esami -->
+        </div>
+      </div>
+
       <div class="card">
         <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;" data-i18n="repositoryHistory">Repository & History</div>
         <div class="stat-row"><span class="stat-label" data-i18n="totalIngredients">Total Ingredients in Pantry</span><span class="stat-value" id="stat-total-pantry">0</span></div>
@@ -655,6 +698,103 @@
     </div>
   </div>
 
+  <!-- MODAL: SETUP BODYGRAM PROFILE -->
+  <div class="modal-backdrop" id="modal-bodygram-setup">
+    <div class="modal-sheet" style="padding-top: 30px;">
+      <div class="header" style="padding: 0 0 20px 0; position: static;">
+        <span class="modal-header-title" data-i18n="setupBodygramProfile">Setup Bodygram Profile</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+
+      <div class="input-group">
+        <label data-i18n="nameLabel">Name</label>
+        <input type="text" id="bg-profile-name" class="input-field" placeholder="e.g. Mario Rossi" />
+      </div>
+
+      <div class="row-2">
+        <div class="input-group">
+          <label data-i18n="genderLabel">Gender</label>
+          <select id="bg-profile-gender" class="input-field">
+            <option value="M" data-i18n="genderMale">Male</option>
+            <option value="F" data-i18n="genderFemale">Female</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label data-i18n="heightLabel">Height (cm)</label>
+          <input type="number" id="bg-profile-height" class="input-field" inputmode="decimal" placeholder="175" />
+        </div>
+      </div>
+
+      <div class="input-group">
+        <label data-i18n="birthDateLabel">Birth Date</label>
+        <input type="date" id="bg-profile-dob" class="input-field" />
+      </div>
+
+      <button class="btn-primary" onclick="saveBodygramProfile()" data-i18n="saveProfile">Save Profile</button>
+    </div>
+  </div>
+
+  <!-- MODAL: ADD / EDIT BIA EXAM -->
+  <div class="modal-backdrop" id="modal-bodygram-exam">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
+        <span class="modal-header-title" id="bia-modal-title" data-i18n="newBiaExam">New BIA Exam</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+      <input type="hidden" id="bia-edit-id" />
+
+      <div class="input-group">
+        <label data-i18n="examDateLabel">Exam Date</label>
+        <input type="date" id="bia-date" class="input-field" />
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>Weight (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label>Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>TBW (L) - Tot. Water</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label>ECW (L) - Extra Water</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>ICW (L) - Intra Water</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label>FFM (kg) - Lean Mass</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>FM (kg) - Fat Mass</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label>BCM (kg) - Cell Mass</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>SMM (kg) - Skeletal Musc.</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label>ASMM (kg) - Append. Musc.</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+      </div>
+
+      <div class="row-2">
+        <div class="input-group"><label>BMR (kcal) - Basal Met.</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label>TEE (kcal) - Tot. Energy</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
+      </div>
+
+      <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Save Exam</button>
+      <button class="btn-danger" id="btn-delete-bia" onclick="deleteCurrentBiaExam()" style="display:none;" data-i18n="deleteExam">Delete Exam</button>
+    </div>
+  </div>
+
+  <!-- MODAL: VIEW SINGLE BIA EXAM DETAILS -->
+  <div class="modal-backdrop" id="modal-bia-details">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
+        <span class="modal-header-title" id="bia-detail-title">Exam Details</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+      <div id="bia-detail-content" style="max-height: 50vh; overflow-y: auto; margin-bottom: 16px;"></div>
+      <button class="btn-danger" onclick="deleteExamFromDetail()" data-i18n="deleteExam">Delete Exam</button>
+    </div>
+  </div>
+
   <!-- MODAL: TUTORIAL / HELP GUIDE -->
   <div class="modal-backdrop" id="modal-tutorial">
     <div class="modal-sheet">
@@ -667,9 +807,7 @@
         Tap any topic below to learn how to use every feature of Daily Plate.
       </div>
 
-      <div id="tutorial-accordion-container">
-        <!-- Generato via JS -->
-      </div>
+      <div id="tutorial-accordion-container"></div>
     </div>
   </div>
 
@@ -1050,8 +1188,41 @@
         tut5Desc: "Use the built-in barcode scanner to instantly look up food products via Open Food Facts or match items already stored in your pantry.",
         tut6Title: "6. Statistics & Trends",
         tut6Desc: "Track your 7-day or 30-day calorie averages, variance percentages, macro distribution charts, and repository totals. Easily export or import your JSON backup files.",
-        tut7Title: "7. Settings & Languages",
-        tut7Desc: "Customize your daily macro targets, toggle dark theme, switch between English, Italian, or Spanish, and personalize your accent color."
+        tut7Title: "7. Bodygram (BIA)",
+        tut7Desc: "Set up your personal profile and track bioimpedance metrics over time (Phase Angle, TBW, ECW, ICW, Lean Mass, Fat Mass, BMR, TEE, etc.) with custom interactive trend charts and examination history.",
+        tut8Title: "8. Settings & Languages",
+        tut8Desc: "Customize your daily macro targets, toggle dark theme, switch between English, Italian, or Spanish, and personalize your accent color.",
+        bodygramTitle: "Bodygram (BIA)",
+        setupBodygram: "Setup bodygram",
+        setupBodygramProfile: "Setup Bodygram Profile",
+        genderLabel: "Gender",
+        genderMale: "Male",
+        genderFemale: "Female",
+        heightLabel: "Height (cm)",
+        birthDateLabel: "Birth Date",
+        saveProfile: "Save Profile",
+        newBiaExam: "New BIA Exam",
+        examDateLabel: "Exam Date",
+        saveExam: "Save Exam",
+        deleteExam: "Delete Exam",
+        noBiaExams: "No BIA exams recorded yet.",
+        addBiaExamBtn: "+ Add BIA Exam",
+        editProfile: "Edit Profile",
+        biaHistory: "Exam History",
+        biaMetrics: {
+          weight: "Weight (kg)",
+          pa: "Phase Angle (°)",
+          tbw: "Total Water (L)",
+          ecw: "Extra Water (L)",
+          icw: "Intra Water (L)",
+          ffm: "Lean Mass (kg)",
+          fm: "Fat Mass (kg)",
+          bcm: "Cell Mass (kg)",
+          smm: "Skelet. Muscle (kg)",
+          asmm: "Append. Muscle (kg)",
+          bmr: "Basal Met. (kcal)",
+          tee: "Tot. Energy (kcal)"
+        }
       },
       it: {
         today: "Oggi",
@@ -1179,8 +1350,41 @@
         tut5Desc: "Usa la fotocamera per scansionare i codici a barre e cercare i prodotti tramite Open Food Facts o abbinarli agli elementi salvati nella tua dispensa.",
         tut6Title: "6. Statistiche e Andamento",
         tut6Desc: "Monitora le medie a 7 o 30 giorni delle calorie, la percentuale di variazione, i grafici dei macro e lo stato del repository. Puoi anche esportare o importare i backup JSON.",
-        tut7Title: "7. Impostazioni e Lingue",
-        tut7Desc: "Personalizza i tuoi obiettivi giornalieri di macro, attiva il tema scuro, scegli tra Inglese, Italiano e Spagnolo e personalizza il colore d'accento."
+        tut7Title: "7. Bodygram (BIA)",
+        tut7Desc: "Configura il tuo profilo personale e traccia i parametri bioimpedenziometrici nel tempo (Angolo di fase, Acqua totale/extracellulare/intracellulare, Masse magre e grasse, BMR, TEE, ecc.) tramite grafici interattivi e storico degli esami.",
+        tut8Title: "8. Impostazioni e Lingue",
+        tut8Desc: "Personalizza i tuoi obiettivi giornalieri di macro, attiva il tema scuro, scegli tra Inglese, Italiano e Spagnolo e personalizza il colore d'accento.",
+        bodygramTitle: "Bodygram (BIA)",
+        setupBodygram: "Setup bodygram",
+        setupBodygramProfile: "Configura Profilo Bodygram",
+        genderLabel: "Sesso",
+        genderMale: "Maschio",
+        genderFemale: "Femmina",
+        heightLabel: "Altezza (cm)",
+        birthDateLabel: "Data di Nascita",
+        saveProfile: "Salva Profilo",
+        newBiaExam: "Nuovo Esame BIA",
+        examDateLabel: "Data Esame",
+        saveExam: "Salva Esame",
+        deleteExam: "Elimina Esame",
+        noBiaExams: "Nessun esame BIA registrato.",
+        addBiaExamBtn: "+ Aggiungi Esame BIA",
+        editProfile: "Modifica Profilo",
+        biaHistory: "Storico Esami",
+        biaMetrics: {
+          weight: "Peso (kg)",
+          pa: "Angolo di Fase (°)",
+          tbw: "Acqua Totale (L)",
+          ecw: "Acqua Extracell. (L)",
+          icw: "Acqua Intracell. (L)",
+          ffm: "Massa Magra (kg)",
+          fm: "Massa Grassa (kg)",
+          bcm: "Massa Cellulare (kg)",
+          smm: "Massa Muscoloscheletrica (kg)",
+          asmm: "Massa Musc. Appendicolare (kg)",
+          bmr: "Metabolismo Basale (kcal)",
+          tee: "Dispendio Totale (kcal)"
+        }
       },
       es: {
         today: "Hoy",
@@ -1308,8 +1512,41 @@
         tut5Desc: "Usa el escáner incorporado para buscar productos instantáneamente a través de Open Food Facts o relacionarlos con tu despensa.",
         tut6Title: "6. Estadísticas y Tendencias",
         tut6Desc: "Controla tus promedios de calorías de 7 o 30 días, porcentajes de variación, gráficos de macros y totales. Exporta o importa tus copias de seguridad en JSON.",
-        tut7Title: "7. Ajustes e Idiomas",
-        tut7Desc: "Personaliza tus objetivos diarios de macros, activa el tema oscuro, cambia entre Inglés, Italiano o Español y elige tu color de acento."
+        tut7Title: "7. Bodygram (BIA)",
+        tut7Desc: "Configura tu perfil personal y registra métricas de bioimpedancia a lo largo del tiempo (Ángulo de fase, Agua total/extracelular/intracelular, Masas magra y grasa, BMR, TEE, etc.) con gráficos de tendencias interactivos y su historial.",
+        tut8Title: "8. Ajustes e Idiomas",
+        tut8Desc: "Personaliza tus objetivos diarios de macros, activa el tema oscuro, cambia entre Inglés, Italiano o Español y elige tu color de acento.",
+        bodygramTitle: "Bodygram (BIA)",
+        setupBodygram: "Configurar bodygram",
+        setupBodygramProfile: "Configurar Perfil Bodygram",
+        genderLabel: "Género",
+        genderMale: "Masculino",
+        genderFemale: "Femenino",
+        heightLabel: "Altura (cm)",
+        birthDateLabel: "Fecha de Nacimiento",
+        saveProfile: "Guardar Perfil",
+        newBiaExam: "Nuevo Examen BIA",
+        examDateLabel: "Fecha de Examen",
+        saveExam: "Guardar Examen",
+        deleteExam: "Eliminar Examen",
+        noBiaExams: "No hay exámenes BIA registrados.",
+        addBiaExamBtn: "+ Añadir Examen BIA",
+        editProfile: "Editar Perfil",
+        biaHistory: "Historial de Exámenes",
+        biaMetrics: {
+          weight: "Peso (kg)",
+          pa: "Ángulo de Fase (°)",
+          tbw: "Agua Total (L)",
+          ecw: "Agua Extracel. (L)",
+          icw: "Agua Intracell. (L)",
+          ffm: "Masa Magra (kg)",
+          fm: "Masa Grasa (kg)",
+          bcm: "Masa Celular (kg)",
+          smm: "Masa Musculoesquelética (kg)",
+          asmm: "Masa Musc. Apendicular (kg)",
+          bmr: "Metabolismo Basal (kcal)",
+          tee: "Gasto Energético Total (kcal)"
+        }
       }
     };
 
@@ -1335,6 +1572,26 @@
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
+    // Bodygram State
+    let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
+    let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
+    // Metriche BIA tracciabili con colori assegnati per le linee del grafico
+    const BIA_METRICS_CONFIG = {
+      weight: { color: '#147D44' },
+      pa: { color: '#2563EB' },
+      tbw: { color: '#7C3AED' },
+      ecw: { color: '#DB2777' },
+      icw: { color: '#EA580C' },
+      ffm: { color: '#06B6D4' },
+      fm: { color: '#84CC16' },
+      bcm: { color: '#F59E0B' },
+      smm: { color: '#6366F1' },
+      asmm: { color: '#EC4899' },
+      bmr: { color: '#10B981' },
+      tee: { color: '#3B82F6' }
+    };
+    let activeBiaMetrics = new Set(['weight']); // Di standard fa vedere solo il peso
+
     function t(key, vars = {}) {
       const dict = I18N[settings.lang] || I18N.en;
       let text = dict[key] || I18N.en[key] || key;
@@ -1354,6 +1611,7 @@
         el.placeholder = t(key);
       });
       renderTutorialAccordion();
+      if (currentTab === 'stats') renderBodygramSection();
     }
     
     function getTodayIsoString() {
@@ -1415,6 +1673,8 @@
       localStorage.setItem('dp_recipes', JSON.stringify(recipes));
       localStorage.setItem('dp_diary', JSON.stringify(diary));
       localStorage.setItem('dp_settings', JSON.stringify(settings));
+      if (bodygramProfile) localStorage.setItem('dp_bg_profile', JSON.stringify(bodygramProfile));
+      localStorage.setItem('dp_bg_exams', JSON.stringify(bodygramExams));
     }
 
     function switchTab(tab) {
@@ -1540,7 +1800,6 @@
               sublistHtml = `<div class="food-sublist">${subItemsRows}</div>`;
             }
 
-            // MODIFICA: Nessuna parola "portion", solo il peso tra parentesi (es. 155g)
             let qLabelDisplay = item.quantityLabel ? `(${item.quantityLabel})` : '';
 
             rowsHtml += `
@@ -2424,7 +2683,7 @@
           name: selectedItem.name,
           icon: selectedItem.icon || '🌿',
           grams: val,
-          quantityLabel: `${val}g`, // Solo il peso puro
+          quantityLabel: `${val}g`,
           kcal: selectedItem.kcal * r,
           prot: selectedItem.prot * r,
           carb: selectedItem.carb * r,
@@ -2453,7 +2712,7 @@
           name: selectedItem.name,
           icon: selectedItem.icon || '🍳',
           grams: val,
-          quantityLabel: `${val}g`, // Solo il peso puro, senza "portion"
+          quantityLabel: `${val}g`,
           kcal: t_rec.kcal * ratio,
           prot: t_rec.prot * ratio,
           carb: t_rec.carb * ratio,
@@ -2637,6 +2896,303 @@
       renderStats();
     }
 
+    // ==========================================
+    // BODYGRAM (BIA) LOGIC
+    // ==========================================
+    function calculateAge(dobString) {
+      if (!dobString) return 0;
+      const dob = new Date(dobString);
+      const diff = Date.now() - dob.getTime();
+      const ageDate = new Date(diff);
+      return Math.abs(ageDate.getUTCFullYear() - 1970);
+    }
+
+    function openBodygramSetupModal() {
+      if (bodygramProfile) {
+        document.getElementById('bg-profile-name').value = bodygramProfile.name || '';
+        document.getElementById('bg-profile-gender').value = bodygramProfile.gender || 'M';
+        document.getElementById('bg-profile-height').value = bodygramProfile.height || '';
+        document.getElementById('bg-profile-dob').value = bodygramProfile.dob || '';
+      } else {
+        document.getElementById('bg-profile-name').value = '';
+        document.getElementById('bg-profile-gender').value = 'M';
+        document.getElementById('bg-profile-height').value = '';
+        document.getElementById('bg-profile-dob').value = '';
+      }
+      document.getElementById('modal-bodygram-setup').classList.add('open');
+    }
+
+    function saveBodygramProfile() {
+      const name = document.getElementById('bg-profile-name').value.trim();
+      const gender = document.getElementById('bg-profile-gender').value;
+      const height = parseFloat(document.getElementById('bg-profile-height').value) || 0;
+      const dob = document.getElementById('bg-profile-dob').value;
+      if (!name || !height || !dob) return;
+
+      bodygramProfile = { name, gender, height, dob };
+      persist();
+      closeModals();
+      renderBodygramSection();
+    }
+
+    function openBodygramModal(exam = null) {
+      if (!bodygramProfile) {
+        openBodygramSetupModal();
+        return;
+      }
+      if (exam) {
+        document.getElementById('bia-edit-id').value = exam.id;
+        document.getElementById('bia-modal-title').innerText = t('newBiaExam'); // O modifica
+        document.getElementById('bia-date').value = exam.date || getTodayIsoString();
+        document.getElementById('bia-weight').value = exam.weight !== undefined ? exam.weight : '';
+        document.getElementById('bia-pa').value = exam.pa !== undefined ? exam.pa : '';
+        document.getElementById('bia-tbw').value = exam.tbw !== undefined ? exam.tbw : '';
+        document.getElementById('bia-ecw').value = exam.ecw !== undefined ? exam.ecw : '';
+        document.getElementById('bia-icw').value = exam.icw !== undefined ? exam.icw : '';
+        document.getElementById('bia-ffm').value = exam.ffm !== undefined ? exam.ffm : '';
+        document.getElementById('bia-fm').value = exam.fm !== undefined ? exam.fm : '';
+        document.getElementById('bia-bcm').value = exam.bcm !== undefined ? exam.bcm : '';
+        document.getElementById('bia-smm').value = exam.smm !== undefined ? exam.smm : '';
+        document.getElementById('bia-asmm').value = exam.asmm !== undefined ? exam.asmm : '';
+        document.getElementById('bia-bmr').value = exam.bmr !== undefined ? exam.bmr : '';
+        document.getElementById('bia-tee').value = exam.tee !== undefined ? exam.tee : '';
+        document.getElementById('btn-delete-bia').style.display = 'flex';
+      } else {
+        document.getElementById('bia-edit-id').value = '';
+        document.getElementById('bia-modal-title').innerText = t('newBiaExam');
+        document.getElementById('bia-date').value = getTodayIsoString();
+        document.getElementById('bia-weight').value = '';
+        document.getElementById('bia-pa').value = '';
+        document.getElementById('bia-tbw').value = '';
+        document.getElementById('bia-ecw').value = '';
+        document.getElementById('bia-icw').value = '';
+        document.getElementById('bia-ffm').value = '';
+        document.getElementById('bia-fm').value = '';
+        document.getElementById('bia-bcm').value = '';
+        document.getElementById('bia-smm').value = '';
+        document.getElementById('bia-asmm').value = '';
+        document.getElementById('bia-bmr').value = '';
+        document.getElementById('bia-tee').value = '';
+        document.getElementById('btn-delete-bia').style.display = 'none';
+      }
+      document.getElementById('modal-bodygram-exam').classList.add('open');
+    }
+
+    function saveBiaExamData() {
+      const editId = document.getElementById('bia-edit-id').value;
+      const date = document.getElementById('bia-date').value;
+      if (!date) return;
+
+      const examObj = {
+        id: editId || (Date.now().toString()),
+        date,
+        weight: parseFloat(document.getElementById('bia-weight').value) || 0,
+        pa: parseFloat(document.getElementById('bia-pa').value) || 0,
+        tbw: parseFloat(document.getElementById('bia-tbw').value) || 0,
+        ecw: parseFloat(document.getElementById('bia-ecw').value) || 0,
+        icw: parseFloat(document.getElementById('bia-icw').value) || 0,
+        ffm: parseFloat(document.getElementById('bia-ffm').value) || 0,
+        fm: parseFloat(document.getElementById('bia-fm').value) || 0,
+        bcm: parseFloat(document.getElementById('bia-bcm').value) || 0,
+        smm: parseFloat(document.getElementById('bia-smm').value) || 0,
+        asmm: parseFloat(document.getElementById('bia-asmm').value) || 0,
+        bmr: parseFloat(document.getElementById('bia-bmr').value) || 0,
+        tee: parseFloat(document.getElementById('bia-tee').value) || 0
+      };
+
+      if (editId) {
+        let idx = bodygramExams.findIndex(e => e.id === editId);
+        if (idx !== -1) bodygramExams[idx] = examObj;
+      } else {
+        bodygramExams.unshift(examObj);
+      }
+      // Ordinamento per data decrescente
+      bodygramExams.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+      persist();
+      closeModals();
+      renderBodygramSection();
+    }
+
+    function deleteCurrentBiaExam() {
+      const editId = document.getElementById('bia-edit-id').value;
+      if (!editId) return;
+      if (confirm(t('deleteExam') + '?')) {
+        bodygramExams = bodygramExams.filter(e => e.id !== editId);
+        persist();
+        closeModals();
+        renderBodygramSection();
+      }
+    }
+
+    let viewingDetailExamId = null;
+    function openBiaDetailsModal(id) {
+      const exam = bodygramExams.find(e => e.id === id);
+      if (!exam) return;
+      viewingDetailExamId = id;
+
+      const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
+      let html = `<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--green);">${exam.date}</div>`;
+      
+      Object.keys(BIA_METRICS_CONFIG).forEach(key => {
+        let val = exam[key];
+        if (val !== undefined && val !== null) {
+          html += `
+            <div class="stat-row">
+              <span class="stat-label">${metricsMap[key] || key}</span>
+              <span class="stat-value">${val}</span>
+            </div>
+          `;
+        }
+      });
+
+      document.getElementById('bia-detail-content').innerHTML = html;
+      document.getElementById('modal-bia-details').classList.add('open');
+    }
+
+    function deleteExamFromDetail() {
+      if (!viewingDetailExamId) return;
+      if (confirm(t('deleteExam') + '?')) {
+        bodygramExams = bodygramExams.filter(e => e.id !== viewingDetailExamId);
+        persist();
+        closeModals();
+        renderBodygramSection();
+      }
+    }
+
+    function toggleBiaMetric(metricKey) {
+      if (activeBiaMetrics.has(metricKey)) {
+        if (activeBiaMetrics.size > 1) { // Lascia almeno una attiva
+          activeBiaMetrics.delete(metricKey);
+        }
+      } else {
+        activeBiaMetrics.add(metricKey);
+      }
+      renderBodygramSection();
+    }
+
+    function renderBodygramSvgChart() {
+      if (bodygramExams.length === 0) return '';
+      // Ordina cronologicamente per il grafico (dal più vecchio al più recente)
+      let sorted = [...bodygramExams].sort((a, b) => new Date(a.date) - new Date(b.date));
+      
+      let width = 420;
+      let height = 150;
+      let padding = 20;
+
+      let minDate = new Date(sorted[0].date).getTime();
+      let maxDate = new Date(sorted[sorted.length - 1].date).getTime();
+      let dateRange = maxDate - minDate || 1;
+
+      let svgLines = '';
+      let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
+
+      activeBiaMetrics.forEach(metricKey => {
+        let values = sorted.map(e => Number(e[metricKey]) || 0);
+        let minVal = Math.min(...values);
+        let maxVal = Math.max(...values);
+        let valRange = maxVal - minVal || 1;
+        let color = BIA_METRICS_CONFIG[metricKey]?.color || '#147D44';
+
+        let points = sorted.map((e, idx) => {
+          let tVal = new Date(e.date).getTime();
+          let x = padding + ((tVal - minDate) / dateRange) * (width - (padding * 2));
+          let v = Number(e[metricKey]) || 0;
+          let y = height - padding - ((v - minVal) / valRange) * (height - (padding * 2));
+          return { x, y, val: v, date: e.date };
+        });
+
+        if (points.length === 0) return;
+
+        let pathD = `M ${points[0].x} ${points[0].y}`;
+        for (let i = 1; i < points.length; i++) {
+          pathD += ` L ${points[i].x} ${points[i].y}`;
+        }
+
+        let circles = points.map(p => `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" stroke="var(--card)" stroke-width="2"><title>${p.date}: ${p.val}</title></circle>`).join('');
+
+        svgLines += `<path d="${pathD}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />${circles}`;
+      });
+
+      return `
+        <svg class="bia-svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
+          <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
+          ${svgLines}
+        </svg>
+      `;
+    }
+
+    function renderBodygramSection() {
+      const wrapper = document.getElementById('bodygram-content-wrapper');
+      if (!wrapper) return;
+
+      if (!bodygramProfile) {
+        // Nessun profilo: mostra il tasto Setup Bodygram
+        wrapper.innerHTML = `
+          <div style="text-align: center; padding: 10px 0 6px;">
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Set up your profile to track bioimpedance metrics over time.</div>
+            <button class="btn-primary" onclick="openBodygramSetupModal()" data-i18n="setupBodygram">Setup bodygram</button>
+          </div>
+        `;
+        return;
+      }
+
+      let age = calculateAge(bodygramProfile.dob);
+      let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
+
+      let togglesHtml = '';
+      Object.keys(BIA_METRICS_CONFIG).forEach(key => {
+        let isActive = activeBiaMetrics.has(key);
+        let color = BIA_METRICS_CONFIG[key].color;
+        togglesHtml += `
+          <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
+            <div class="bia-dot" style="color: ${color};"></div>
+            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${metricsMap[key] || key}</span>
+          </div>
+        `;
+      });
+
+      let examsListHtml = '';
+      if (bodygramExams.length === 0) {
+        examsListHtml = `<div style="font-size: 13px; color: var(--muted); text-align: center; padding: 10px 0;">${t('noBiaExams')}</div>`;
+      } else {
+        bodygramExams.forEach(ex => {
+          examsListHtml += `
+            <div class="pantry-item" onclick="openBiaDetailsModal('${ex.id}')">
+              <div style="display:flex; align-items:center; flex:1; min-width:0;">
+                <div class="food-icon" style="background: var(--green-light); color: var(--green);">📊</div>
+                <div style="min-width:0;">
+                  <div class="food-name">${ex.date}</div>
+                  <div class="food-meta">${ex.weight} kg · ${ex.pa}° PA · ${ex.ffm}kg FFM</div>
+                </div>
+              </div>
+              <div style="color: var(--muted); font-size: 14px;">›</div>
+            </div>
+          `;
+        });
+      }
+
+      wrapper.innerHTML = `
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted);">
+          <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} yrs, ${bodygramProfile.height}cm)</span>
+          <span style="cursor: pointer; color: var(--green); font-weight: 600;" onclick="openBodygramSetupModal()" data-i18n="editProfile">Edit Profile</span>
+        </div>
+
+        ${bodygramExams.length > 0 ? renderBodygramSvgChart() : ''}
+        ${bodygramExams.length > 0 ? `<div class="bia-toggles-grid">${togglesHtml}</div>` : ''}
+
+        <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
+          <span style="font-size: 14px; font-weight: 700; color: var(--text);" data-i18n="biaHistory">Exam History</span>
+          <button class="btn-primary" onclick="openBodygramModal()" style="width: auto; padding: 8px 14px; font-size: 13px; margin-bottom: 0;" data-i18n="addBiaExamBtn">+ Add BIA Exam</button>
+        </div>
+
+        <div style="margin-top: 10px; max-height: 220px; overflow-y: auto;">
+          ${examsListHtml}
+        </div>
+      `;
+    }
+
     function renderStats() {
       let daysCount = currentChartRange === 'week' ? 7 : 30;
       let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
@@ -2730,6 +3286,9 @@
       document.getElementById('stat-total-pantry').innerText = pantry.length;
       document.getElementById('stat-total-recipes').innerText = recipes.length;
       document.getElementById('stat-total-entries').innerText = diary.length;
+
+      // Renderizza Bodygram
+      renderBodygramSection();
     }
 
     function renderColorPicker() {
@@ -2787,7 +3346,8 @@
         { titleKey: 'tut4Title', descKey: 'tut4Desc' },
         { titleKey: 'tut5Title', descKey: 'tut5Desc' },
         { titleKey: 'tut6Title', descKey: 'tut6Desc' },
-        { titleKey: 'tut7Title', descKey: 'tut7Desc' }
+        { titleKey: 'tut7Title', descKey: 'tut7Desc' },
+        { titleKey: 'tut8Title', descKey: 'tut8Desc' }
       ];
 
       topics.forEach((top, idx) => {
@@ -2809,11 +3369,7 @@
     function toggleTutorialItem(headerEl) {
       const parent = headerEl.parentElement;
       const wasOpen = parent.classList.contains('open');
-      
-      // Chiude tutti
       document.querySelectorAll('.tutorial-item').forEach(el => el.classList.remove('open'));
-      
-      // Se non era aperto, lo apre
       if (!wasOpen) {
         parent.classList.add('open');
       }
@@ -2884,7 +3440,7 @@
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
@@ -2895,7 +3451,12 @@
       reader.onload = (ev) => {
         try {
           const d = JSON.parse(ev.target.result);
-          if (d.pantry) pantry = d.pantry; if (d.recipes) recipes = d.recipes; if (d.diary) diary = d.diary; if (d.settings) settings = d.settings;
+          if (d.pantry) pantry = d.pantry;
+          if (d.recipes) recipes = d.recipes;
+          if (d.diary) diary = d.diary;
+          if (d.settings) settings = d.settings;
+          if (d.bodygramProfile) bodygramProfile = d.bodygramProfile;
+          if (d.bodygramExams) bodygramExams = d.bodygramExams;
           applyTheme(); persist(); applyTranslations(); renderDiary(); alert(t('restored'));
         } catch { alert(t('invalidFile')); }
       };
