@@ -1579,20 +1579,21 @@
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
+    
     const BIA_METRICS_CONFIG = {
-      weight: { color: '#147D44', unit: 'kg', showPct: false },
-      bmi: { color: '#06B6D4', unit: '', showPct: false },
-      pa: { color: '#2563EB', unit: '°', showPct: false },
-      tbw: { color: '#7C3AED', unit: 'L', showPct: true },
-      ecw: { color: '#DB2777', unit: 'L', showPct: true },
-      icw: { color: '#EA580C', unit: 'L', showPct: true },
-      ffm: { color: '#06B6D4', unit: 'kg', showPct: true },
-      fm: { color: '#84CC16', unit: 'kg', showPct: true },
-      bcm: { color: '#F59E0B', unit: 'kg', showPct: true },
-      smm: { color: '#6366F1', unit: 'kg', showPct: true },
-      asmm: { color: '#EC4899', unit: 'kg', showPct: true },
-      bmr: { color: '#10B981', unit: 'kcal', showPct: false },
-      tee: { color: '#3B82F6', unit: 'kcal', showPct: false }
+      weight: { color: '#147D44', unit: 'kg', unitCategory: 'kg', showPct: false },
+      bmi: { color: '#06B6D4', unit: '', unitCategory: 'bmi', showPct: false },
+      pa: { color: '#2563EB', unit: '°', unitCategory: 'deg', showPct: false },
+      tbw: { color: '#7C3AED', unit: 'L', unitCategory: 'L', showPct: true },
+      ecw: { color: '#DB2777', unit: 'L', unitCategory: 'L', showPct: true },
+      icw: { color: '#EA580C', unit: 'L', unitCategory: 'L', showPct: true },
+      ffm: { color: '#06B6D4', unit: 'kg', unitCategory: 'kg', showPct: true },
+      fm: { color: '#84CC16', unit: 'kg', unitCategory: 'kg', showPct: true },
+      bcm: { color: '#F59E0B', unit: 'kg', unitCategory: 'kg', showPct: true },
+      smm: { color: '#6366F1', unit: 'kg', unitCategory: 'kg', showPct: true },
+      asmm: { color: '#EC4899', unit: 'kg', unitCategory: 'kg', showPct: true },
+      bmr: { color: '#10B981', unit: 'kcal', unitCategory: 'kcal', showPct: false },
+      tee: { color: '#3B82F6', unit: 'kcal', unitCategory: 'kcal', showPct: false }
     };
     let activeBiaMetrics = new Set(['weight']);
 
@@ -3086,6 +3087,17 @@
     }
 
     function toggleBiaMetric(metricKey) {
+      const targetCategory = BIA_METRICS_CONFIG[metricKey]?.unitCategory;
+      
+      // Mutual exclusion based on category
+      let toRemove = [];
+      activeBiaMetrics.forEach(existingKey => {
+        if (BIA_METRICS_CONFIG[existingKey]?.unitCategory !== targetCategory) {
+          toRemove.push(existingKey);
+        }
+      });
+      toRemove.forEach(k => activeBiaMetrics.delete(k));
+
       if (activeBiaMetrics.has(metricKey)) {
         if (activeBiaMetrics.size > 1) {
           activeBiaMetrics.delete(metricKey);
@@ -3097,19 +3109,51 @@
     }
 
     function renderBodygramSvgChart() {
-      if (bodygramExams.length === 0) return '';
+      if (bodygramExams.length === 0 || activeBiaMetrics.size === 0) return '';
       let sorted = [...bodygramExams].sort((a, b) => new Date(a.date) - new Date(b.date));
       
       let width = 420;
-      let height = 150;
-      let padding = 20;
+      let height = 160;
+      let padding = 25;
+      let rightPadding = 45;
 
       let minDate = new Date(sorted[0].date).getTime();
       let maxDate = new Date(sorted[sorted.length - 1].date).getTime();
       let dateRange = maxDate - minDate || 1;
 
-      let svgLines = '';
       let heightM = bodygramProfile && bodygramProfile.height ? bodygramProfile.height / 100 : 1.75;
+
+      // Find global min (always 0) and max for active metrics
+      let allValues = [];
+      activeBiaMetrics.forEach(metricKey => {
+        sorted.forEach(e => {
+          let val = 0;
+          if (metricKey === 'bmi') {
+            let w = Number(e.weight) || 0;
+            val = w > 0 ? Number((w / (heightM * heightM)).toFixed(1)) : 0;
+          } else {
+            val = Number(e[metricKey]) || 0;
+          }
+          allValues.push(val);
+        });
+      });
+
+      let maxVal = allValues.length > 0 ? Math.max(...allValues) : 10;
+      if (maxVal === 0) maxVal = 10;
+      maxVal = maxVal * 1.15; // Give breathing room at top
+
+      let svgLines = '';
+      let labelsHtml = '';
+
+      // Y-Axis labels (0 at bottom, maxVal at top)
+      let midVal = maxVal / 2;
+      let y0 = height - padding;
+      let yMid = height - padding - (0.5 * (height - (padding * 2)));
+      let yTop = padding;
+
+      labelsHtml += `<text x="${width - rightPadding + 8}" y="${y0 + 4}" fill="var(--muted)" font-size="9" font-weight="600">0</text>`;
+      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yMid + 3}" fill="var(--muted)" font-size="9" font-weight="600">${Math.round(midVal * 10) / 10}</text>`;
+      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yTop + 4}" fill="var(--muted)" font-size="9" font-weight="600">${Math.round(maxVal * 10) / 10}</text>`;
 
       activeBiaMetrics.forEach(metricKey => {
         let values = sorted.map(e => {
@@ -3120,16 +3164,14 @@
           return Number(e[metricKey]) || 0;
         });
 
-        let minVal = Math.min(...values);
-        let maxVal = Math.max(...values);
-        let valRange = maxVal - minVal || 1;
         let color = BIA_METRICS_CONFIG[metricKey]?.color || '#147D44';
 
         let points = sorted.map((e, idx) => {
           let tVal = new Date(e.date).getTime();
-          let x = padding + ((tVal - minDate) / dateRange) * (width - (padding * 2));
+          let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
           let v = values[idx];
-          let y = height - padding - ((v - minVal) / valRange) * (height - (padding * 2));
+          // Scale from 0 to maxVal
+          let y = height - padding - ((v / maxVal) * (height - (padding * 2)));
           return { x, y, val: v, date: formatDateDisplay(e.date) };
         });
 
@@ -3147,9 +3189,11 @@
 
       return `
         <svg class="bia-svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
-          <line x1="${padding}" y1="${height - padding}" x2="${width - padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${padding}" y1="${height - padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
           <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${width - rightPadding}" y1="${padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" stroke-dasharray="3,3" opacity="0.5" />
           ${svgLines}
+          ${labelsHtml}
         </svg>
       `;
     }
@@ -3175,10 +3219,11 @@
       Object.keys(BIA_METRICS_CONFIG).forEach(key => {
         let isActive = activeBiaMetrics.has(key);
         let color = BIA_METRICS_CONFIG[key].color;
+        let unitLabel = BIA_METRICS_CONFIG[key].unit ? ` [${BIA_METRICS_CONFIG[key].unit}]` : '';
         togglesHtml += `
           <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
             <div class="bia-dot" style="color: ${color};"></div>
-            <span>${metricsMap[key] || key}</span>
+            <span>${metricsMap[key] || key}${unitLabel}</span>
           </div>
         `;
       });
@@ -3195,7 +3240,7 @@
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
                 </div>
                 <div style="min-width:0;">
-                  <div class="food-name" style="font-size: 16px; font-weight: 700;">${formatDateDisplay(ex.date)}</div>
+                  <div class="food-name" style="font-size: 15px; font-weight: 700;">${formatDateDisplay(ex.date)}</div>
                 </div>
               </div>
               <div style="color: var(--muted); font-size: 14px;">›</div>
