@@ -383,10 +383,19 @@
       align-items: center;
       justify-content: space-between;
       background: var(--macro-bg);
+      border: 1px solid var(--border);
       border-radius: 9px;
       padding: 6px 8px;
       font-size: 11px;
       gap: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .comp-item-row:hover {
+      border-color: var(--green);
+    }
+    .comp-item-row.inactive {
+      opacity: 0.45;
     }
     .comp-item-left {
       display: flex;
@@ -1723,6 +1732,7 @@
       };
     }
     let activeBiaMetrics = new Set(['weight']);
+    let activeSilhouetteMetrics = new Set(['ffm', 'fm', 'bcm', 'smm', 'asmm', 'tbw', 'ecw', 'icw']);
 
     function t(key, vars = {}) {
       const dict = I18N[settings.lang] || I18N.en;
@@ -3327,6 +3337,17 @@
       renderStats();
     }
 
+    function toggleSilhouetteMetric(metricKey) {
+      if (activeSilhouetteMetrics.has(metricKey)) {
+        if (activeSilhouetteMetrics.size > 1) {
+          activeSilhouetteMetrics.delete(metricKey);
+        }
+      } else {
+        activeSilhouetteMetrics.add(metricKey);
+      }
+      renderStats();
+    }
+
     function onSilhouetteExamChange(examId) {
       selectedSilhouetteExamId = examId;
       renderStats();
@@ -3355,7 +3376,6 @@
         return;
       }
 
-      // Sorted exams newest first
       const sortedExams = [...bodygramExams].sort((a, b) => new Date(b.date) - new Date(a.date));
       if (!selectedSilhouetteExamId || !sortedExams.find(e => e.id === selectedSilhouetteExamId)) {
         selectedSilhouetteExamId = sortedExams[0].id;
@@ -3372,7 +3392,6 @@
       const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
       const categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
-      // Kilograms metrics with percentage of total body mass
       const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
       const liquidKeys = ['ecw', 'icw'];
 
@@ -3388,38 +3407,44 @@
         return { key: k, label: metricsMap[k] || k, val, pct, color: biaConfig[k].color };
       }).filter(item => item.val > 0);
 
-      const allFillSegments = [...kgItems, ...liquidItems];
-      const totalSliceUnits = allFillSegments.reduce((s, item) => s + item.pct, 0) || 100;
+      const allSegs = [...kgItems, ...liquidItems];
+      const activeSegs = allSegs.filter(s => activeSilhouetteMetrics.has(s.key));
+      const activeSumPct = activeSegs.reduce((s, item) => s + item.pct, 0);
 
-      // Build horizontal stacked fill bands from bottom (y=230) to top (y=10) inside SVG viewBox 0 0 100 240
       const figTop = 10;
       const figHeight = 220;
       let currentY = figTop + figHeight;
       let fillRectsHtml = '';
 
-      allFillSegments.forEach(seg => {
-        const bandH = (seg.pct / totalSliceUnits) * figHeight;
-        currentY -= bandH;
-        fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${seg.color}" opacity="0.88"><title>${seg.label}: ${seg.pct.toFixed(1)}%</title></rect>`;
-      });
+      if (activeSumPct > 0) {
+        activeSegs.forEach(seg => {
+          const proportionOfActive = seg.pct / activeSumPct;
+          const bandH = proportionOfActive * figHeight;
+          currentY -= bandH;
+          fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${seg.color}" opacity="0.9"><title>${seg.label}: ${seg.pct.toFixed(1)}%</title></rect>`;
+        });
+      }
 
       const isFemale = bodygramProfile.gender === 'F';
-      // Geometric Polyline Anatomical Silhouettes
       const malePolygonPoints = "50,10 57,13 60,21 58,31 54,36 55,42 74,48 83,68 85,112 79,115 74,74 68,62 65,108 67,162 65,222 56,222 52,144 48,144 44,222 35,222 33,162 35,108 32,62 26,74 21,115 15,112 17,68 26,48 45,42 46,36 42,31 40,21 43,13";
       const femalePolygonPoints = "50,10 56,13 59,21 57,30 53,35 54,41 69,47 77,67 80,109 75,111 70,72 64,61 60,92 67,118 63,168 60,222 52,222 50,144 48,144 40,222 37,168 33,118 40,92 36,61 30,72 25,111 20,109 23,67 31,47 46,41 47,35 43,30 41,21 44,13";
       const polyPoints = isFemale ? femalePolygonPoints : malePolygonPoints;
 
       const renderLegendGroup = (title, items) => {
         if (items.length === 0) return '';
-        const rows = items.map(it => `
-          <div class="comp-item-row">
-            <div class="comp-item-left">
-              <span class="comp-swatch" style="background:${it.color};"></span>
-              <span class="comp-label">${it.label}</span>
+        const rows = items.map(it => {
+          const isActive = activeSilhouetteMetrics.has(it.key);
+          const inactiveClass = isActive ? '' : 'inactive';
+          return `
+            <div class="comp-item-row ${inactiveClass}" onclick="toggleSilhouetteMetric('${it.key}')">
+              <div class="comp-item-left">
+                <span class="comp-swatch" style="background:${it.color};"></span>
+                <span class="comp-label">${it.label}</span>
+              </div>
+              <span class="comp-val">${it.pct.toFixed(1)}%</span>
             </div>
-            <span class="comp-val">${it.pct.toFixed(1)}%</span>
-          </div>
-        `).join('');
+          `;
+        }).join('');
         return `<div class="comp-cat-header">${title}</div>${rows}`;
       };
 
