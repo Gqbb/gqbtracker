@@ -312,7 +312,7 @@
     .stat-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
     .stat-row:last-child { border-bottom: none; }
     .stat-label { color: var(--muted); font-weight: 500; }
-    .stat-value { font-weight: 700; color: var(--text); }
+    .stat-value { font-weight: 700; color: var(--text); text-align: right; }
 
     .stats-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .stats-title-group { display: flex; align-items: center; gap: 8px; }
@@ -340,7 +340,7 @@
       background: var(--macro-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 7px 10px;
+      padding: 8px 10px;
       font-size: 11px;
       font-weight: 600;
       color: var(--muted);
@@ -349,6 +349,10 @@
       align-items: center;
       gap: 6px;
       transition: all 0.15s;
+      min-width: 0;
+      word-break: break-word;
+      white-space: normal;
+      line-height: 1.25;
     }
     .bia-toggle-chip.active {
       background: var(--green-light);
@@ -657,7 +661,7 @@
         </div>
       </div>
 
-      <!-- BODYGRAM CARD (Posizionata esattamente sotto i macronutrienti e sopra alla repository history) -->
+      <!-- BODYGRAM CARD -->
       <div class="card" id="bodygram-card-section">
         <div class="stats-section-header">
           <div class="stats-title-group">
@@ -667,9 +671,7 @@
           <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
         </div>
 
-        <div id="bodygram-content-wrapper">
-          <!-- Dinamicamente popolato: se non c'è profilo mostra Setup, altrimenti grafico e lista esami -->
-        </div>
+        <div id="bodygram-content-wrapper"></div>
       </div>
 
       <div class="card">
@@ -1210,18 +1212,18 @@
         editProfile: "Edit Profile",
         biaHistory: "Exam History",
         biaMetrics: {
-          weight: "Weight (kg)",
-          pa: "Phase Angle (°)",
-          tbw: "Total Water (L)",
-          ecw: "Extra Water (L)",
-          icw: "Intra Water (L)",
-          ffm: "Lean Mass (kg)",
-          fm: "Fat Mass (kg)",
-          bcm: "Cell Mass (kg)",
-          smm: "Skelet. Muscle (kg)",
-          asmm: "Append. Muscle (kg)",
-          bmr: "Basal Met. (kcal)",
-          tee: "Tot. Energy (kcal)"
+          weight: "Weight",
+          pa: "Phase Angle",
+          tbw: "Total Water",
+          ecw: "Extra Water",
+          icw: "Intra Water",
+          ffm: "Lean Mass",
+          fm: "Fat Mass",
+          bcm: "Cell Mass",
+          smm: "Skelet. Muscle",
+          asmm: "Append. Muscle",
+          bmr: "Basal Met.",
+          tee: "Tot. Energy"
         }
       },
       it: {
@@ -1372,18 +1374,18 @@
         editProfile: "Modifica Profilo",
         biaHistory: "Storico Esami",
         biaMetrics: {
-          weight: "Peso (kg)",
-          pa: "Angolo di Fase (°)",
-          tbw: "Acqua Totale (L)",
-          ecw: "Acqua Extracell. (L)",
-          icw: "Acqua Intracell. (L)",
-          ffm: "Massa Magra (kg)",
-          fm: "Massa Grassa (kg)",
-          bcm: "Massa Cellulare (kg)",
-          smm: "Massa Muscoloscheletrica (kg)",
-          asmm: "Massa Musc. Appendicolare (kg)",
-          bmr: "Metabolismo Basale (kcal)",
-          tee: "Dispendio Totale (kcal)"
+          weight: "Peso",
+          pa: "Angolo di Fase",
+          tbw: "Acqua Totale",
+          ecw: "Acqua Extracell.",
+          icw: "Acqua Intracell.",
+          ffm: "Massa Magra",
+          fm: "Massa Grassa",
+          bcm: "Massa Cellulare",
+          smm: "Massa Muscoloscheletrica",
+          asmm: "Massa Musc. Appendicolare",
+          bmr: "Metabolismo Basale",
+          tee: "Dispendio Totale"
         }
       },
       es: {
@@ -1534,18 +1536,18 @@
         editProfile: "Editar Perfil",
         biaHistory: "Historial de Exámenes",
         biaMetrics: {
-          weight: "Peso (kg)",
-          pa: "Ángulo de Fase (°)",
-          tbw: "Agua Total (L)",
-          ecw: "Agua Extracel. (L)",
-          icw: "Agua Intracell. (L)",
-          ffm: "Masa Magra (kg)",
-          fm: "Masa Grasa (kg)",
-          bcm: "Masa Celular (kg)",
-          smm: "Masa Musculoesquelética (kg)",
-          asmm: "Masa Musc. Apendicular (kg)",
-          bmr: "Metabolismo Basal (kcal)",
-          tee: "Gasto Energético Total (kcal)"
+          weight: "Peso",
+          pa: "Ángulo de Fase",
+          tbw: "Agua Total",
+          ecw: "Agua Extracel.",
+          icw: "Agua Intracell.",
+          ffm: "Masa Magra",
+          fm: "Masa Grasa",
+          bcm: "Masa Celular",
+          smm: "Masa Musculoesquelética",
+          asmm: "Masa Musc. Apendicular",
+          bmr: "Metabolismo Basal",
+          tee: "Gasto Energético Total"
         }
       }
     };
@@ -1572,25 +1574,23 @@
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
-    // Bodygram State
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
-    // Metriche BIA tracciabili con colori assegnati per le linee del grafico
     const BIA_METRICS_CONFIG = {
-      weight: { color: '#147D44' },
-      pa: { color: '#2563EB' },
-      tbw: { color: '#7C3AED' },
-      ecw: { color: '#DB2777' },
-      icw: { color: '#EA580C' },
-      ffm: { color: '#06B6D4' },
-      fm: { color: '#84CC16' },
-      bcm: { color: '#F59E0B' },
-      smm: { color: '#6366F1' },
-      asmm: { color: '#EC4899' },
-      bmr: { color: '#10B981' },
-      tee: { color: '#3B82F6' }
+      weight: { color: '#147D44', unit: 'kg', isKgOrL: true },
+      pa: { color: '#2563EB', unit: '°', isKgOrL: false },
+      tbw: { color: '#7C3AED', unit: 'L', isKgOrL: true },
+      ecw: { color: '#DB2777', unit: 'L', isKgOrL: true },
+      icw: { color: '#EA580C', unit: 'L', isKgOrL: true },
+      ffm: { color: '#06B6D4', unit: 'kg', isKgOrL: true },
+      fm: { color: '#84CC16', unit: 'kg', isKgOrL: true },
+      bcm: { color: '#F59E0B', unit: 'kg', isKgOrL: true },
+      smm: { color: '#6366F1', unit: 'kg', isKgOrL: true },
+      asmm: { color: '#EC4899', unit: 'kg', isKgOrL: true },
+      bmr: { color: '#10B981', unit: 'kcal', isKgOrL: false },
+      tee: { color: '#3B82F6', unit: 'kcal', isKgOrL: false }
     };
-    let activeBiaMetrics = new Set(['weight']); // Di standard fa vedere solo il peso
+    let activeBiaMetrics = new Set(['weight']);
 
     function t(key, vars = {}) {
       const dict = I18N[settings.lang] || I18N.en;
@@ -1599,6 +1599,13 @@
         text = text.replace(new RegExp(`\\{${v}\\}`, 'g'), vars[v]);
       });
       return text;
+    }
+
+    function formatDateDisplay(isoDateStr) {
+      if (!isoDateStr) return '';
+      const parts = isoDateStr.split('-');
+      if (parts.length !== 3) return isoDateStr;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
     }
 
     function applyTranslations() {
@@ -2942,7 +2949,7 @@
       }
       if (exam) {
         document.getElementById('bia-edit-id').value = exam.id;
-        document.getElementById('bia-modal-title').innerText = t('newBiaExam'); // O modifica
+        document.getElementById('bia-modal-title').innerText = t('newBiaExam');
         document.getElementById('bia-date').value = exam.date || getTodayIsoString();
         document.getElementById('bia-weight').value = exam.weight !== undefined ? exam.weight : '';
         document.getElementById('bia-pa').value = exam.pa !== undefined ? exam.pa : '';
@@ -3006,7 +3013,6 @@
       } else {
         bodygramExams.unshift(examObj);
       }
-      // Ordinamento per data decrescente
       bodygramExams.sort((a, b) => new Date(b.date) - new Date(a.date));
 
       persist();
@@ -3032,15 +3038,26 @@
       viewingDetailExamId = id;
 
       const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
-      let html = `<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--green);">${exam.date}</div>`;
+      let html = `<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--green);">${formatDateDisplay(exam.date)}</div>`;
       
+      const totalWeight = Number(exam.weight) || 0;
+
       Object.keys(BIA_METRICS_CONFIG).forEach(key => {
         let val = exam[key];
         if (val !== undefined && val !== null) {
+          let cfg = BIA_METRICS_CONFIG[key];
+          let formattedVal = `${val} ${cfg.unit}`;
+          if (cfg.isKgOrL && totalWeight > 0 && key !== 'weight') {
+            let pct = ((Number(val) / totalWeight) * 100).toFixed(1);
+            formattedVal += ` (${pct}%)`;
+          } else if (key === 'weight' && totalWeight > 0) {
+            formattedVal += ` (100%)`;
+          }
+
           html += `
             <div class="stat-row">
               <span class="stat-label">${metricsMap[key] || key}</span>
-              <span class="stat-value">${val}</span>
+              <span class="stat-value">${formattedVal}</span>
             </div>
           `;
         }
@@ -3062,7 +3079,7 @@
 
     function toggleBiaMetric(metricKey) {
       if (activeBiaMetrics.has(metricKey)) {
-        if (activeBiaMetrics.size > 1) { // Lascia almeno una attiva
+        if (activeBiaMetrics.size > 1) {
           activeBiaMetrics.delete(metricKey);
         }
       } else {
@@ -3073,7 +3090,6 @@
 
     function renderBodygramSvgChart() {
       if (bodygramExams.length === 0) return '';
-      // Ordina cronologicamente per il grafico (dal più vecchio al più recente)
       let sorted = [...bodygramExams].sort((a, b) => new Date(a.date) - new Date(b.date));
       
       let width = 420;
@@ -3085,7 +3101,6 @@
       let dateRange = maxDate - minDate || 1;
 
       let svgLines = '';
-      let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
 
       activeBiaMetrics.forEach(metricKey => {
         let values = sorted.map(e => Number(e[metricKey]) || 0);
@@ -3099,7 +3114,7 @@
           let x = padding + ((tVal - minDate) / dateRange) * (width - (padding * 2));
           let v = Number(e[metricKey]) || 0;
           let y = height - padding - ((v - minVal) / valRange) * (height - (padding * 2));
-          return { x, y, val: v, date: e.date };
+          return { x, y, val: v, date: formatDateDisplay(e.date) };
         });
 
         if (points.length === 0) return;
@@ -3128,7 +3143,6 @@
       if (!wrapper) return;
 
       if (!bodygramProfile) {
-        // Nessun profilo: mostra il tasto Setup Bodygram
         wrapper.innerHTML = `
           <div style="text-align: center; padding: 10px 0 6px;">
             <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Set up your profile to track bioimpedance metrics over time.</div>
@@ -3148,7 +3162,7 @@
         togglesHtml += `
           <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
             <div class="bia-dot" style="color: ${color};"></div>
-            <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${metricsMap[key] || key}</span>
+            <span>${metricsMap[key] || key}</span>
           </div>
         `;
       });
@@ -3161,10 +3175,10 @@
           examsListHtml += `
             <div class="pantry-item" onclick="openBiaDetailsModal('${ex.id}')">
               <div style="display:flex; align-items:center; flex:1; min-width:0;">
-                <div class="food-icon" style="background: var(--green-light); color: var(--green);">📊</div>
+                <div class="food-icon" style="background: var(--green-light); color: var(--green);">📈</div>
                 <div style="min-width:0;">
-                  <div class="food-name">${ex.date}</div>
-                  <div class="food-meta">${ex.weight} kg · ${ex.pa}° PA · ${ex.ffm}kg FFM</div>
+                  <div class="food-name">${formatDateDisplay(ex.date)}</div>
+                  <div class="food-meta">${ex.weight} kg · ${ex.pa}° PA · ${ex.ffm} kg FFM</div>
                 </div>
               </div>
               <div style="color: var(--muted); font-size: 14px;">›</div>
@@ -3287,7 +3301,6 @@
       document.getElementById('stat-total-recipes').innerText = recipes.length;
       document.getElementById('stat-total-entries').innerText = diary.length;
 
-      // Renderizza Bodygram
       renderBodygramSection();
     }
 
