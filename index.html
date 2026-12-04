@@ -366,6 +366,29 @@
     }
     .bia-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
 
+    /* Spotify Queue Reorder List Styles */
+    .reorder-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
+    .reorder-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 15px;
+      color: var(--text);
+    }
+    .reorder-item-actions { display: flex; gap: 6px; }
+    .reorder-btn {
+      width: 32px; height: 32px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text);
+      box-shadow: var(--shadow);
+    }
+    .reorder-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    .reorder-btn:active { transform: scale(0.92); }
+
     /* Tutorial Accordion Styles */
     .tutorial-item {
       background: var(--macro-bg);
@@ -556,6 +579,8 @@
       </div>
 
       <div id="pantry-default-actions" style="display: flex; gap: 8px;">
+        <!-- Hidden indicator/quick button in pantry header as requested -->
+        <button class="circle-btn" onclick="openHiddenPantryShortcut()" title="Pantry Quick Info" style="opacity: 0.85; font-size: 14px;">ℹ️</button>
         <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </button>
@@ -609,6 +634,10 @@
     <div class="header">
       <h1 class="page-h1" data-i18n="statsTitle">Statistics</h1>
       <div style="display: flex; gap: 8px;">
+        <!-- Reorder button with pencil SVG -->
+        <button class="circle-btn" onclick="openReorderStatsModal()" title="Reorder Sections">
+          <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
+        </button>
         <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </button>
@@ -619,69 +648,8 @@
       </div>
     </div>
 
-    <div class="container" style="padding-top: 10px;">
-      
-      <div class="card">
-        <div class="stats-section-header">
-          <div class="stats-title-group">
-            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
-            <span class="stats-section-title" data-i18n="calorieTrend">Calorie Trend</span>
-          </div>
-          <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
-            <button class="main-type-btn active" id="chart-range-week" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;" data-i18n="sevenDays">7 Days</button>
-            <button class="main-type-btn" id="chart-range-month" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;" data-i18n="thirtyDays">30 Days</button>
-          </div>
-        </div>
-        
-        <div class="chart-container" id="calorie-chart-bars"></div>
-
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
-          <span class="stat-label" data-i18n="averagePeriod">Average Period</span>
-          <span class="stat-value" id="stat-avg-kcal">0 kcal</span>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
-          <span class="stat-label" data-i18n="variance">Variance</span>
-          <span class="stat-value" id="stat-kcal-diff">0%</span>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="stats-section-header">
-          <div class="stats-title-group">
-            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            <span class="stats-section-title" data-i18n="macronutrientsTrend">Macronutrients Trend</span>
-          </div>
-        </div>
-        
-        <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
-
-        <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-          <div class="stat-row"><span class="stat-label" data-i18n="avgProtein">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g</span></div>
-          <div class="stat-row"><span class="stat-label" data-i18n="avgCarbs">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g</span></div>
-          <div class="stat-row"><span class="stat-label" data-i18n="avgFat">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g</span></div>
-        </div>
-      </div>
-
-      <!-- BODYGRAM CARD -->
-      <div class="card" id="bodygram-card-section">
-        <div class="stats-section-header">
-          <div class="stats-title-group">
-            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
-            <span class="stats-section-title" data-i18n="bodygramTitle">Bodygram (BIA)</span>
-          </div>
-          <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
-        </div>
-
-        <div id="bodygram-content-wrapper"></div>
-      </div>
-
-      <div class="card">
-        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;" data-i18n="repositoryHistory">Repository & History</div>
-        <div class="stat-row"><span class="stat-label" data-i18n="totalIngredients">Total Ingredients in Pantry</span><span class="stat-value" id="stat-total-pantry">0</span></div>
-        <div class="stat-row"><span class="stat-label" data-i18n="totalRecipes">Total Recipes</span><span class="stat-value" id="stat-total-recipes">0</span></div>
-        <div class="stat-row"><span class="stat-label" data-i18n="totalEntries">Total Logged Meals (Entries)</span><span class="stat-value" id="stat-total-entries">0</span></div>
-      </div>
-
+    <div class="container" style="padding-top: 10px;" id="stats-dynamic-container">
+      <!-- Sections will be dynamically rendered here based on user order -->
     </div>
   </div>
 
@@ -698,6 +666,23 @@
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
       <span data-i18n="navStats">Stats</span>
+    </div>
+  </div>
+
+  <!-- MODAL: REORDER STATS SECTIONS (SPOTIFY QUEUE STYLE) -->
+  <div class="modal-backdrop" id="modal-reorder-stats">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
+        <span class="modal-header-title" data-i18n="reorderSectionsTitle">Reorder Statistics Sections</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+      <p style="font-size: 13px; color: var(--muted); margin-top: 0; margin-bottom: 16px;" data-i18n="reorderSectionsSubtitle">
+        Use the up and down arrows to arrange how sections appear in your stats view.
+      </p>
+
+      <div class="reorder-list" id="reorder-list-container"></div>
+
+      <button class="btn-primary" onclick="saveStatsOrder()" data-i18n="saveOrder">Save Order</button>
     </div>
   </div>
 
@@ -752,33 +737,33 @@
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>Weight (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label>Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.weight">Weight (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.pa">Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>TBW (L) - Tot. Water</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label>ECW (L) - Extra Water</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tbw">TBW (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ecw">ECW (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>ICW (L) - Intra Water</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label>FFM (kg) - Lean Mass</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.icw">ICW (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ffm">FFM (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>FM (kg) - Fat Mass</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label>BCM (kg) - Cell Mass</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.fm">FM (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bcm">BCM (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>SMM (kg) - Skeletal Musc.</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label>ASMM (kg) - Append. Musc.</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.smm">SMM (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.asmm">ASMM (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>BMR (kcal) - Basal Met.</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label>TDEE (kcal) - Tot. Energy</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bmr">BMR (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tee">TDEE (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
 
       <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Save Exam</button>
@@ -790,7 +775,7 @@
   <div class="modal-backdrop" id="modal-bia-details">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="bia-detail-title">Exam Details</span>
+        <span class="modal-header-title" id="bia-detail-title" data-i18n="examDetails">Exam Details</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div id="bia-detail-content" style="max-height: 50vh; overflow-y: auto; margin-bottom: 16px;"></div>
@@ -1095,10 +1080,6 @@
         avgProtein: "Average Protein",
         avgCarbs: "Average Carbs",
         avgFat: "Average Fat",
-        repositoryHistory: "Repository & History",
-        totalIngredients: "Total Ingredients in Pantry",
-        totalRecipes: "Total Recipes",
-        totalEntries: "Total Logged Meals (Entries)",
         navDiary: "Diary",
         navPantry: "Pantry & Recipes",
         navStats: "Stats",
@@ -1212,27 +1193,31 @@
         addBiaExamBtn: "+ Add BIA Exam",
         editProfile: "Edit Profile",
         biaHistory: "Exam History",
+        examDetails: "Exam Details",
+        reorderSectionsTitle: "Reorder Statistics Sections",
+        reorderSectionsSubtitle: "Use the up and down arrows to arrange how sections appear in your stats view.",
+        saveOrder: "Save Order",
         biaCategories: {
-          kilograms: "Chilogrammi",
-          liters: "Litri",
-          index: "Indice",
-          degrees: "Gradi",
-          calories: "Calorie"
+          kilograms: "Kilograms",
+          liters: "Liters",
+          index: "Index",
+          degrees: "Degrees",
+          calories: "Calories"
         },
         biaMetrics: {
-          weight: "Peso",
+          weight: "Weight",
           bmi: "BMI",
-          pa: "Angolo di Fase",
-          tbw: "Acqua Totale",
-          ecw: "Acqua Extracellulare",
-          icw: "Acqua Intracellulare",
-          ffm: "Massa Magra",
-          fm: "Massa Grassa",
-          bcm: "Massa Cellulare",
-          smm: "Massa Muscoloscheletrica",
-          asmm: "Massa Appendicolare",
-          bmr: "Metabolismo Basale",
-          tee: "TDEE (Dispendio Totale)"
+          pa: "Phase Angle",
+          tbw: "Total Body Water",
+          ecw: "Extracellular Water",
+          icw: "Intracellular Water",
+          ffm: "Fat-Free Mass",
+          fm: "Fat Mass",
+          bcm: "Body Cell Mass",
+          smm: "Skeletal Muscle Mass",
+          asmm: "Appendicular Skeletal Muscle",
+          bmr: "Basal Metabolic Rate",
+          tee: "Total Energy Expenditure"
         }
       },
       it: {
@@ -1265,10 +1250,6 @@
         avgProtein: "Media proteine",
         avgCarbs: "Media carboidrati",
         avgFat: "Media grassi",
-        repositoryHistory: "Archivio e Cronologia",
-        totalIngredients: "Ingredienti totali in dispensa",
-        totalRecipes: "Ricette totali",
-        totalEntries: "Pasti registrati totali",
         navDiary: "Diario",
         navPantry: "Dispensa & Ricette",
         navStats: "Statistiche",
@@ -1382,6 +1363,10 @@
         addBiaExamBtn: "+ Aggiungi Esame BIA",
         editProfile: "Modifica Profilo",
         biaHistory: "Storico Esami",
+        examDetails: "Dettagli Esame",
+        reorderSectionsTitle: "Riordina Sezioni Statistiche",
+        reorderSectionsSubtitle: "Usa le frecce su e giù per disporre le sezioni nella vista delle statistiche.",
+        saveOrder: "Salva Ordine",
         biaCategories: {
           kilograms: "Chilogrammi",
           liters: "Litri",
@@ -1435,10 +1420,6 @@
         avgProtein: "Proteínas promedio",
         avgCarbs: "Carbohidratos promedio",
         avgFat: "Grasas promedio",
-        repositoryHistory: "Repositorio e Historial",
-        totalIngredients: "Ingredientes totales en despensa",
-        totalRecipes: "Recetas totales",
-        totalEntries: "Comidas registradas totales",
         navDiary: "Diario",
         navPantry: "Despensa y Recetas",
         navStats: "Estadísticas",
@@ -1552,6 +1533,10 @@
         addBiaExamBtn: "+ Añadir Examen BIA",
         editProfile: "Editar Perfil",
         biaHistory: "Historial de Exámenes",
+        examDetails: "Detalles del Examen",
+        reorderSectionsTitle: "Reordenar Secciones de Estadísticas",
+        reorderSectionsSubtitle: "Usa las flechas arriba y abajo para organizar cómo aparecen las secciones en tus estadísticas.",
+        saveOrder: "Guardar Orden",
         biaCategories: {
           kilograms: "Kilogramos",
           liters: "Litros",
@@ -1599,6 +1584,8 @@
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
+    let statsSectionOrder = JSON.parse(localStorage.getItem('dp_stats_order')) || ['calories', 'macros', 'bodygram'];
+
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
     
@@ -1645,7 +1632,7 @@
         el.placeholder = t(key);
       });
       renderTutorialAccordion();
-      if (currentTab === 'stats') renderBodygramSection();
+      if (currentTab === 'stats') renderStats();
     }
     
     function getTodayIsoString() {
@@ -1707,6 +1694,7 @@
       localStorage.setItem('dp_recipes', JSON.stringify(recipes));
       localStorage.setItem('dp_diary', JSON.stringify(diary));
       localStorage.setItem('dp_settings', JSON.stringify(settings));
+      localStorage.setItem('dp_stats_order', JSON.stringify(statsSectionOrder));
       if (bodygramProfile) localStorage.setItem('dp_bg_profile', JSON.stringify(bodygramProfile));
       localStorage.setItem('dp_bg_exams', JSON.stringify(bodygramExams));
     }
@@ -1876,6 +1864,10 @@
       document.getElementById('pantry-tab-all').className = 'pantry-tab-btn' + (mode === 'all' ? ' active' : '');
       document.getElementById('pantry-tab-meals').className = 'pantry-tab-btn' + (mode === 'meals' ? ' active' : '');
       renderPantrySection();
+    }
+
+    function openHiddenPantryShortcut() {
+      alert(mainPantryTab === 'ingredients' ? `${pantry.length} ingredients in pantry` : `${recipes.length} recipes created`);
     }
 
     function updatePantryHeaderUI() {
@@ -2925,8 +2917,55 @@
 
     function setChartRange(range) {
       currentChartRange = range;
-      document.getElementById('chart-range-week').className = 'main-type-btn' + (range === 'week' ? ' active' : '');
-      document.getElementById('chart-range-month').className = 'main-type-btn' + (range === 'month' ? ' active' : '');
+      renderStats();
+    }
+
+    // ==========================================
+    // STATS SECTIONS REORDERING (SPOTIFY QUEUE STYLE)
+    // ==========================================
+    function openReorderStatsModal() {
+      const container = document.getElementById('reorder-list-container');
+      container.innerHTML = '';
+      
+      const sectionNames = {
+        calories: t('calorieTrend'),
+        macros: t('macronutrientsTrend'),
+        bodygram: t('bodygramTitle')
+      };
+
+      statsSectionOrder.forEach((secKey, idx) => {
+        const div = document.createElement('div');
+        div.className = 'reorder-item';
+        div.setAttribute('data-sec', secKey);
+        div.innerHTML = `
+          <span>${sectionNames[secKey] || secKey}</span>
+          <div class="reorder-item-actions">
+            <button class="reorder-btn" onclick="moveStatsSection(${idx}, -1)" title="Move Up">
+              <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
+            </button>
+            <button class="reorder-btn" onclick="moveStatsSection(${idx}, 1)" title="Move Down">
+              <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+        `;
+        container.appendChild(div);
+      });
+
+      document.getElementById('modal-reorder-stats').classList.add('open');
+    }
+
+    function moveStatsSection(index, direction) {
+      const newIndex = index + direction;
+      if (newIndex < 0 || newIndex >= statsSectionOrder.length) return;
+      let temp = statsSectionOrder[index];
+      statsSectionOrder[index] = statsSectionOrder[newIndex];
+      statsSectionOrder[newIndex] = temp;
+      openReorderStatsModal();
+    }
+
+    function saveStatsOrder() {
+      persist();
+      closeModals();
       renderStats();
     }
 
@@ -2966,7 +3005,7 @@
       bodygramProfile = { name, gender, height, dob };
       persist();
       closeModals();
-      renderBodygramSection();
+      renderStats();
     }
 
     function openBodygramModal(exam = null) {
@@ -3044,7 +3083,7 @@
 
       persist();
       closeModals();
-      renderBodygramSection();
+      renderStats();
     }
 
     function deleteCurrentBiaExam() {
@@ -3054,7 +3093,7 @@
         bodygramExams = bodygramExams.filter(e => e.id !== editId);
         persist();
         closeModals();
-        renderBodygramSection();
+        renderStats();
       }
     }
 
@@ -3105,7 +3144,7 @@
         bodygramExams = bodygramExams.filter(e => e.id !== viewingDetailExamId);
         persist();
         closeModals();
-        renderBodygramSection();
+        renderStats();
       }
     }
 
@@ -3127,7 +3166,7 @@
       } else {
         activeBiaMetrics.add(metricKey);
       }
-      renderBodygramSection();
+      renderStats();
     }
 
     function renderBodygramSvgChart() {
@@ -3179,14 +3218,18 @@
       let svgLines = '';
       let labelsHtml = '';
 
-      let midVal = maxVal / 2;
-      let y0 = height - padding;
-      let yMid = height - padding - (0.5 * (height - (padding * 2)));
-      let yTop = padding;
+      // Generate at least 7 tick marks on the vertical axis
+      let numTicks = 6; // 0 plus 6 ticks = 7 labels
+      let tickStep = maxVal / numTicks;
 
-      labelsHtml += `<text x="${width - rightPadding + 8}" y="${y0 + 4}" fill="var(--muted)" font-size="9" font-weight="600">0</text>`;
-      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yMid + 3}" fill="var(--muted)" font-size="9" font-weight="600">${midVal}</text>`;
-      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yTop + 4}" fill="var(--muted)" font-size="9" font-weight="600">${maxVal}</text>`;
+      for (let i = 0; i <= numTicks; i++) {
+        let valAtTick = Math.round((i * tickStep) * 10) / 10;
+        let yPos = height - padding - ((i / numTicks) * (height - (padding * 2)));
+        labelsHtml += `<text x="${width - rightPadding + 8}" y="${yPos + 3}" fill="var(--muted)" font-size="9" font-weight="600">${valAtTick}</text>`;
+        if (i > 0 && i < numTicks) {
+          svgLines += `<line x1="${padding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="2,2" opacity="0.3"/>`;
+        }
+      }
 
       activeBiaMetrics.forEach(metricKey => {
         let values = sorted.map(e => {
@@ -3230,8 +3273,162 @@
       `;
     }
 
-    function renderBodygramSection() {
-      const wrapper = document.getElementById('bodygram-content-wrapper');
+    function renderStats() {
+      let daysCount = currentChartRange === 'week' ? 7 : 30;
+      let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
+      let maxKcal = 1;
+      let todayIso = getTodayIsoString();
+      let todayKcal = 0;
+
+      let rawDays = [];
+      for (let i = daysCount - 1; i >= 0; i--) {
+        let d = new Date(); d.setDate(d.getDate() - i);
+        let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        let entries = diary.filter(e => e.date === iso);
+        let dayKcal = entries.reduce((s, e) => s + e.kcal, 0);
+        let dayP = entries.reduce((s, e) => s + e.prot, 0);
+        let dayC = entries.reduce((s, e) => s + e.carb, 0);
+        let dayF = entries.reduce((s, e) => s + e.fat, 0);
+        
+        if (iso === todayIso) todayKcal = dayKcal;
+
+        if (entries.length > 0) {
+          activeDays++;
+          sumK += dayKcal; sumP += dayP; sumC += dayC; sumF += dayF;
+        }
+        if (dayKcal > maxKcal) maxKcal = dayKcal;
+
+        let label = `${d.getDate()}/${d.getMonth()+1}`;
+        rawDays.push({ label, kcal: dayKcal, prot: dayP, carb: dayC, fat: dayF, isToday: (iso === todayIso) });
+      }
+
+      let div = activeDays > 0 ? activeDays : 1;
+      let avgKcal = Math.round(sumK / div);
+      let avgP = Math.round(sumP / div);
+      let avgC = Math.round(sumC / div);
+      let avgF = Math.round(sumF / div);
+
+      const dynamicContainer = document.getElementById('stats-dynamic-container');
+      if (!dynamicContainer) return;
+      dynamicContainer.innerHTML = '';
+
+      statsSectionOrder.forEach(secKey => {
+        if (secKey === 'calories') {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="stats-section-header">
+              <div class="stats-title-group">
+                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
+                <span class="stats-section-title" data-i18n="calorieTrend">Calorie Trend</span>
+              </div>
+              <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
+                <button class="main-type-btn ${currentChartRange === 'week' ? 'active' : ''}" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;" data-i18n="sevenDays">7 Days</button>
+                <button class="main-type-btn ${currentChartRange === 'month' ? 'active' : ''}" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;" data-i18n="thirtyDays">30 Days</button>
+              </div>
+            </div>
+            
+            <div class="chart-container" id="calorie-chart-bars"></div>
+
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
+              <span class="stat-label" data-i18n="averagePeriod">Average Period</span>
+              <span class="stat-value" id="stat-avg-kcal">${avgKcal} kcal</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
+              <span class="stat-label" data-i18n="variance">Variance</span>
+              <span class="stat-value" id="stat-kcal-diff">0%</span>
+            </div>
+          `;
+          dynamicContainer.appendChild(card);
+
+          // Render bars
+          const chartContainer = card.querySelector('#calorie-chart-bars');
+          rawDays.forEach(item => {
+            let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
+            const col = document.createElement('div');
+            col.className = 'chart-col';
+            col.innerHTML = `
+              <div style="font-size: 8px; color: var(--muted); margin-bottom: 2px;">${item.kcal > 0 ? Math.round(item.kcal) : ''}</div>
+              <div class="chart-bar ${item.isToday ? 'today' : ''}" style="height: ${heightPercent}%;"></div>
+              <div class="chart-label">${currentChartRange === 'month' ? '' : item.label}</div>
+            `;
+            chartContainer.appendChild(col);
+          });
+
+          let diffPercent = avgKcal > 0 ? Math.round(((todayKcal - avgKcal) / avgKcal) * 100) : 0;
+          let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
+          const diffEl = card.querySelector('#stat-kcal-diff');
+          diffEl.innerText = diffString;
+          diffEl.style.color = 'var(--green)';
+
+        } else if (secKey === 'macros') {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="stats-section-header">
+              <div class="stats-title-group">
+                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                <span class="stats-section-title" data-i18n="macronutrientsTrend">Macronutrients Trend</span>
+              </div>
+            </div>
+            
+            <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
+
+            <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+              <div class="stat-row"><span class="stat-label" data-i18n="avgProtein">Average Protein</span><span class="stat-value">${avgP}g</span></div>
+              <div class="stat-row"><span class="stat-label" data-i18n="avgCarbs">Average Carbs</span><span class="stat-value">${avgC}g</span></div>
+              <div class="stat-row"><span class="stat-label" data-i18n="avgFat">Average Fat</span><span class="stat-value">${avgF}g</span></div>
+            </div>
+          `;
+          dynamicContainer.appendChild(card);
+
+          const macroWeeklyContainer = card.querySelector('#macros-weekly-container');
+          let maxMacroVal = 50;
+          rawDays.slice(-7).forEach(d => {
+            if (d.prot > maxMacroVal) maxMacroVal = d.prot;
+            if (d.carb > maxMacroVal) maxMacroVal = d.carb;
+            if (d.fat > maxMacroVal) maxMacroVal = d.fat;
+          });
+
+          rawDays.slice(-7).forEach(day => {
+            let pPct = Math.min(100, Math.round((day.prot / maxMacroVal) * 100));
+            let cPct = Math.min(100, Math.round((day.carb / maxMacroVal) * 100));
+            let fPct = Math.min(100, Math.round((day.fat / maxMacroVal) * 100));
+
+            const row = document.createElement('div');
+            row.className = 'macro-day-row';
+            row.innerHTML = `
+              <span class="macro-day-label">${day.label}</span>
+              <div class="macro-bars-stack">
+                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
+                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
+                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
+              </div>
+              <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
+            `;
+            macroWeeklyContainer.appendChild(row);
+          });
+
+        } else if (secKey === 'bodygram') {
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="stats-section-header">
+              <div class="stats-title-group">
+                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                <span class="stats-section-title" data-i18n="bodygramTitle">Bodygram (BIA)</span>
+              </div>
+              <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
+            </div>
+            <div id="bodygram-content-wrapper"></div>
+          `;
+          dynamicContainer.appendChild(card);
+          renderBodygramContentInsideCard(card.querySelector('#bodygram-content-wrapper'));
+        }
+      });
+    }
+
+    function renderBodygramContentInsideCard(wrapper) {
       if (!wrapper) return;
 
       if (!bodygramProfile) {
@@ -3248,7 +3445,6 @@
       let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
       let categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
-      // Group metrics by unit category
       let catGroups = {
         kilograms: ['weight', 'ffm', 'fm', 'bcm', 'smm', 'asmm'],
         liters: ['tbw', 'ecw', 'icw'],
@@ -3273,7 +3469,7 @@
         });
 
         categoriesHtml += `
-          <div class="bia-category-title">${categoriesMap[catKey] || catKey}</div>
+          <div class="bia-category-title" style="color: var(--muted);">${categoriesMap[catKey] || catKey}</div>
           <div class="bia-toggles-grid">${chipsHtml}</div>
         `;
       });
@@ -3317,103 +3513,6 @@
           ${examsListHtml}
         </div>
       `;
-    }
-
-    function renderStats() {
-      let daysCount = currentChartRange === 'week' ? 7 : 30;
-      let sumK = 0, sumP = 0, sumC = 0, sumF = 0, activeDays = 0;
-      let maxKcal = 1;
-      let todayIso = getTodayIsoString();
-      let todayKcal = 0;
-
-      let rawDays = [];
-      for (let i = daysCount - 1; i >= 0; i--) {
-        let d = new Date(); d.setDate(d.getDate() - i);
-        let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-        let entries = diary.filter(e => e.date === iso);
-        let dayKcal = entries.reduce((s, e) => s + e.kcal, 0);
-        let dayP = entries.reduce((s, e) => s + e.prot, 0);
-        let dayC = entries.reduce((s, e) => s + e.carb, 0);
-        let dayF = entries.reduce((s, e) => s + e.fat, 0);
-        
-        if (iso === todayIso) todayKcal = dayKcal;
-
-        if (entries.length > 0) {
-          activeDays++;
-          sumK += dayKcal; sumP += dayP; sumC += dayC; sumF += dayF;
-        }
-        if (dayKcal > maxKcal) maxKcal = dayKcal;
-
-        let label = `${d.getDate()}/${d.getMonth()+1}`;
-        rawDays.push({ label, kcal: dayKcal, prot: dayP, carb: dayC, fat: dayF, isToday: (iso === todayIso) });
-      }
-
-      let div = activeDays > 0 ? activeDays : 1;
-      let avgKcal = Math.round(sumK / div);
-      let avgP = Math.round(sumP / div);
-      let avgC = Math.round(sumC / div);
-      let avgF = Math.round(sumF / div);
-
-      const chartContainer = document.getElementById('calorie-chart-bars');
-      chartContainer.innerHTML = '';
-      rawDays.forEach(item => {
-        let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
-        const col = document.createElement('div');
-        col.className = 'chart-col';
-        col.innerHTML = `
-          <div style="font-size: 8px; color: var(--muted); margin-bottom: 2px;">${item.kcal > 0 ? Math.round(item.kcal) : ''}</div>
-          <div class="chart-bar ${item.isToday ? 'today' : ''}" style="height: ${heightPercent}%;"></div>
-          <div class="chart-label">${currentChartRange === 'month' ? '' : item.label}</div>
-        `;
-        chartContainer.appendChild(col);
-      });
-
-      document.getElementById('stat-avg-kcal').innerText = avgKcal + ' kcal';
-      
-      let diffPercent = avgKcal > 0 ? Math.round(((todayKcal - avgKcal) / avgKcal) * 100) : 0;
-      let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
-      const diffEl = document.getElementById('stat-kcal-diff');
-      diffEl.innerText = diffString;
-      diffEl.style.color = 'var(--green)';
-
-      const macroWeeklyContainer = document.getElementById('macros-weekly-container');
-      macroWeeklyContainer.innerHTML = '';
-      
-      let maxMacroVal = 50;
-      rawDays.slice(-7).forEach(d => {
-        if (d.prot > maxMacroVal) maxMacroVal = d.prot;
-        if (d.carb > maxMacroVal) maxMacroVal = d.carb;
-        if (d.fat > maxMacroVal) maxMacroVal = d.fat;
-      });
-
-      rawDays.slice(-7).forEach(day => {
-        let pPct = Math.min(100, Math.round((day.prot / maxMacroVal) * 100));
-        let cPct = Math.min(100, Math.round((day.carb / maxMacroVal) * 100));
-        let fPct = Math.min(100, Math.round((day.fat / maxMacroVal) * 100));
-
-        const row = document.createElement('div');
-        row.className = 'macro-day-row';
-        row.innerHTML = `
-          <span class="macro-day-label">${day.label}</span>
-          <div class="macro-bars-stack">
-            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
-            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
-            <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
-          </div>
-          <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
-        `;
-        macroWeeklyContainer.appendChild(row);
-      });
-
-      document.getElementById('stat-avg-prot').innerText = `${avgP}g`;
-      document.getElementById('stat-avg-carb').innerText = `${avgC}g`;
-      document.getElementById('stat-avg-fat').innerText = `${avgF}g`;
-
-      document.getElementById('stat-total-pantry').innerText = pantry.length;
-      document.getElementById('stat-total-recipes').innerText = recipes.length;
-      document.getElementById('stat-total-entries').innerText = diary.length;
-
-      renderBodygramSection();
     }
 
     function renderColorPicker() {
@@ -3565,7 +3664,7 @@
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, statsSectionOrder, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
@@ -3580,6 +3679,7 @@
           if (d.recipes) recipes = d.recipes;
           if (d.diary) diary = d.diary;
           if (d.settings) settings = d.settings;
+          if (d.statsSectionOrder) statsSectionOrder = d.statsSectionOrder;
           if (d.bodygramProfile) bodygramProfile = d.bodygramProfile;
           if (d.bodygramExams) bodygramExams = d.bodygramExams;
           applyTheme(); persist(); applyTranslations(); renderDiary(); alert(t('restored'));
