@@ -440,21 +440,21 @@
       <div class="card">
         <div class="kcal-hero" onclick="switchTab('stats')" title="View Statistics">
           <span class="kcal-big" id="tot-kcal">0</span>
-          <span class="kcal-label">kcal today ↗</span>
+          <span class="kcal-label" data-i18n="kcalToday">kcal today ↗</span>
         </div>
         <div class="macro-grid">
           <div class="macro-box">
-            <span class="macro-name">Protein</span>
+            <span class="macro-name" data-i18n="protein">Protein</span>
             <span class="macro-val" id="tot-prot">0g</span>
             <span class="macro-target" id="target-prot" style="display:none;"></span>
           </div>
           <div class="macro-box">
-            <span class="macro-name">Carbs</span>
+            <span class="macro-name" data-i18n="carbs">Carbs</span>
             <span class="macro-val" id="tot-carb">0g</span>
             <span class="macro-target" id="target-carb" style="display:none;"></span>
           </div>
           <div class="macro-box">
-            <span class="macro-name">Fat</span>
+            <span class="macro-name" data-i18n="fat">Fat</span>
             <span class="macro-val" id="tot-fat">0g</span>
             <span class="macro-target" id="target-fat" style="display:none;"></span>
           </div>
@@ -491,15 +491,15 @@
         <div class="selection-dropdown" id="selection-dropdown">
           <button class="dropdown-item" onclick="shareSelectedItems()">
             <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-            <span>Share Selected</span>
+            <span data-i18n="shareSelected">Share Selected</span>
           </button>
           <button class="dropdown-item" onclick="selectAllVisible()">
             <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            <span>Select All</span>
+            <span data-i18n="selectAll">Select All</span>
           </button>
           <button class="dropdown-item danger" onclick="deleteSelectedItems()">
             <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            <span>Delete Selected</span>
+            <span data-i18n="deleteSelected">Delete Selected</span>
           </button>
         </div>
       </div>
@@ -507,17 +507,17 @@
 
     <div class="container">
       <div class="main-type-switch">
-        <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')">Ingredients</button>
-        <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')">Recipes</button>
+        <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')" data-i18n="ingredientsTab">Ingredients</button>
+        <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')" data-i18n="recipesTab">Recipes</button>
       </div>
 
       <div class="pantry-controls">
-        <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')">All</div>
-        <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')">Group by Meal</div>
+        <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')" data-i18n="allTab">All</div>
+        <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')" data-i18n="groupByMealTab">Group by Meal</div>
       </div>
 
       <div class="input-group" style="margin-bottom: 14px;">
-        <input type="text" id="pantry-search" class="input-field" placeholder="Search..." oninput="renderPantrySection()" />
+        <input type="text" id="pantry-search" class="input-field" placeholder="Search..." oninput="renderPantrySection()" data-i18n-placeholder="searchPlaceholder" />
       </div>
 
       <div id="pantry-content-container"></div>
@@ -527,7 +527,7 @@
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
     <div class="header">
-      <h1 class="page-h1">Statistics</h1>
+      <h1 class="page-h1" data-i18n="statsTitle">Statistics</h1>
       <div style="display: flex; gap: 8px;">
         <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
@@ -546,22 +546,22 @@
         <div class="stats-section-header">
           <div class="stats-title-group">
             <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
-            <span class="stats-section-title">Calorie Trend</span>
+            <span class="stats-section-title" data-i18n="calorieTrend">Calorie Trend</span>
           </div>
           <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
-            <button class="main-type-btn active" id="chart-range-week" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;">7 Days</button>
-            <button class="main-type-btn" id="chart-range-month" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;">30 Days</button>
+            <button class="main-type-btn active" id="chart-range-week" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;" data-i18n="sevenDays">7 Days</button>
+            <button class="main-type-btn" id="chart-range-month" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;" data-i18n="thirtyDays">30 Days</button>
           </div>
         </div>
         
         <div class="chart-container" id="calorie-chart-bars"></div>
 
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
-          <span class="stat-label">Average Period</span>
+          <span class="stat-label" data-i18n="averagePeriod">Average Period</span>
           <span class="stat-value" id="stat-avg-kcal">0 kcal</span>
         </div>
         <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
-          <span class="stat-label">Variance</span>
+          <span class="stat-label" data-i18n="variance">Variance</span>
           <span class="stat-value" id="stat-kcal-diff">0%</span>
         </div>
       </div>
@@ -571,25 +571,25 @@
         <div class="stats-section-header">
           <div class="stats-title-group">
             <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-            <span class="stats-section-title">Macronutrients Trend</span>
+            <span class="stats-section-title" data-i18n="macronutrientsTrend">Macronutrients Trend</span>
           </div>
         </div>
         
         <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
 
         <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-          <div class="stat-row"><span class="stat-label">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g</span></div>
-          <div class="stat-row"><span class="stat-label">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g</span></div>
-          <div class="stat-row"><span class="stat-label">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g</span></div>
+          <div class="stat-row"><span class="stat-label" data-i18n="avgProtein">Average Protein</span><span class="stat-value" id="stat-avg-prot">0g</span></div>
+          <div class="stat-row"><span class="stat-label" data-i18n="avgCarbs">Average Carbs</span><span class="stat-value" id="stat-avg-carb">0g</span></div>
+          <div class="stat-row"><span class="stat-label" data-i18n="avgFat">Average Fat</span><span class="stat-value" id="stat-avg-fat">0g</span></div>
         </div>
       </div>
 
       <!-- SECTION 3: REPOSITORY & HISTORY -->
       <div class="card">
-        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;">Repository & History</div>
-        <div class="stat-row"><span class="stat-label">Total Ingredients in Pantry</span><span class="stat-value" id="stat-total-pantry">0</span></div>
-        <div class="stat-row"><span class="stat-label">Total Recipes</span><span class="stat-value" id="stat-total-recipes">0</span></div>
-        <div class="stat-row"><span class="stat-label">Total Logged Meals (Entries)</span><span class="stat-value" id="stat-total-entries">0</span></div>
+        <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;" data-i18n="repositoryHistory">Repository & History</div>
+        <div class="stat-row"><span class="stat-label" data-i18n="totalIngredients">Total Ingredients in Pantry</span><span class="stat-value" id="stat-total-pantry">0</span></div>
+        <div class="stat-row"><span class="stat-label" data-i18n="totalRecipes">Total Recipes</span><span class="stat-value" id="stat-total-recipes">0</span></div>
+        <div class="stat-row"><span class="stat-label" data-i18n="totalEntries">Total Logged Meals (Entries)</span><span class="stat-value" id="stat-total-entries">0</span></div>
       </div>
 
     </div>
@@ -599,15 +599,15 @@
   <div class="bottom-nav">
     <div class="nav-item active" id="nav-diary" onclick="switchTab('diary')">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-      <span>Diary</span>
+      <span data-i18n="navDiary">Diary</span>
     </div>
     <div class="nav-item" id="nav-ingredients" onclick="switchTab('ingredients')">
       <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-      <span>Pantry & Recipes</span>
+      <span data-i18n="navPantry">Pantry & Recipes</span>
     </div>
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      <span>Stats</span>
+      <span data-i18n="navStats">Stats</span>
     </div>
   </div>
 
@@ -615,10 +615,10 @@
   <div class="modal-backdrop" id="modal-import-shared">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 14px 0; position: static;">
-        <span class="modal-header-title" id="import-modal-title">Import Items</span>
+        <span class="modal-header-title" id="import-modal-title" data-i18n="importItems">Import Items</span>
         <button class="circle-btn" onclick="dismissSharedImport()">✕</button>
       </div>
-      <p id="import-modal-subtitle" style="font-size: 14px; color: var(--muted); margin-top: 0; margin-bottom: 12px; line-height: 1.4;">
+      <p id="import-modal-subtitle" style="font-size: 14px; color: var(--muted); margin-top: 0; margin-bottom: 12px; line-height: 1.4;" data-i18n="importSubtitle">
         Review incoming items and select which ones to add.
       </p>
 
@@ -627,11 +627,11 @@
       <div class="row-2" style="margin-top: 12px;">
         <button class="btn-danger" onclick="dismissSharedImport()" style="margin-bottom: 0;">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          Cancel
+          <span data-i18n="cancel">Cancel</span>
         </button>
         <button class="btn-primary" onclick="confirmSharedImport()" style="margin-bottom: 0;">
           <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          Import Selected
+          <span data-i18n="importSelected">Import Selected</span>
         </button>
       </div>
     </div>
@@ -641,35 +641,46 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title">Settings</span>
+        <span class="modal-header-title" data-i18n="settingsTitle">Settings</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       
-      <div class="settings-section-title" style="margin-top:0;">Display & Appearance</div>
+      <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Display & Appearance</div>
+      
+      <!-- Language Selector -->
+      <div class="input-group" style="margin-bottom: 14px;">
+        <label data-i18n="languageLabel">Language</label>
+        <select id="setting-language" class="input-field" onchange="previewLanguage()">
+          <option value="en">English (Default)</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
+        </select>
+      </div>
+
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;">Dark Theme</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="darkTheme">Dark Theme</span>
         <label class="switch"><input type="checkbox" id="setting-dark-mode" onchange="toggleTheme()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;">Show Emoji Icons in Diary</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="showIconsDiary">Show Emoji Icons in Diary</span>
         <label class="switch"><input type="checkbox" id="setting-show-icons" onchange="toggleIconDisplay()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;">Show Macro Targets</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="showMacroTargets">Show Macro Targets</span>
         <label class="switch"><input type="checkbox" id="setting-show-targets" onchange="toggleMacroDisplay()" /><span class="slider"></span></label>
       </div>
 
-      <div class="settings-section-title">Accent Color</div>
+      <div class="settings-section-title" data-i18n="accentColor">Accent Color</div>
       <div class="color-picker-row" id="color-picker-container"></div>
 
-      <div class="settings-section-title">Daily Macro Targets</div>
+      <div class="settings-section-title" data-i18n="dailyMacroTargets">Daily Macro Targets</div>
       <div class="row-2">
-        <div class="input-group"><label>Protein (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
-        <div class="input-group"><label>Carbs (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label data-i18n="protG">Protein (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label data-i18n="carbG">Carbs (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
       </div>
-      <div class="input-group"><label>Fat (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
+      <div class="input-group"><label data-i18n="fatG">Fat (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
 
-      <button class="btn-primary" onclick="saveSettings()" style="margin-top: 6px;">Save Settings</button>
+      <button class="btn-primary" onclick="saveSettings()" style="margin-top: 6px;" data-i18n="saveSettings">Save Settings</button>
     </div>
   </div>
 
@@ -682,21 +693,18 @@
       </div>
 
       <div class="pantry-controls" style="margin-bottom: 12px;">
-        <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')">Ingredients</div>
-        <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')">Recipes</div>
+        <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')" data-i18n="ingredientsTab">Ingredients</div>
+        <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')" data-i18n="recipesTab">Recipes</div>
       </div>
 
       <div class="search-row-flex">
-        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" />
-        <!-- Tasto Scan Barcode -->
+        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" data-i18n-placeholder="searchPlaceholder" />
         <div class="quick-add-icon-btn" onclick="startScannerForPicker()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </div>
-        <!-- Tasto Aggiungi Nuovo Ingrediente -->
         <div class="quick-add-icon-btn" onclick="openNewIngredientFromPicker()" title="Add New Ingredient">
           <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </div>
-        <!-- Tasto Quick Add (Fulmine) -->
         <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">
           <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
         </div>
@@ -710,27 +718,27 @@
   <div class="modal-backdrop" id="modal-quick-add">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0; position: static;">
-        <span class="modal-header-title">Quick Add</span>
+        <span class="modal-header-title" data-i18n="quickAddTitle">Quick Add</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
 
       <div class="input-group">
-        <label>Food / Meal Name</label>
-        <input type="text" id="qa-name" class="input-field" placeholder="e.g. Snack bar, Restaurant meal" />
+        <label data-i18n="foodMealName">Food / Meal Name</label>
+        <input type="text" id="qa-name" class="input-field" placeholder="e.g. Snack bar, Restaurant meal" data-i18n-placeholder="quickAddPlaceholder" />
       </div>
 
       <div class="input-group">
-        <label>Calories (kcal) *</label>
+        <label data-i18n="caloriesKcal">Calories (kcal) *</label>
         <input type="number" id="qa-kcal" class="input-field" inputmode="decimal" placeholder="0" />
       </div>
 
       <div class="row-2">
-        <div class="input-group"><label>Protein (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label>Carbs (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="protG">Protein (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="carbG">Carbs (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <div class="input-group"><label>Fat (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
+      <div class="input-group"><label data-i18n="fatG">Fat (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
 
-      <button class="btn-primary" onclick="confirmQuickAdd()">Add to Diary</button>
+      <button class="btn-primary" onclick="confirmQuickAdd()" data-i18n="addToDiary">Add to Diary</button>
     </div>
   </div>
 
@@ -751,33 +759,33 @@
       </div>
 
       <div class="card" style="margin-bottom: 20px; background: var(--card); border: 1px solid var(--border);">
-        <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;">Live Preview</div>
+        <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;" data-i18n="livePreview">Live Preview</div>
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
           <span style="font-size: 32px; font-weight: 800; color: var(--green); line-height: 1;" id="preview-kcal">0</span>
-          <span style="font-size: 14px; color: var(--muted); font-weight: 600;">Total Calories (kcal)</span>
+          <span style="font-size: 14px; color: var(--muted); font-weight: 600;" data-i18n="totalCalories">Total Calories (kcal)</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;">
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;">PROTEIN</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="proteinUpper">PROTEIN</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-prot">0g</span>
           </div>
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;">CARBS</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="carbsUpper">CARBS</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-carb">0g</span>
           </div>
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;">FAT</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="fatUpper">FAT</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-fat">0g</span>
           </div>
         </div>
       </div>
 
       <div class="input-group">
-        <label id="grams-label-text">Quantity (Grams)</label>
+        <label id="grams-label-text" data-i18n="quantityGrams">Quantity (Grams)</label>
         <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" oninput="updateGramsPreview()" />
       </div>
 
-      <button class="btn-primary" onclick="confirmAddEntry()">Confirm & Log</button>
+      <button class="btn-primary" onclick="confirmAddEntry()" data-i18n="confirmAndLog">Confirm & Log</button>
     </div>
   </div>
 
@@ -785,25 +793,25 @@
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="ing-modal-title">New Ingredient (per 100g)</span>
+        <span class="modal-header-title" id="ing-modal-title">New Ingredient</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="ing-edit-id" />
       <div class="row-2" style="grid-template-columns: 80px 1fr;">
-        <div class="input-group"><label>Emoji</label><input type="text" id="ing-icon" class="input-field" style="text-align:center; font-size:20px;" value="🌿" maxlength="4" /></div>
-        <div class="input-group"><label>Name</label><input type="text" id="ing-name" class="input-field" placeholder="e.g. Chicken breast" /></div>
+        <div class="input-group"><label data-i18n="emojiLabel">Emoji</label><input type="text" id="ing-icon" class="input-field" style="text-align:center; font-size:20px;" value="🌿" maxlength="4" /></div>
+        <div class="input-group"><label data-i18n="nameLabel">Name</label><input type="text" id="ing-name" class="input-field" placeholder="e.g. Chicken breast" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label>Barcode</label><input type="text" id="ing-barcode" class="input-field" placeholder="Optional" /></div>
-        <div class="input-group"><label>Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="barcodeLabel">Barcode</label><input type="text" id="ing-barcode" class="input-field" placeholder="Optional" /></div>
+        <div class="input-group"><label data-i18n="kcalLabel">Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="input-group"><label>Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label>Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label>Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="protShort">Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="carbShort">Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="fatShort">Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <button class="btn-primary" onclick="saveIngredientData()">Save Ingredient</button>
-      <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;">Delete Ingredient</button>
+      <button class="btn-primary" onclick="saveIngredientData()" data-i18n="saveIngredient">Save Ingredient</button>
+      <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;" data-i18n="deleteIngredient">Delete Ingredient</button>
     </div>
   </div>
 
@@ -816,17 +824,17 @@
       </div>
       <input type="hidden" id="rec-edit-id" />
       <div class="row-2" style="grid-template-columns: 80px 1fr;">
-        <div class="input-group"><label>Emoji</label><input type="text" id="rec-icon" class="input-field" style="text-align:center; font-size:20px;" value="🍳" maxlength="4" /></div>
-        <div class="input-group"><label>Recipe Name</label><input type="text" id="rec-name" class="input-field" placeholder="e.g. Protein Pancake" /></div>
+        <div class="input-group"><label data-i18n="emojiLabel">Emoji</label><input type="text" id="rec-icon" class="input-field" style="text-align:center; font-size:20px;" value="🍳" maxlength="4" /></div>
+        <div class="input-group"><label data-i18n="recipeNameLabel">Recipe Name</label><input type="text" id="rec-name" class="input-field" placeholder="e.g. Protein Pancake" /></div>
       </div>
 
-      <div class="settings-section-title" style="margin-top:0;">Ingredients inside Recipe</div>
+      <div class="settings-section-title" style="margin-top:0;" data-i18n="ingredientsInsideRecipe">Ingredients inside Recipe</div>
       <div id="recipe-ingredients-builder" style="margin-bottom: 14px; max-height: 30vh; overflow-y: auto;"></div>
       
-      <button class="btn-primary" onclick="openAddIngredientToRecipeModal()" style="background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; margin-bottom: 14px;">+ Add Ingredient</button>
+      <button class="btn-primary" onclick="openAddIngredientToRecipeModal()" style="background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; margin-bottom: 14px;" data-i18n="addIngredientBtn">+ Add Ingredient</button>
 
-      <button class="btn-primary" onclick="saveRecipeData()">Save Recipe</button>
-      <button class="btn-danger" id="btn-delete-rec" onclick="deleteCurrentRecipe()" style="display:none;">Delete Recipe</button>
+      <button class="btn-primary" onclick="saveRecipeData()" data-i18n="saveRecipe">Save Recipe</button>
+      <button class="btn-danger" id="btn-delete-rec" onclick="deleteCurrentRecipe()" style="display:none;" data-i18n="deleteRecipe">Delete Recipe</button>
     </div>
   </div>
 
@@ -834,7 +842,7 @@
   <div class="modal-backdrop" id="modal-rec-add-ing">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title">Select Ingredient</span>
+        <span class="modal-header-title" data-i18n="selectIngredient">Select Ingredient</span>
         <button class="circle-btn" onclick="document.getElementById('modal-rec-add-ing').classList.remove('open')">✕</button>
       </div>
       <div id="rec-add-ing-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 16px;"></div>
@@ -845,15 +853,360 @@
   <div class="modal-backdrop" id="modal-scanner">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title">Scan Barcode</span>
+        <span class="modal-header-title" data-i18n="scanBarcode">Scan Barcode</span>
         <button class="circle-btn" onclick="stopScanner()">✕</button>
       </div>
       <div id="reader"></div>
-      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);">Align barcode...</p>
+      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);" data-i18n="alignBarcode">Align barcode...</p>
     </div>
   </div>
 
   <script>
+    // ==========================================
+    // DICTIONARIES (i18n)
+    // ==========================================
+    const I18N = {
+      en: {
+        today: "Today",
+        kcalToday: "kcal today ↗",
+        protein: "Protein",
+        carbs: "Carbs",
+        fat: "Fat",
+        breakfast: "Breakfast",
+        lunch: "Lunch",
+        dinner: "Dinner",
+        snack: "Snack",
+        ingredients: "Ingredients",
+        recipes: "Recipes",
+        shareSelected: "Share Selected",
+        selectAll: "Select All",
+        deleteSelected: "Delete Selected",
+        ingredientsTab: "Ingredients",
+        recipesTab: "Recipes",
+        allTab: "All",
+        groupByMealTab: "Group by Meal",
+        searchPlaceholder: "Search...",
+        statsTitle: "Statistics",
+        calorieTrend: "Calorie Trend",
+        sevenDays: "7 Days",
+        thirtyDays: "30 Days",
+        averagePeriod: "Average Period",
+        variance: "Variance",
+        macronutrientsTrend: "Macronutrients Trend",
+        avgProtein: "Average Protein",
+        avgCarbs: "Average Carbs",
+        avgFat: "Average Fat",
+        repositoryHistory: "Repository & History",
+        totalIngredients: "Total Ingredients in Pantry",
+        totalRecipes: "Total Recipes",
+        totalEntries: "Total Logged Meals (Entries)",
+        navDiary: "Diary",
+        navPantry: "Pantry & Recipes",
+        navStats: "Stats",
+        importItems: "Import Items",
+        importSubtitle: "Review incoming items and select which ones to add.",
+        cancel: "Cancel",
+        importSelected: "Import Selected",
+        settingsTitle: "Settings",
+        displayAppearance: "Display & Appearance",
+        languageLabel: "Language",
+        darkTheme: "Dark Theme",
+        showIconsDiary: "Show Emoji Icons in Diary",
+        showMacroTargets: "Show Macro Targets",
+        accentColor: "Accent Color",
+        dailyMacroTargets: "Daily Macro Targets",
+        protG: "Protein (g)",
+        carbG: "Carbs (g)",
+        fatG: "Fat (g)",
+        saveSettings: "Save Settings",
+        quickAddTitle: "Quick Add",
+        foodMealName: "Food / Meal Name",
+        quickAddPlaceholder: "e.g. Snack bar, Restaurant meal",
+        caloriesKcal: "Calories (kcal) *",
+        addToDiary: "Add to Diary",
+        livePreview: "Live Preview",
+        totalCalories: "Total Calories (kcal)",
+        proteinUpper: "PROTEIN",
+        carbsUpper: "CARBS",
+        fatUpper: "FAT",
+        quantityGrams: "Quantity (Grams)",
+        confirmAndLog: "Confirm & Log",
+        newIngredient: "New Ingredient",
+        editIngredient: "Edit Ingredient",
+        emojiLabel: "Emoji",
+        nameLabel: "Name",
+        barcodeLabel: "Barcode",
+        kcalLabel: "Calories (kcal)",
+        protShort: "Protein",
+        carbShort: "Carbs",
+        fatShort: "Fat",
+        saveIngredient: "Save Ingredient",
+        deleteIngredient: "Delete Ingredient",
+        newRecipe: "New Recipe",
+        editRecipe: "Edit Recipe",
+        recipeNameLabel: "Recipe Name",
+        ingredientsInsideRecipe: "Ingredients inside Recipe",
+        addIngredientBtn: "+ Add Ingredient",
+        saveRecipe: "Save Recipe",
+        deleteRecipe: "Delete Recipe",
+        selectIngredient: "Select Ingredient",
+        scanBarcode: "Scan Barcode",
+        alignBarcode: "Align barcode...",
+        noItemsLogged: "No items logged",
+        noIngredientsFound: "No ingredients found.",
+        noRecipesFound: "No recipes found.",
+        createRecipe: "Create Recipe",
+        per100g: "per 100g",
+        totalWeight: "Total weight",
+        portionWeight: "Total Portion Weight (Grams)",
+        logIngredient: "Log Ingredient",
+        logRecipePortion: "Log Recipe Portion",
+        frequentFor: "Frequent for",
+        frequentRecipesFor: "Frequent Recipes for",
+        allIngredients: "All Ingredients",
+        newAdditions: "New Additions",
+        alreadyExisting: "Already Existing",
+        none: "None",
+        skipItem: "Skip item",
+        addAnyway: "Add anyway",
+        restored: "Restored!",
+        invalidFile: "Invalid file",
+        cameraError: "Camera error.",
+        deleteIngConfirm: "Delete ingredient?",
+        deleteRecConfirm: "Delete this recipe?",
+        deleteSelectedConfirm: "Delete {count} selected {label}?",
+        shareCopied: "Share link copied to clipboard! Paste it on WhatsApp.",
+        quickAddDefault: "Quick Add",
+        quickMealName: "Quick Meal"
+      },
+      it: {
+        today: "Oggi",
+        kcalToday: "kcal oggi ↗",
+        protein: "Proteine",
+        carbs: "Carboidrati",
+        fat: "Grassi",
+        breakfast: "Colazione",
+        lunch: "Pranzo",
+        dinner: "Cena",
+        snack: "Spuntino",
+        ingredients: "Ingredienti",
+        recipes: "Ricette",
+        shareSelected: "Condividi selezionati",
+        selectAll: "Seleziona tutti",
+        deleteSelected: "Elimina selezionati",
+        ingredientsTab: "Ingredienti",
+        recipesTab: "Ricette",
+        allTab: "Tutti",
+        groupByMealTab: "Raggruppa per pasto",
+        searchPlaceholder: "Cerca...",
+        statsTitle: "Statistiche",
+        calorieTrend: "Andamento calorie",
+        sevenDays: "7 Giorni",
+        thirtyDays: "30 Giorni",
+        averagePeriod: "Media periodo",
+        variance: "Variazione",
+        macronutrientsTrend: "Andamento macronutrienti",
+        avgProtein: "Media proteine",
+        avgCarbs: "Media carboidrati",
+        avgFat: "Media grassi",
+        repositoryHistory: "Archivio e Cronologia",
+        totalIngredients: "Ingredienti totali in dispensa",
+        totalRecipes: "Ricette totali",
+        totalEntries: "Pasti registrati totali",
+        navDiary: "Diario",
+        navPantry: "Dispensa & Ricette",
+        navStats: "Statistiche",
+        importItems: "Importa elementi",
+        importSubtitle: "Rivedi gli elementi in arrivo e seleziona quali aggiungere.",
+        cancel: "Annulla",
+        importSelected: "Importa selezionati",
+        settingsTitle: "Impostazioni",
+        displayAppearance: "Aspetto e Grafica",
+        languageLabel: "Lingua",
+        darkTheme: "Tema scuro",
+        showIconsDiary: "Mostra emoji nel diario",
+        showMacroTargets: "Mostra obiettivi macro",
+        accentColor: "Colore accento",
+        dailyMacroTargets: "Obiettivi macro giornalieri",
+        protG: "Proteine (g)",
+        carbG: "Carboidrati (g)",
+        fatG: "Grassi (g)",
+        saveSettings: "Salva impostazioni",
+        quickAddTitle: "Aggiunta Rapida",
+        foodMealName: "Nome Alimento / Pasto",
+        quickAddPlaceholder: "es. Barretta, Pranzo al ristorante",
+        caloriesKcal: "Calorie (kcal) *",
+        addToDiary: "Aggiungi al diario",
+        livePreview: "Anteprima dal vivo",
+        totalCalories: "Calorie Totali (kcal)",
+        proteinUpper: "PROTEINE",
+        carbsUpper: "CARBOIDRATI",
+        fatUpper: "GRASSI",
+        quantityGrams: "Quantità (Grammi)",
+        confirmAndLog: "Conferma e Registra",
+        newIngredient: "Nuovo Ingrediente",
+        editIngredient: "Modifica Ingrediente",
+        emojiLabel: "Emoji",
+        nameLabel: "Nome",
+        barcodeLabel: "Codice a barre",
+        kcalLabel: "Calorie (kcal)",
+        protShort: "Proteine",
+        carbShort: "Carboidrati",
+        fatShort: "Grassi",
+        saveIngredient: "Salva Ingrediente",
+        deleteIngredient: "Elimina Ingrediente",
+        newRecipe: "Nuova Ricetta",
+        editRecipe: "Modifica Ricetta",
+        recipeNameLabel: "Nome Ricetta",
+        ingredientsInsideRecipe: "Ingredienti nella ricetta",
+        addIngredientBtn: "+ Aggiungi Ingrediente",
+        saveRecipe: "Salva Ricetta",
+        deleteRecipe: "Elimina Ricetta",
+        selectIngredient: "Seleziona Ingrediente",
+        scanBarcode: "Scansiona Codice a Barre",
+        alignBarcode: "Inquadra il codice a barre...",
+        noItemsLogged: "Nessun elemento registrato",
+        noIngredientsFound: "Nessun ingrediente trovato.",
+        noRecipesFound: "Nessuna ricetta creata.",
+        createRecipe: "Crea Ricetta",
+        per100g: "per 100g",
+        totalWeight: "Peso totale",
+        portionWeight: "Peso totale porzione (Grammi)",
+        logIngredient: "Registra Ingrediente",
+        logRecipePortion: "Registra Porzione Ricetta",
+        frequentFor: "Frequenti per",
+        frequentRecipesFor: "Ricette frequenti per",
+        allIngredients: "Tutti gli ingredienti",
+        newAdditions: "Nuove Aggiunte",
+        alreadyExisting: "Già Esistenti",
+        none: "Nessuno",
+        skipItem: "Salta elemento",
+        addAnyway: "Aggiungi comunque",
+        restored: "Ripristinato!",
+        invalidFile: "File non valido",
+        cameraError: "Errore fotocamera.",
+        deleteIngConfirm: "Eliminare l'ingrediente?",
+        deleteRecConfirm: "Eliminare questa ricetta?",
+        deleteSelectedConfirm: "Eliminare {count} {label} selezionati?",
+        shareCopied: "Link di condivisione copiato negli appunti! Incollalo su WhatsApp.",
+        quickAddDefault: "Aggiunta Rapida",
+        quickMealName: "Pasto Rapido"
+      },
+      es: {
+        today: "Hoy",
+        kcalToday: "kcal hoy ↗",
+        protein: "Proteínas",
+        carbs: "Carbohidratos",
+        fat: "Grasas",
+        breakfast: "Desayuno",
+        lunch: "Almuerzo",
+        dinner: "Cena",
+        snack: "Merienda",
+        ingredients: "Ingredientes",
+        recipes: "Recetas",
+        shareSelected: "Compartir seleccionados",
+        selectAll: "Seleccionar todo",
+        deleteSelected: "Eliminar seleccionados",
+        ingredientsTab: "Ingredientes",
+        recipesTab: "Recetas",
+        allTab: "Todos",
+        groupByMealTab: "Agrupar por comida",
+        searchPlaceholder: "Buscar...",
+        statsTitle: "Estadísticas",
+        calorieTrend: "Tendencia de calorías",
+        sevenDays: "7 Días",
+        thirtyDays: "30 Días",
+        averagePeriod: "Promedio del período",
+        variance: "Variación",
+        macronutrientsTrend: "Tendencia de macronutrientes",
+        avgProtein: "Proteínas promedio",
+        avgCarbs: "Carbohidratos promedio",
+        avgFat: "Grasas promedio",
+        repositoryHistory: "Repositorio e Historial",
+        totalIngredients: "Ingredientes totales en despensa",
+        totalRecipes: "Recetas totales",
+        totalEntries: "Comidas registradas totales",
+        navDiary: "Diario",
+        navPantry: "Despensa y Recetas",
+        navStats: "Estadísticas",
+        importItems: "Importar elementos",
+        importSubtitle: "Revisa los elementos entrantes y selecciona cuáles agregar.",
+        cancel: "Cancelar",
+        importSelected: "Importar seleccionados",
+        settingsTitle: "Ajustes",
+        displayAppearance: "Aspecto y Pantalla",
+        languageLabel: "Idioma",
+        darkTheme: "Tema oscuro",
+        showIconsDiary: "Mostrar emojis en el diario",
+        showMacroTargets: "Mostrar objetivos de macros",
+        accentColor: "Color de acento",
+        dailyMacroTargets: "Objetivos de macros diarios",
+        protG: "Proteínas (g)",
+        carbG: "Carbohidratos (g)",
+        fatG: "Grasas (g)",
+        saveSettings: "Guardar ajustes",
+        quickAddTitle: "Añadir Rápido",
+        foodMealName: "Nombre del alimento / comida",
+        quickAddPlaceholder: "ej. Barra de cereal, Comida de restaurante",
+        caloriesKcal: "Calorías (kcal) *",
+        addToDiary: "Añadir al diario",
+        livePreview: "Vista previa en vivo",
+        totalCalories: "Calorías Totales (kcal)",
+        proteinUpper: "PROTEÍNAS",
+        carbsUpper: "CARBOHIDRATOS",
+        fatUpper: "GRASAS",
+        quantityGrams: "Cantidad (Gramos)",
+        confirmAndLog: "Confirmar y Registrar",
+        newIngredient: "Nuevo Ingrediente",
+        editIngredient: "Editar Ingrediente",
+        emojiLabel: "Emoji",
+        nameLabel: "Nombre",
+        barcodeLabel: "Código de barras",
+        kcalLabel: "Calorías (kcal)",
+        protShort: "Proteínas",
+        carbShort: "Carbohidratos",
+        fatShort: "Grasas",
+        saveIngredient: "Guardar Ingrediente",
+        deleteIngredient: "Eliminar Ingrediente",
+        newRecipe: "Nueva Receta",
+        editRecipe: "Editar Receta",
+        recipeNameLabel: "Nombre de receta",
+        ingredientsInsideRecipe: "Ingredientes en la receta",
+        addIngredientBtn: "+ Añadir Ingrediente",
+        saveRecipe: "Guardar Receta",
+        deleteRecipe: "Eliminar Receta",
+        selectIngredient: "Seleccionar Ingrediente",
+        scanBarcode: "Escanear Código de Barras",
+        alignBarcode: "Alinea el código de barras...",
+        noItemsLogged: "No hay elementos registrados",
+        noIngredientsFound: "No se encontraron ingredientes.",
+        noRecipesFound: "No hay recetas creadas.",
+        createRecipe: "Crear Receta",
+        per100g: "por 100g",
+        totalWeight: "Peso total",
+        portionWeight: "Peso total de porción (Gramos)",
+        logIngredient: "Registrar Ingrediente",
+        logRecipePortion: "Registrar Porción de Receta",
+        frequentFor: "Frecuentes para",
+        frequentRecipesFor: "Recetas frecuentes para",
+        allIngredients: "Todos los ingredientes",
+        newAdditions: "Nuevas Adiciones",
+        alreadyExisting: "Ya Existentes",
+        none: "Ninguno",
+        skipItem: "Omitir elemento",
+        addAnyway: "Añadir de todos modos",
+        restored: "¡Restaurado!",
+        invalidFile: "Archivo inválido",
+        cameraError: "Error de cámara.",
+        deleteIngConfirm: "¿Eliminar ingrediente?",
+        deleteRecConfirm: "¿Eliminar esta receta?",
+        deleteSelectedConfirm: "¿Eliminar {count} seleccionados?",
+        shareCopied: "¡Enlace copiado al portapapeles! Pégalo en WhatsApp.",
+        quickAddDefault: "Añadir Rápido",
+        quickMealName: "Comida Rápida"
+      }
+    };
+
     const DEFAULT_PANTRY = [
       { id: '1', name: 'Greek Yogurt', barcode: '', kcal: 77, prot: 10.6, carb: 3.5, fat: 0.0, icon: '🥣' },
       { id: '2', name: 'Rolled Oats', barcode: '', kcal: 375, prot: 12.5, carb: 67.5, fat: 7.5, icon: '🌾' },
@@ -873,7 +1226,30 @@
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let recipes = JSON.parse(localStorage.getItem('dp_recipes')) || [];
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44' };
+    
+    // Impostazioni standard: lingua predefinita in inglese 'en'
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
+    if (!settings.lang) settings.lang = 'en';
+
+    function t(key, vars = {}) {
+      const dict = I18N[settings.lang] || I18N.en;
+      let text = dict[key] || I18N.en[key] || key;
+      Object.keys(vars).forEach(v => {
+        text = text.replace(new RegExp(`\\{${v}\\}`, 'g'), vars[v]);
+      });
+      return text;
+    }
+
+    function applyTranslations() {
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.innerText = t(key);
+      });
+      document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+        const key = el.getAttribute('data-i18n-placeholder');
+        el.placeholder = t(key);
+      });
+    }
     
     function getTodayIsoString() {
       const d = new Date();
@@ -894,7 +1270,6 @@
     let mainPantryTab = 'ingredients';
     let pantryViewMode = 'all';
 
-    // Multi-selection & Sharing State
     let selectedPantryIds = new Set();
     let pendingSharedPayload = null;
     let importStateNew = [];
@@ -908,7 +1283,6 @@
       });
     });
 
-    // Close selection dropdown when clicking outside
     document.addEventListener('click', (e) => {
       const wrapper = document.getElementById('pantry-selection-actions');
       const dropdown = document.getElementById('selection-dropdown');
@@ -988,17 +1362,19 @@
       let currentDateObj = new Date(selectedDate + 'T12:00:00');
       
       const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${months[currentDateObj.getMonth()]} ${currentDateObj.getFullYear()}`;
+      let localeCode = settings.lang === 'it' ? 'it-IT' : (settings.lang === 'es' ? 'es-ES' : 'en-US');
+      let monthName = currentDateObj.toLocaleString(localeCode, { month: 'long' });
+      document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${monthName} ${currentDateObj.getFullYear()}`;
 
       for (let i = 0; i < 7; i++) {
         let d = new Date(mondayDate);
         d.setDate(mondayDate.getDate() + i);
         let iso = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        let shortDayName = d.toLocaleString(localeCode, { weekday: 'short' });
         
         const pill = document.createElement('div');
         pill.className = 'day-pill' + (iso === selectedDate ? ' active' : '');
-        pill.innerHTML = `<span class="day-letter">${dayNames[i]}</span><span class="day-num">${d.getDate()}</span>`;
+        pill.innerHTML = `<span class="day-letter">${shortDayName}</span><span class="day-num">${d.getDate()}</span>`;
         pill.onclick = () => { selectedDate = iso; renderDiary(); };
         strip.appendChild(pill);
       }
@@ -1027,19 +1403,24 @@
       updateTarget('target-carb', totC, settings.carb);
       updateTarget('target-fat', totF, settings.fat);
 
-      const meals = ['Breakfast', 'Lunch', 'Dinner', 'Snack'];
+      const meals = [
+        { key: 'Breakfast', labelKey: 'breakfast' },
+        { key: 'Lunch', labelKey: 'lunch' },
+        { key: 'Dinner', labelKey: 'dinner' },
+        { key: 'Snack', labelKey: 'snack' }
+      ];
       const container = document.getElementById('meals-list-container');
       container.innerHTML = '';
 
-      meals.forEach(meal => {
-        const mealEntries = entries.filter(e => e.meal === meal);
+      meals.forEach(mealObj => {
+        const mealEntries = entries.filter(e => e.meal === mealObj.key);
         const mealKcal = mealEntries.reduce((s, e) => s + e.kcal, 0);
         const card = document.createElement('div');
         card.className = 'card';
         
         let rowsHtml = '';
         if (mealEntries.length === 0) {
-          rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">No items logged</div>`;
+          rowsHtml = `<div style="font-size: 13px; color: var(--muted); padding-top: 4px;">${t('noItemsLogged')}</div>`;
         } else {
           mealEntries.forEach(item => {
             const iconHtml = settings.showIcons !== false ? `<div class="food-icon">${item.icon || '🌿'}</div>` : '';
@@ -1070,8 +1451,8 @@
         }
 
         card.innerHTML = `
-          <div class="meal-card-header" onclick="openPickerForMeal('${meal}')">
-            <span class="meal-title">${meal}</span>
+          <div class="meal-card-header" onclick="openPickerForMeal('${mealObj.key}')">
+            <span class="meal-title">${t(mealObj.labelKey)}</span>
             <span class="meal-kcal">${Math.round(mealKcal)} kcal +</span>
           </div>
           ${rowsHtml}
@@ -1097,9 +1478,6 @@
       renderPantrySection();
     }
 
-    /* ==========================================================
-       MULTI-SELECT & HAMBURGER MENU LOGIC
-    ========================================================== */
     function updatePantryHeaderUI() {
       const title = document.getElementById('pantry-header-title');
       const cancelBtn = document.getElementById('btn-cancel-selection');
@@ -1115,7 +1493,7 @@
         selectionActions.style.display = 'flex';
       } else {
         cancelBtn.style.display = 'none';
-        title.innerText = mainPantryTab === 'ingredients' ? 'Ingredients' : 'Recipes';
+        title.innerText = mainPantryTab === 'ingredients' ? t('ingredients') : t('recipes');
         defaultActions.style.display = 'flex';
         selectionActions.style.display = 'none';
         if (dropdown) dropdown.classList.remove('open');
@@ -1162,8 +1540,8 @@
       const count = selectedPantryIds.size;
       if (count === 0) return;
 
-      const label = mainPantryTab === 'ingredients' ? 'ingredient(s)' : 'recipe(s)';
-      if (confirm(`Delete ${count} selected ${label}?`)) {
+      const label = mainPantryTab === 'ingredients' ? t('ingredients').toLowerCase() : t('recipes').toLowerCase();
+      if (confirm(t('deleteSelectedConfirm', { count, label }))) {
         if (mainPantryTab === 'ingredients') {
           pantry = pantry.filter(i => !selectedPantryIds.has(i.id));
         } else {
@@ -1203,25 +1581,17 @@
         if (!pressTimer || !e.touches || e.touches.length === 0) return;
         const dx = Math.abs(e.touches[0].clientX - startX);
         const dy = Math.abs(e.touches[0].clientY - startY);
-        if (dx > 10 || dy > 10) {
-          cancelPress();
-        }
+        if (dx > 10 || dy > 10) cancelPress();
       };
 
       element.addEventListener('touchstart', startPress, { passive: true });
       element.addEventListener('touchmove', movePress, { passive: true });
       element.addEventListener('touchend', cancelPress);
       element.addEventListener('touchcancel', cancelPress);
-
-      element.addEventListener('mousedown', (e) => {
-        if (e.button === 0) startPress(e);
-      });
+      element.addEventListener('mousedown', (e) => { if (e.button === 0) startPress(e); });
       element.addEventListener('mouseup', cancelPress);
       element.addEventListener('mouseleave', cancelPress);
-
-      element.addEventListener('contextmenu', (e) => {
-        e.preventDefault();
-      });
+      element.addEventListener('contextmenu', (e) => e.preventDefault());
 
       element.addEventListener('click', (e) => {
         if (isLongPress) {
@@ -1237,9 +1607,6 @@
       });
     }
 
-    /* ==========================================================
-       WHATSAPP / LINK SHARING & IMPORT LOGIC
-    ========================================================== */
     function encodePayloadToBase64(obj) {
       const jsonStr = JSON.stringify(obj);
       const bytes = new TextEncoder().encode(jsonStr);
@@ -1284,7 +1651,7 @@
           }));
 
         payload = { v: 1, t: 'ing', d: selectedIngs };
-        shareTitle = selectedIngs.length === 1 ? selectedIngs[0].n : `${selectedIngs.length} Ingredients`;
+        shareTitle = selectedIngs.length === 1 ? selectedIngs[0].n : `${selectedIngs.length} ${t('ingredients')}`;
         shareText = selectedIngs.length === 1
           ? `Add "${selectedIngs[0].n}" to your Daily Plate pantry:`
           : `Add these ${selectedIngs.length} ingredients to your Daily Plate pantry:`;
@@ -1325,7 +1692,7 @@
           recs: serializedRecipes
         };
 
-        shareTitle = serializedRecipes.length === 1 ? serializedRecipes[0].n : `${serializedRecipes.length} Recipes`;
+        shareTitle = serializedRecipes.length === 1 ? serializedRecipes[0].n : `${serializedRecipes.length} ${t('recipes')}`;
         shareText = serializedRecipes.length === 1
           ? `Add the recipe "${serializedRecipes[0].n}" to your Daily Plate:`
           : `Add these ${serializedRecipes.length} recipes to your Daily Plate:`;
@@ -1344,15 +1711,13 @@
             text: shareText,
             url: shareUrl
           });
-        } catch (err) {
-          // User cancelled share sheet
-        }
+        } catch (err) {}
       } else {
         try {
           await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
-          alert('Share link copied to clipboard! Paste it on WhatsApp.');
+          alert(t('shareCopied'));
         } catch {
-          prompt('Copy this link to share on WhatsApp:', shareUrl);
+          prompt('Copy this link to share:', shareUrl);
         }
       }
     }
@@ -1375,12 +1740,10 @@
             const cleanBarcode = (item.b || '').trim();
             const cleanName = item.n.trim().toLowerCase();
 
-            // 1. Controllo prioritario tramite Codice a Barre
             let found = null;
             if (cleanBarcode) {
               found = pantry.find(p => (p.barcode || '').trim() === cleanBarcode);
             }
-            // 2. Fallback sul nome se non trova il barcode
             if (!found) {
               found = pantry.find(p => p.name.trim().toLowerCase() === cleanName);
             }
@@ -1406,7 +1769,6 @@
         renderImportModalUI();
         document.getElementById('modal-import-shared').classList.add('open');
       } catch (e) {
-        console.error('Failed to parse shared link:', e);
         cleanUrlQuery();
       }
     }
@@ -1416,7 +1778,7 @@
         ? `<svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>`
         : `<svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>`;
       const moveTarget = listType === 'new' ? 'existing' : 'new';
-      const moveTitle = listType === 'new' ? 'Skip item' : 'Add anyway';
+      const moveTitle = listType === 'new' ? t('skipItem') : t('addAnyway');
 
       if (item.type === 'ing') {
         const d = item.data;
@@ -1468,16 +1830,15 @@
       const container = document.getElementById('import-sections-container');
       container.innerHTML = '';
 
-      // Sezione 1: Nuove Aggiunte
       const newTitle = document.createElement('div');
       newTitle.className = 'import-section-title';
-      newTitle.innerText = `New Additions (${importStateNew.length})`;
+      newTitle.innerText = `${t('newAdditions')} (${importStateNew.length})`;
       container.appendChild(newTitle);
 
       const newList = document.createElement('div');
       newList.className = 'import-preview-list';
       if (importStateNew.length === 0) {
-        newList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">No items selected to add</div>`;
+        newList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">${t('none')}</div>`;
       } else {
         importStateNew.forEach((item, idx) => {
           const row = document.createElement('div');
@@ -1488,16 +1849,15 @@
       }
       container.appendChild(newList);
 
-      // Sezione 2: Già Esistenti
       const exTitle = document.createElement('div');
       exTitle.className = 'import-section-title';
-      exTitle.innerText = `Already Existing (${importStateExisting.length})`;
+      exTitle.innerText = `${t('alreadyExisting')} (${importStateExisting.length})`;
       container.appendChild(exTitle);
 
       const exList = document.createElement('div');
       exList.className = 'import-preview-list';
       if (importStateExisting.length === 0) {
-        exList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">None</div>`;
+        exList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">${t('none')}</div>`;
       } else {
         importStateExisting.forEach((item, idx) => {
           const row = document.createElement('div');
@@ -1620,23 +1980,29 @@
         if (pantryViewMode === 'all') {
           const card = document.createElement('div');
           card.className = 'card'; card.style.padding = '6px 16px';
-          if (filtered.length === 0) card.innerHTML = `<div style="padding:16px 0; color:var(--muted); text-align:center;">No ingredients found.</div>`;
+          if (filtered.length === 0) card.innerHTML = `<div style="padding:16px 0; color:var(--muted); text-align:center;">${t('noIngredientsFound')}</div>`;
           else filtered.forEach(item => card.appendChild(createIngredientRow(item)));
           container.appendChild(card);
         } else {
-          ['Breakfast', 'Lunch', 'Dinner', 'Snack'].forEach(meal => {
-            let names = [...new Set(diary.filter(e => e.meal === meal).map(e => e.name))];
+          const meals = [
+            { key: 'Breakfast', label: t('breakfast') },
+            { key: 'Lunch', label: t('lunch') },
+            { key: 'Dinner', label: t('dinner') },
+            { key: 'Snack', label: t('snack') }
+          ];
+          meals.forEach(m => {
+            let names = [...new Set(diary.filter(e => e.meal === m.key).map(e => e.name))];
             let matched = pantry.filter(i => names.includes(i.name) && i.name.toLowerCase().includes(q));
             const card = document.createElement('div'); card.className = 'card';
             const header = document.createElement('div');
             header.style.cssText = 'font-size: 17px; font-weight: 700; margin-bottom: 10px;';
-            header.innerText = meal;
+            header.innerText = m.label;
             card.appendChild(header);
 
             if (matched.length === 0) {
               const empty = document.createElement('div');
               empty.style.cssText = 'font-size:13px; color:var(--muted);';
-              empty.innerText = `No ingredients for ${meal}`;
+              empty.innerText = `${t('noIngredientsFound')}`;
               card.appendChild(empty);
             } else {
               matched.forEach(i => card.appendChild(createIngredientRow(i)));
@@ -1652,27 +2018,33 @@
           if (filtered.length === 0) {
             card.innerHTML = `
               <div style="padding:20px 0; text-align:center;">
-                <div style="color:var(--muted); font-size:14px; margin-bottom:12px;">No recipes created yet.</div>
-                <button class="btn-primary" onclick="openNewRecipeModal()" style="max-width:200px; margin:0 auto;">Create Recipe</button>
+                <div style="color:var(--muted); font-size:14px; margin-bottom:12px;">${t('noRecipesFound')}</div>
+                <button class="btn-primary" onclick="openNewRecipeModal()" style="max-width:200px; margin:0 auto;">${t('createRecipe')}</button>
               </div>`;
           } else {
             filtered.forEach(recipe => card.appendChild(createRecipeRow(recipe)));
           }
           container.appendChild(card);
         } else {
-          ['Breakfast', 'Lunch', 'Dinner', 'Snack'].forEach(meal => {
-            let names = [...new Set(diary.filter(e => e.meal === meal && e.isRecipe).map(e => e.name))];
+          const meals = [
+            { key: 'Breakfast', label: t('breakfast') },
+            { key: 'Lunch', label: t('lunch') },
+            { key: 'Dinner', label: t('dinner') },
+            { key: 'Snack', label: t('snack') }
+          ];
+          meals.forEach(m => {
+            let names = [...new Set(diary.filter(e => e.meal === m.key && e.isRecipe).map(e => e.name))];
             let matched = recipes.filter(r => names.includes(r.name) && r.name.toLowerCase().includes(q));
             const card = document.createElement('div'); card.className = 'card';
             const header = document.createElement('div');
             header.style.cssText = 'font-size: 17px; font-weight: 700; margin-bottom: 10px;';
-            header.innerText = meal;
+            header.innerText = m.label;
             card.appendChild(header);
 
             if (matched.length === 0) {
               const empty = document.createElement('div');
               empty.style.cssText = 'font-size:13px; color:var(--muted);';
-              empty.innerText = `No recipes logged for ${meal}`;
+              empty.innerText = `${t('noRecipesFound')}`;
               card.appendChild(empty);
             } else {
               matched.forEach(r => card.appendChild(createRecipeRow(r)));
@@ -1696,7 +2068,7 @@
           <div class="food-icon">${iconContent}</div>
           <div style="min-width:0;">
             <div class="food-name">${item.name}</div>
-            <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
+            <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f</div>
           </div>
         </div>
         <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
@@ -1719,7 +2091,7 @@
           <div class="food-icon">${iconContent}</div>
           <div style="min-width:0;">
             <div class="food-name">${recipe.name}</div>
-            <div class="food-meta">${recipe.items.length} ingredients · Total weight: ${totals.totalGrams}g</div>
+            <div class="food-meta">${recipe.items.length} ingredients · ${t('totalWeight')}: ${totals.totalGrams}g</div>
           </div>
         </div>
         <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(totals.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal tot</span></div>
@@ -1746,7 +2118,8 @@
 
     function openPickerForMeal(meal) {
       activeMeal = meal;
-      document.getElementById('picker-modal-title').innerText = `Add to ${meal}`;
+      let mealLabelKey = meal === 'Breakfast' ? 'breakfast' : (meal === 'Lunch' ? 'lunch' : (meal === 'Dinner' ? 'dinner' : 'snack'));
+      document.getElementById('picker-modal-title').innerText = `${t('addToDiary')} - ${t(mealLabelKey)}`;
       document.getElementById('picker-search').value = '';
       setPickerMode('ingredients');
       document.getElementById('modal-picker').classList.add('open');
@@ -1767,7 +2140,7 @@
       if (pickerMode === 'ingredients') {
         let allItems = pantry.filter(i => i.name.toLowerCase().includes(q));
         if (allItems.length === 0) {
-          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No ingredients found</div>`;
+          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">${t('noIngredientsFound')}</div>`;
           return;
         }
 
@@ -1783,7 +2156,8 @@
           if (frequent.length > 0) {
             let fHead = document.createElement('div');
             fHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
-            fHead.innerText = `Frequent for ${activeMeal}`;
+            let mealLabelKey = activeMeal === 'Breakfast' ? 'breakfast' : (activeMeal === 'Lunch' ? 'lunch' : (activeMeal === 'Dinner' ? 'dinner' : 'snack'));
+            fHead.innerText = `${t('frequentFor')} ${t(mealLabelKey)}`;
             list.appendChild(fHead);
             frequent.forEach(item => list.appendChild(createPickerRow(item)));
 
@@ -1793,7 +2167,7 @@
 
             let oHead = document.createElement('div');
             oHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
-            oHead.innerText = 'All Ingredients';
+            oHead.innerText = t('allIngredients');
             list.appendChild(oHead);
           }
           others.forEach(item => list.appendChild(createPickerRow(item)));
@@ -1803,7 +2177,7 @@
       } else {
         let allRecs = recipes.filter(r => r.name.toLowerCase().includes(q));
         if (allRecs.length === 0) {
-          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">No recipes found</div>`;
+          list.innerHTML = `<div style="padding:16px; text-align:center; color:var(--muted);">${t('noRecipesFound')}</div>`;
           return;
         }
 
@@ -1819,7 +2193,8 @@
           if (frequent.length > 0) {
             let fHead = document.createElement('div');
             fHead.style.cssText = 'font-size:11px; font-weight:700; color:var(--muted); text-transform:uppercase; margin-bottom:4px;';
-            fHead.innerText = `Frequent Recipes for ${activeMeal}`;
+            let mealLabelKey = activeMeal === 'Breakfast' ? 'breakfast' : (activeMeal === 'Lunch' ? 'lunch' : (activeMeal === 'Dinner' ? 'dinner' : 'snack'));
+            fHead.innerText = `${t('frequentRecipesFor')} ${t(mealLabelKey)}`;
             list.appendChild(fHead);
             frequent.forEach(rec => list.appendChild(createPickerRecipeRow(rec)));
 
@@ -1843,10 +2218,10 @@
     }
 
     function createPickerRecipeRow(recipe) {
-      let t = calculateRecipeTotals(recipe);
+      let t_rec = calculateRecipeTotals(recipe);
       const row = document.createElement('div');
       row.className = 'pantry-item';
-      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t.kcal)} kcal (${t.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
+      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t_rec.kcal)} kcal (${t_rec.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
       row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; openGramsModal(); };
       return row;
     }
@@ -1863,8 +2238,8 @@
 
     function confirmQuickAdd() {
       const kcal = parseFloat(document.getElementById('qa-kcal').value) || 0;
-      if (kcal <= 0) return alert('Enter at least calorie amount');
-      const name = document.getElementById('qa-name').value.trim() || 'Quick Meal';
+      if (kcal <= 0) return;
+      const name = document.getElementById('qa-name').value.trim() || t('quickMealName');
       const prot = parseFloat(document.getElementById('qa-prot').value) || 0;
       const carb = parseFloat(document.getElementById('qa-carb').value) || 0;
       const fat = parseFloat(document.getElementById('qa-fat').value) || 0;
@@ -1876,7 +2251,7 @@
         name: name,
         icon: '⚡',
         grams: 0,
-        quantityLabel: 'Quick Add',
+        quantityLabel: t('quickAddDefault'),
         kcal: kcal,
         prot: prot,
         carb: carb,
@@ -1894,16 +2269,16 @@
       document.getElementById('grams-preview-icon').innerText = selectedItem.icon || (isItemRecipe ? '🍳' : '🌿');
       
       if (!isItemRecipe) {
-        document.getElementById('grams-modal-title').innerText = 'Log Ingredient';
-        document.getElementById('grams-label-text').innerText = 'Quantity (Grams)';
-        document.getElementById('grams-food-base-meta').innerText = `Per 100g: ${Math.round(selectedItem.kcal)} kcal · ${selectedItem.prot}p · ${selectedItem.carb}c · ${selectedItem.fat}f`;
+        document.getElementById('grams-modal-title').innerText = t('logIngredient');
+        document.getElementById('grams-label-text').innerText = t('quantityGrams');
+        document.getElementById('grams-food-base-meta').innerText = `${t('per100g')}: ${Math.round(selectedItem.kcal)} kcal · ${selectedItem.prot}p · ${selectedItem.carb}c · ${selectedItem.fat}f`;
         document.getElementById('input-grams').value = 100;
       } else {
-        let t = calculateRecipeTotals(selectedItem);
-        document.getElementById('grams-modal-title').innerText = 'Log Recipe Portion';
-        document.getElementById('grams-label-text').innerText = 'Total Portion Weight (Grams)';
-        document.getElementById('grams-food-base-meta').innerText = `Recipe base weight: ${t.totalGrams}g · ${Math.round(t.kcal)} kcal tot`;
-        document.getElementById('input-grams').value = t.totalGrams;
+        let t_rec = calculateRecipeTotals(selectedItem);
+        document.getElementById('grams-modal-title').innerText = t('logRecipePortion');
+        document.getElementById('grams-label-text').innerText = t('portionWeight');
+        document.getElementById('grams-food-base-meta').innerText = `${t('totalWeight')}: ${t_rec.totalGrams}g · ${Math.round(t_rec.kcal)} kcal tot`;
+        document.getElementById('input-grams').value = t_rec.totalGrams;
       }
       updateGramsPreview();
       document.getElementById('modal-grams').classList.add('open');
@@ -1920,12 +2295,12 @@
         document.getElementById('preview-carb').innerText = Math.round(selectedItem.carb * r) + 'g';
         document.getElementById('preview-fat').innerText = Math.round(selectedItem.fat * r) + 'g';
       } else {
-        let t = calculateRecipeTotals(selectedItem);
-        let ratio = t.totalGrams > 0 ? val / t.totalGrams : 0;
-        document.getElementById('preview-kcal').innerText = Math.round(t.kcal * ratio);
-        document.getElementById('preview-prot').innerText = Math.round(t.prot * ratio) + 'g';
-        document.getElementById('preview-carb').innerText = Math.round(t.carb * ratio) + 'g';
-        document.getElementById('preview-fat').innerText = Math.round(t.fat * ratio) + 'g';
+        let t_rec = calculateRecipeTotals(selectedItem);
+        let ratio = t_rec.totalGrams > 0 ? val / t_rec.totalGrams : 0;
+        document.getElementById('preview-kcal').innerText = Math.round(t_rec.kcal * ratio);
+        document.getElementById('preview-prot').innerText = Math.round(t_rec.prot * ratio) + 'g';
+        document.getElementById('preview-carb').innerText = Math.round(t_rec.carb * ratio) + 'g';
+        document.getElementById('preview-fat').innerText = Math.round(t_rec.fat * ratio) + 'g';
       }
     }
 
@@ -1949,8 +2324,8 @@
           isRecipe: false
         });
       } else {
-        let t = calculateRecipeTotals(selectedItem);
-        let ratio = t.totalGrams > 0 ? val / t.totalGrams : 0;
+        let t_rec = calculateRecipeTotals(selectedItem);
+        let ratio = t_rec.totalGrams > 0 ? val / t_rec.totalGrams : 0;
         
         let subItems = selectedItem.items.map(ri => {
           let ing = pantry.find(p => p.id === ri.ingredientId);
@@ -1970,11 +2345,11 @@
           name: selectedItem.name,
           icon: selectedItem.icon || '🍳',
           grams: val,
-          quantityLabel: `${val}g portion`,
-          kcal: t.kcal * ratio,
-          prot: t.prot * ratio,
-          carb: t.carb * ratio,
-          fat: t.fat * ratio,
+          quantityLabel: `${val}g`,
+          kcal: t_rec.kcal * ratio,
+          prot: t_rec.prot * ratio,
+          carb: t_rec.carb * ratio,
+          fat: t_rec.fat * ratio,
           isRecipe: true,
           subItems: subItems
         });
@@ -1995,14 +2370,14 @@
       if (recipe) {
         currentRecipeBuilder = JSON.parse(JSON.stringify(recipe));
         document.getElementById('rec-edit-id').value = recipe.id;
-        document.getElementById('rec-modal-title').innerText = 'Edit Recipe';
+        document.getElementById('rec-modal-title').innerText = t('editRecipe');
         document.getElementById('rec-icon').value = recipe.icon || '🍳';
         document.getElementById('rec-name').value = recipe.name;
         document.getElementById('btn-delete-rec').style.display = 'flex';
       } else {
         currentRecipeBuilder = { id: '', name: '', icon: '🍳', items: [] };
         document.getElementById('rec-edit-id').value = '';
-        document.getElementById('rec-modal-title').innerText = 'New Recipe';
+        document.getElementById('rec-modal-title').innerText = t('newRecipe');
         document.getElementById('rec-icon').value = '🍳';
         document.getElementById('rec-name').value = '';
         document.getElementById('btn-delete-rec').style.display = 'none';
@@ -2017,7 +2392,7 @@
       const container = document.getElementById('recipe-ingredients-builder');
       container.innerHTML = '';
       if (currentRecipeBuilder.items.length === 0) {
-        container.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:10px 0;">No ingredients added to recipe yet.</div>`;
+        container.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:10px 0;">${t('noIngredientsFound')}</div>`;
         return;
       }
       currentRecipeBuilder.items.forEach((ri, idx) => {
@@ -2071,8 +2446,8 @@
       const name = document.getElementById('rec-name').value.trim();
       const icon = document.getElementById('rec-icon').value.trim() || '🍳';
       const editId = document.getElementById('rec-edit-id').value;
-      if (!name) return alert('Enter recipe name');
-      if (currentRecipeBuilder.items.length === 0) return alert('Add at least one ingredient');
+      if (!name) return;
+      if (currentRecipeBuilder.items.length === 0) return;
 
       if (editId) {
         let idx = recipes.findIndex(r => r.id === editId);
@@ -2094,7 +2469,7 @@
     function deleteCurrentRecipe() {
       const editId = document.getElementById('rec-edit-id').value;
       if (!editId) return;
-      if (confirm('Delete this recipe?')) {
+      if (confirm(t('deleteRecConfirm'))) {
         recipes = recipes.filter(r => r.id !== editId);
         persist();
         closeModals();
@@ -2104,7 +2479,7 @@
 
     function openNewIngredientModal(prefill = {}) {
       document.getElementById('ing-edit-id').value = prefill.id || '';
-      document.getElementById('ing-modal-title').innerText = prefill.id ? 'Edit Ingredient' : 'New Ingredient (per 100g)';
+      document.getElementById('ing-modal-title').innerText = prefill.id ? t('editIngredient') : t('newIngredient');
       document.getElementById('ing-icon').value = prefill.icon || '🌿';
       document.getElementById('ing-name').value = prefill.name || '';
       document.getElementById('ing-barcode').value = prefill.barcode || '';
@@ -2116,16 +2491,12 @@
       document.getElementById('modal-new-ing').classList.add('open');
     }
     function openEditIngredientModal(item) { openNewIngredientModal(item); }
-
-    function openNewIngredientFromPicker() {
-      closeModals();
-      openNewIngredientModal();
-    }
+    function openNewIngredientFromPicker() { closeModals(); openNewIngredientModal(); }
 
     function saveIngredientData() {
       const editId = document.getElementById('ing-edit-id').value;
       const name = document.getElementById('ing-name').value.trim();
-      if (!name) return alert('Enter name');
+      if (!name) return;
       const icon = document.getElementById('ing-icon').value.trim() || '🌿';
       const kcal = parseFloat(document.getElementById('ing-kcal').value) || 0;
       const prot = parseFloat(document.getElementById('ing-prot').value) || 0;
@@ -2145,7 +2516,7 @@
     function deleteCurrentIngredient() {
       const editId = document.getElementById('ing-edit-id').value;
       if (!editId) return;
-      if (confirm('Delete ingredient?')) {
+      if (confirm(t('deleteIngConfirm'))) {
         pantry = pantry.filter(i => i.id !== editId);
         persist(); closeModals(); renderPantrySection();
       }
@@ -2175,9 +2546,7 @@
         let dayC = entries.reduce((s, e) => s + e.carb, 0);
         let dayF = entries.reduce((s, e) => s + e.fat, 0);
         
-        if (iso === todayIso) {
-          todayKcal = dayKcal;
-        }
+        if (iso === todayIso) todayKcal = dayKcal;
 
         if (entries.length > 0) {
           activeDays++;
@@ -2274,6 +2643,7 @@
     }
 
     function openSettingsModal() {
+      document.getElementById('setting-language').value = settings.lang;
       document.getElementById('setting-dark-mode').checked = settings.darkMode;
       document.getElementById('setting-show-icons').checked = settings.showIcons !== false;
       document.getElementById('setting-show-targets').checked = settings.showTargets;
@@ -2283,10 +2653,18 @@
       renderColorPicker();
       document.getElementById('modal-settings').classList.add('open');
     }
+
+    function previewLanguage() {
+      settings.lang = document.getElementById('setting-language').value;
+      applyTranslations();
+    }
+
     function toggleTheme() { settings.darkMode = document.getElementById('setting-dark-mode').checked; applyTheme(); persist(); }
     function toggleIconDisplay() { settings.showIcons = document.getElementById('setting-show-icons').checked; persist(); renderDiary(); }
     function toggleMacroDisplay() { settings.showTargets = document.getElementById('setting-show-targets').checked; persist(); renderDiary(); }
+
     function saveSettings() {
+      settings.lang = document.getElementById('setting-language').value;
       settings.darkMode = document.getElementById('setting-dark-mode').checked;
       settings.showIcons = document.getElementById('setting-show-icons').checked;
       settings.showTargets = document.getElementById('setting-show-targets').checked;
@@ -2299,7 +2677,12 @@
         settings.accentColor = activeCircle.getAttribute('data-hex');
       }
 
-      applyTheme(); persist(); closeModals(); renderDiary();
+      applyTheme();
+      persist();
+      closeModals();
+      applyTranslations();
+      renderDiary();
+      renderPantrySection();
     }
 
     function startScannerForPantry() { scannerTarget = 'pantry'; startScanner(); }
@@ -2307,11 +2690,11 @@
     
     function startScanner() {
       document.getElementById('modal-scanner').classList.add('open');
-      document.getElementById('scanner-status').innerText = 'Starting camera...';
+      document.getElementById('scanner-status').innerText = t('alignBarcode');
       html5QrCode = new Html5Qrcode("reader");
       html5QrCode.start({ facingMode: "environment" }, { fps: 10, qrbox: { width: 250, height: 140 } }, async (code) => {
         await stopScanner(); handleScannedBarcode(code);
-      }, () => {}).catch(() => { document.getElementById('scanner-status').innerText = 'Camera error.'; });
+      }, () => {}).catch(() => { document.getElementById('scanner-status').innerText = t('cameraError'); });
     }
     async function stopScanner() { if (html5QrCode && html5QrCode.isScanning) await html5QrCode.stop(); closeModals(); }
     async function handleScannedBarcode(code) {
@@ -2343,11 +2726,13 @@
     }
 
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
+    
     function exportBackup() {
       const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
+    
     function importBackup(e) {
       const file = e.target.files[0]; if (!file) return;
       const reader = new FileReader();
@@ -2355,13 +2740,14 @@
         try {
           const d = JSON.parse(ev.target.result);
           if (d.pantry) pantry = d.pantry; if (d.recipes) recipes = d.recipes; if (d.diary) diary = d.diary; if (d.settings) settings = d.settings;
-          applyTheme(); persist(); renderDiary(); alert('Restored!');
-        } catch { alert('Invalid file'); }
+          applyTheme(); persist(); applyTranslations(); renderDiary(); alert(t('restored'));
+        } catch { alert(t('invalidFile')); }
       };
       reader.readAsText(file);
     }
 
     applyTheme();
+    applyTranslations();
     renderDiary();
     checkIncomingSharedData();
   </script>
