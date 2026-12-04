@@ -45,16 +45,9 @@
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     
     html, body {
-      margin: 0;
-      padding: 0;
-      background-color: var(--bg);
-      color: var(--text);
-      user-select: none;
-      -webkit-user-select: none;
-      transition: background 0.2s, color 0.2s;
-      width: 100%;
-      min-height: 100vh;
-      overflow-x: hidden;
+      margin: 0; padding: 0; background-color: var(--bg); color: var(--text);
+      user-select: none; -webkit-user-select: none; transition: background 0.2s, color 0.2s;
+      width: 100%; min-height: 100vh; overflow-x: hidden;
     }
 
     body { 
@@ -64,14 +57,9 @@
     }
 
     .header { 
-      display: flex; 
-      justify-content: space-between; 
-      align-items: center; 
+      display: flex; justify-content: space-between; align-items: center; 
       padding: calc(18px + env(safe-area-inset-top, 0px)) 20px 12px; 
-      background: var(--bg); 
-      position: sticky; 
-      top: 0; 
-      z-index: 20; 
+      background: var(--bg); position: sticky; top: 0; z-index: 20; 
     }
     
     .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
@@ -123,174 +111,42 @@
     .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
     
     .pantry-item { 
-      display: flex; 
-      align-items: center; 
-      justify-content: space-between; 
-      padding: 12px 8px; 
-      margin: 0 -8px;
-      border-bottom: 1px solid var(--border); 
-      border-radius: 12px;
-      cursor: pointer; 
-      transition: background 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; 
+      padding: 12px 8px; margin: 0 -8px; border-bottom: 1px solid var(--border); 
+      border-radius: 12px; cursor: pointer; transition: background 0.15s ease;
     }
     .pantry-item:last-child { border-bottom: none; }
-    .pantry-item.selected {
-      background: rgba(20, 125, 68, 0.12);
-    }
-    [data-theme="dark"] .pantry-item.selected {
-      background: rgba(255, 255, 255, 0.06);
-    }
-    .pantry-item.selected .food-icon {
-      background: var(--green-light);
-      color: var(--green);
-      transform: scale(1.05);
-      box-shadow: 0 2px 8px rgba(20, 125, 68, 0.2);
-    }
-    [data-theme="dark"] .pantry-item.selected .food-icon {
-      background: rgba(20, 125, 68, 0.3);
-      color: #FFFFFF;
-    }
-    .pantry-item.selected .food-icon svg {
-      width: 22px;
-      height: 22px;
-      stroke: var(--green);
-      fill: none;
-      stroke-width: 2.8;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
-    [data-theme="dark"] .pantry-item.selected .food-icon svg {
-      stroke: #FFFFFF;
-    }
-
-    .selection-menu-wrapper {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .pantry-item.selected { background: rgba(20, 125, 68, 0.12); }
+    [data-theme="dark"] .pantry-item.selected { background: rgba(255, 255, 255, 0.06); }
+    
+    .selection-menu-wrapper { position: relative; display: flex; align-items: center; gap: 8px; }
     .selection-dropdown {
-      display: none;
-      position: absolute;
-      top: 46px;
-      right: 0;
-      min-width: 195px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
-      z-index: 100;
-      overflow: hidden;
-      padding: 6px;
+      display: none; position: absolute; top: 46px; right: 0; min-width: 195px;
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22); z-index: 100; overflow: hidden; padding: 6px;
     }
-    .selection-dropdown.open {
-      display: block;
-      animation: fadeDrop 0.15s ease-out;
-    }
+    .selection-dropdown.open { display: block; animation: fadeDrop 0.15s ease-out; }
     @keyframes fadeDrop {
       from { opacity: 0; transform: translateY(-6px) scale(0.97); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
     .dropdown-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      width: 100%;
-      padding: 11px 12px;
-      background: transparent;
-      border: none;
-      border-radius: 10px;
-      color: var(--text);
-      font-size: 14px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
+      display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px;
+      background: transparent; border: none; border-radius: 10px; color: var(--text);
+      font-size: 14px; font-weight: 600; text-align: left; cursor: pointer;
     }
-    .dropdown-item:hover, .dropdown-item:active {
-      background: var(--macro-bg);
-    }
-    .dropdown-item.danger {
-      color: var(--red);
-    }
-    .dropdown-item svg {
-      width: 18px;
-      height: 18px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      flex-shrink: 0;
-    }
+    .dropdown-item:hover, .dropdown-item:active { background: var(--macro-bg); }
+    .dropdown-item.danger { color: var(--red); }
+    .dropdown-item svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
-    .import-section-title {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin: 12px 0 6px 2px;
-    }
-    .import-preview-list {
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 10px 12px;
-      max-height: 30vh;
-      overflow-y: auto;
-      margin-bottom: 10px;
-    }
-    .import-preview-item {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .import-preview-item:last-child {
-      border-bottom: none;
-    }
-    .import-rec-sublist {
-      margin-top: 5px;
-      padding-left: 8px;
-      border-left: 2px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
-    .import-rec-subitem {
-      font-size: 11px;
-      color: var(--muted);
-      line-height: 1.3;
-    }
-    .import-move-btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      width: 34px;
-      height: 34px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      color: var(--green);
-      box-shadow: var(--shadow);
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .import-move-btn:active {
-      transform: scale(0.92);
-    }
-    .import-move-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke: currentColor;
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-    }
+    .import-section-title { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 12px 0 6px 2px; }
+    .import-preview-list { background: var(--macro-bg); border: 1px solid var(--border); border-radius: 16px; padding: 10px 12px; max-height: 30vh; overflow-y: auto; margin-bottom: 10px; }
+    .import-preview-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+    .import-preview-item:last-child { border-bottom: none; }
+    .import-rec-sublist { margin-top: 5px; padding-left: 8px; border-left: 2px solid var(--border); display: flex; flex-direction: column; gap: 2px; }
+    .import-rec-subitem { font-size: 11px; color: var(--muted); line-height: 1.3; }
+    .import-move-btn { background: var(--card); border: 1px solid var(--border); border-radius: 10px; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--green); box-shadow: var(--shadow); flex-shrink: 0; margin-top: 2px; }
+    .import-move-btn:active { transform: scale(0.92); }
 
     .main-type-switch { display: flex; gap: 8px; margin-bottom: 14px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
     .main-type-btn { flex: 1; background: transparent; border: none; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s; }
@@ -302,7 +158,6 @@
 
     .search-row-flex { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
     .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
-    .quick-add-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
 
     .color-picker-row { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; }
@@ -335,313 +190,100 @@
 
     /* Body Silhouette Composition Card */
     .exam-selector-select {
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 6px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text);
-      outline: none;
-      cursor: pointer;
+      background: var(--macro-bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 6px 10px; font-size: 12px; font-weight: 700; color: var(--text); outline: none; cursor: pointer;
     }
     .silhouette-views-switch {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 14px;
-      background: var(--macro-bg);
-      padding: 3px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
+      display: flex; gap: 6px; margin-bottom: 14px; background: var(--macro-bg); padding: 3px; border-radius: 12px; border: 1px solid var(--border);
     }
     .silhouette-view-btn {
-      flex: 1;
-      background: transparent;
-      border: none;
-      border-radius: 9px;
-      padding: 7px 4px;
-      font-size: 11.5px;
-      font-weight: 700;
-      color: var(--muted);
-      cursor: pointer;
-      text-align: center;
-      transition: all 0.2s;
+      flex: 1; background: transparent; border: none; border-radius: 9px; padding: 7px 4px;
+      font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s;
     }
-    .silhouette-view-btn.active {
-      background: var(--card);
-      color: var(--text);
-      box-shadow: var(--shadow);
-    }
+    .silhouette-view-btn.active { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
 
-    .silhouette-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      margin-top: 8px;
-    }
+    .silhouette-wrapper { display: flex; align-items: center; gap: 14px; margin-top: 8px; }
     .silhouette-svg-box {
-      width: 126px;
-      height: 268px;
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px;
-      flex-shrink: 0;
+      width: 126px; height: 268px; background: var(--macro-bg); border: 1px solid var(--border);
+      border-radius: 18px; display: flex; align-items: center; justify-content: center; padding: 8px; flex-shrink: 0;
     }
-    .silhouette-legend-col {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      min-width: 0;
-    }
-    .comp-cat-header {
-      font-size: 10px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .silhouette-legend-col { flex: 1; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
     .comp-item-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 6px 8px;
-      font-size: 11px;
-      gap: 6px;
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; align-items: center; justify-content: space-between; background: var(--macro-bg);
+      border: 1px solid var(--border); border-radius: 9px; padding: 6px 8px; font-size: 11px; gap: 6px; cursor: pointer; transition: all 0.15s ease;
     }
-    .comp-item-row:hover {
-      border-color: var(--green);
-    }
-    .comp-item-row.inactive {
-      opacity: 0.45;
-    }
-    .comp-item-left {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .comp-swatch {
-      width: 9px;
-      height: 9px;
-      border-radius: 3px;
-      flex-shrink: 0;
-    }
-    .comp-label {
-      font-weight: 600;
-      color: var(--text);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .comp-val {
-      font-weight: 800;
-      color: var(--text);
-      flex-shrink: 0;
-      font-size: 11px;
-    }
+    .comp-item-row:hover { border-color: var(--green); }
+    .comp-item-row.inactive { opacity: 0.45; }
+    .comp-item-left { display: flex; align-items: center; gap: 6px; min-width: 0; }
+    .comp-swatch { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+    .comp-label { font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .comp-val { font-weight: 800; color: var(--text); flex-shrink: 0; font-size: 11px; }
 
     /* Bodygram SVG Chart & Clean Metric Pills */
     .bia-svg-chart { width: 100%; height: 185px; overflow: visible; margin: 10px 0 8px; }
-    .bia-category-block {
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 10px 8px;
-      margin-bottom: 10px;
-    }
-    .bia-category-title {
-      font-size: 10px;
-      font-weight: 800;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-      margin: 0 0 8px 2px;
-    }
-    .bia-pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    .bia-category-block { background: var(--macro-bg); border: 1px solid var(--border); border-radius: 14px; padding: 10px 10px 8px; margin-bottom: 10px; }
+    .bia-category-title { font-size: 10px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin: 0 0 8px 2px; }
+    .bia-pills-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
     .bia-metric-pill {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 6px 11px;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      transition: all 0.16s ease;
-      line-height: 1.2;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+      background: var(--card); border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 11px; font-size: 11.5px; font-weight: 600; color: var(--muted); cursor: pointer;
+      display: inline-flex; align-items: center; gap: 6px; transition: all 0.16s ease; line-height: 1.2; box-shadow: 0 1px 2px rgba(0,0,0,0.03);
     }
-    .bia-metric-pill:active {
-      transform: scale(0.96);
-    }
-    .bia-metric-pill.active {
-      font-weight: 700;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-    }
-    .bia-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-      transition: transform 0.16s ease;
-    }
-    .bia-metric-pill.active .bia-pill-dot {
-      transform: scale(1.2);
-    }
+    .bia-metric-pill:active { transform: scale(0.96); }
+    .bia-metric-pill.active { font-weight: 700; box-shadow: 0 2px 6px rgba(0,0,0,0.08); }
+    .bia-pill-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; transition: transform 0.16s ease; }
+    .bia-metric-pill.active .bia-pill-dot { transform: scale(1.2); }
 
     /* Reorder List Styles */
     .reorder-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
     .reorder-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 14px;
-      font-weight: 600;
-      font-size: 15px;
-      color: var(--text);
+      display: flex; align-items: center; justify-content: space-between; background: var(--macro-bg);
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px 14px; font-weight: 600; font-size: 15px; color: var(--text);
     }
     .reorder-item-actions { display: flex; gap: 6px; }
     .reorder-btn {
       width: 32px; height: 32px; border-radius: 10px; background: var(--card); border: 1px solid var(--border);
-      display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text);
-      box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); box-shadow: var(--shadow);
     }
     .reorder-btn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     .reorder-btn:active { transform: scale(0.92); }
 
     /* Tutorial Accordion Styles */
-    .tutorial-item {
-      background: var(--macro-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      margin-bottom: 8px;
-      overflow: hidden;
-      transition: border-color 0.2s;
-    }
-    .tutorial-header {
-      padding: 14px 16px;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      cursor: pointer;
-    }
-    .tutorial-header svg {
-      width: 18px;
-      height: 18px;
-      stroke: var(--muted);
-      fill: none;
-      stroke-width: 2.5;
-      stroke-linecap: round;
-      stroke-linejoin: round;
-      transition: transform 0.25s ease;
-    }
-    .tutorial-item.open .tutorial-header svg {
-      transform: rotate(180deg);
-      stroke: var(--green);
-    }
-    .tutorial-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      padding: 0 16px;
-      font-size: 14px;
-      color: var(--muted);
-      line-height: 1.5;
-    }
-    .tutorial-item.open .tutorial-content {
-      max-height: 350px;
-      padding-bottom: 16px;
-    }
+    .tutorial-item { background: var(--macro-bg); border: 1px solid var(--border); border-radius: 14px; margin-bottom: 8px; overflow: hidden; transition: border-color 0.2s; }
+    .tutorial-header { padding: 14px 16px; font-size: 15px; font-weight: 700; color: var(--text); display: flex; justify-content: space-between; align-items: center; cursor: pointer; }
+    .tutorial-header svg { width: 18px; height: 18px; stroke: var(--muted); fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.25s ease; }
+    .tutorial-item.open .tutorial-header svg { transform: rotate(180deg); stroke: var(--green); }
+    .tutorial-content { max-height: 0; overflow: hidden; transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1); padding: 0 16px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+    .tutorial-item.open .tutorial-content { max-height: 350px; padding-bottom: 16px; }
 
     .bottom-nav { 
-      position: fixed; 
-      bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px))); 
-      left: 20px; 
-      right: 20px; 
-      max-width: 440px;
-      margin: 0 auto;
-      background: var(--card); 
-      border: 1px solid var(--border); 
-      border-radius: 24px; 
-      display: flex; 
-      justify-content: space-around; 
-      padding: 12px 0; 
-      z-index: 50; 
-      box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+      position: fixed; bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px))); 
+      left: 20px; right: 20px; max-width: 440px; margin: 0 auto;
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; 
+      display: flex; justify-content: space-around; padding: 12px 0; z-index: 50; box-shadow: 0 10px 25px rgba(0,0,0,0.12);
     }
     .nav-item { display: flex; flex-direction: column; align-items: center; font-size: 11px; font-weight: 600; color: var(--muted); cursor: pointer; gap: 4px; }
     .nav-item.active { color: var(--green); }
     .nav-item svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
-    .view { 
-      display: none; 
-      opacity: 0;
-      transform: translateY(6px);
-      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .view.active { 
-      display: block; 
-      opacity: 1;
-      transform: translateY(0);
-    }
+    .view { display: none; opacity: 0; transform: translateY(6px); transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .view.active { display: block; opacity: 1; transform: translateY(0); }
 
     .modal-backdrop { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(3px); z-index: 100; align-items: flex-end; justify-content: center; }
     .modal-backdrop.open { display: flex; }
     .modal-sheet { 
-      background: var(--modal-bg); 
-      color: var(--text); 
-      width: 100%; 
-      max-width: 480px; 
-      border-radius: 28px 28px 0 0; 
-      padding: 26px 22px calc(32px + env(safe-area-inset-bottom, 0px)); 
-      max-height: 90vh; 
-      overflow-y: auto; 
-      box-shadow: 0 -10px 30px rgba(0,0,0,0.2);
-      border-top: 1px solid var(--border);
+      background: var(--modal-bg); color: var(--text); width: 100%; max-width: 480px; 
+      border-radius: 28px 28px 0 0; padding: 26px 22px calc(32px + env(safe-area-inset-bottom, 0px)); 
+      max-height: 90vh; overflow-y: auto; box-shadow: 0 -10px 30px rgba(0,0,0,0.2); border-top: 1px solid var(--border);
     }
-    
     .modal-header-title { font-size: 20px; font-weight: 800; letter-spacing: -0.3px; color: var(--text); }
-    
-    .modal-sheet .header {
-      background: transparent !important;
-    }
+    .modal-sheet .header { background: transparent !important; }
 
     .input-group { margin-bottom: 16px; }
     .input-group label { display: block; font-size: 13px; font-weight: 700; color: var(--muted); margin-bottom: 7px; text-transform: uppercase; letter-spacing: 0.5px; }
     .input-field { 
-      width: 100%; 
-      padding: 14px 16px; 
-      border-radius: 14px; 
-      border: 1px solid var(--border); 
-      font-size: 16px; 
-      font-weight: 500;
-      background: var(--input-bg); 
-      color: var(--text); 
-      outline: none;
+      width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border); 
+      font-size: 16px; font-weight: 500; background: var(--input-bg); color: var(--text); outline: none;
       transition: border-color 0.2s, box-shadow 0.2s;
     }
     .input-field:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(20, 125, 68, 0.15); }
@@ -655,7 +297,6 @@
 
     .settings-section-title { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 16px 0 10px; }
     .toggle-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; padding: 4px 0; }
-
     .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     #reader { width: 100%; border-radius: 16px; overflow: hidden; margin-bottom: 14px; }
   </style>
@@ -1197,6 +838,9 @@
         nutritionTab: "Nutrition",
         bodyTab: "Body",
         bodyCompositionTitle: "Body Composition",
+        macroViewBtn: "Macro",
+        musclesViewBtn: "Muscles & Water",
+        fullViewBtn: "Full",
         calorieTrend: "Calorie Trend",
         sevenDays: "7 Days",
         thirtyDays: "30 Days",
@@ -1375,6 +1019,9 @@
         nutritionTab: "Nutrition",
         bodyTab: "Body",
         bodyCompositionTitle: "Composizione Corporea",
+        macroViewBtn: "Macro",
+        musclesViewBtn: "Muscoli & Acqua",
+        fullViewBtn: "Completo",
         calorieTrend: "Andamento calorie",
         sevenDays: "7 Giorni",
         thirtyDays: "30 Giorni",
@@ -1553,6 +1200,9 @@
         nutritionTab: "Nutrition",
         bodyTab: "Body",
         bodyCompositionTitle: "Composición Corporal",
+        macroViewBtn: "Macro",
+        musclesViewBtn: "Músculos y Agua",
+        fullViewBtn: "Completo",
         calorieTrend: "Tendencia de calorías",
         sevenDays: "7 Días",
         thirtyDays: "30 Días",
@@ -1761,9 +1411,9 @@
       };
     }
     let activeBiaMetrics = new Set(['weight']);
-    let activeMacroSilhouette = new Set(['ffm', 'fm']);
-    let activeMusclesSilhouette = new Set(['smm', 'bcm', 'tbw']);
-    let activeFullSilhouette = new Set(['ffm', 'fm', 'bcm', 'smm', 'asmm', 'tbw', 'ecw', 'icw']);
+    let activeMacroSilhouette = new Set(['ffm']);
+    let activeMusclesSilhouette = new Set(['smm']);
+    let activeFullSilhouette = new Set(['ffm']);
 
     function getActiveSilhouetteSet() {
       if (activeSilhouetteMode === 'macro') return activeMacroSilhouette;
@@ -3376,16 +3026,23 @@
 
     function setSilhouetteMode(mode) {
       activeSilhouetteMode = mode;
+      // Default initial active item per mode if empty
+      let activeSet = getActiveSilhouetteSet();
+      if (activeSet.size === 0) {
+        if (mode === 'macro') activeMacroSilhouette.add('ffm');
+        if (mode === 'muscles') activeMusclesSilhouette.add('smm');
+        if (mode === 'full') activeFullSilhouette.add('ffm');
+      }
       renderStats();
     }
 
     function toggleSilhouetteMetric(metricKey) {
       let activeSet = getActiveSilhouetteSet();
+      // Single selection toggle (exclusive activation or empty if already active)
       if (activeSet.has(metricKey)) {
-        if (activeSet.size > 1) {
-          activeSet.delete(metricKey);
-        }
+        activeSet.clear();
       } else {
+        activeSet.clear();
         activeSet.add(metricKey);
       }
       renderStats();
@@ -3433,7 +3090,6 @@
       const totalWeight = Number(exam.weight) || 1;
       const biaConfig = getBiaMetricsConfig();
       const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
-      const categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
       let itemsToDisplay = [];
       if (activeSilhouetteMode === 'macro') {
@@ -3460,22 +3116,16 @@
       const activeSet = getActiveSilhouetteSet();
       const activeItems = itemsToDisplay.filter(it => activeSet.has(it.key));
 
-      // Calculate relative percentages among selected items for proportional silhouette filling
-      const activeSumVal = activeItems.reduce((s, it) => s + it.val, 0);
-
       const figTop = 10;
       const figHeight = 220;
-      let currentY = figTop + figHeight;
       let fillRectsHtml = '';
 
-      if (activeSumVal > 0) {
-        activeItems.forEach(item => {
-          let proportion = item.val / activeSumVal;
-          let bandH = proportion * figHeight;
-          currentY -= bandH;
-          let bodyPct = totalWeight > 0 ? ((item.val / totalWeight) * 100).toFixed(1) : 0;
-          fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${item.color}" opacity="0.9"><title>${item.label}: ${bodyPct}%</title></rect>`;
-        });
+      if (activeItems.length > 0) {
+        let item = activeItems[0];
+        let bodyPct = totalWeight > 0 ? ((item.val / totalWeight) * 100).toFixed(1) : 0;
+        let bandH = figHeight;
+        let currentY = figTop;
+        fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${item.color}" opacity="0.9"><title>${item.label}: ${bodyPct}%</title></rect>`;
       }
 
       const isFemale = bodygramProfile.gender === 'F';
@@ -3510,9 +3160,9 @@
         </div>
 
         <div class="silhouette-views-switch">
-          <button class="silhouette-view-btn ${activeSilhouetteMode === 'macro' ? 'active' : ''}" onclick="setSilhouetteMode('macro')">Macro (2)</button>
-          <button class="silhouette-view-btn ${activeSilhouetteMode === 'muscles' ? 'active' : ''}" onclick="setSilhouetteMode('muscles')">Muscoli & Acqua</button>
-          <button class="silhouette-view-btn ${activeSilhouetteMode === 'full' ? 'active' : ''}" onclick="setSilhouetteMode('full')">Completo</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'macro' ? 'active' : ''}" onclick="setSilhouetteMode('macro')">${t('macroViewBtn')}</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'muscles' ? 'active' : ''}" onclick="setSilhouetteMode('muscles')">${t('musclesViewBtn')}</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'full' ? 'active' : ''}" onclick="setSilhouetteMode('full')">${t('fullViewBtn')}</button>
         </div>
 
         <div class="silhouette-wrapper">
