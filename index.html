@@ -292,7 +292,7 @@
       stroke-linejoin: round;
     }
 
-    .main-type-switch { display: flex; gap: 8px; margin-bottom: 12px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
+    .main-type-switch { display: flex; gap: 8px; margin-bottom: 14px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
     .main-type-btn { flex: 1; background: transparent; border: none; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s; }
     .main-type-btn.active { background: var(--card); color: var(--text); box-shadow: var(--shadow); }
 
@@ -314,10 +314,10 @@
     .stat-label { color: var(--muted); font-weight: 500; }
     .stat-value { font-weight: 700; color: var(--text); text-align: right; }
 
-    .stats-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .stats-title-group { display: flex; align-items: center; gap: 8px; }
-    .stats-section-title { font-size: 17px; font-weight: 700; color: var(--text); }
-    .stats-icon-svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .stats-section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .stats-title-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .stats-section-title { font-size: 17px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .stats-icon-svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 
     .chart-container { display: flex; align-items: flex-end; gap: 4px; height: 140px; padding-top: 20px; border-bottom: 1px solid var(--border); margin-bottom: 14px; overflow-x: auto; }
     .chart-col { flex: 1; display: flex; flex-direction: column; align-items: center; height: 100%; justify-content: flex-end; min-width: 16px; }
@@ -333,31 +333,144 @@
     .macro-horiz-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
     .macro-day-vals { width: 90px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
 
-    /* Bodygram SVG Chart & Toggles */
-    .bia-svg-chart { width: 100%; height: 160px; overflow: visible; margin: 10px 0; }
-    .bia-category-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 4px 2px; }
-    .bia-toggles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
-    .bia-toggle-chip {
+    /* Body Silhouette Composition Card */
+    .exam-selector-select {
       background: var(--macro-bg);
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 8px 10px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text);
+      outline: none;
       cursor: pointer;
+    }
+    .silhouette-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 8px;
+    }
+    .silhouette-svg-box {
+      width: 126px;
+      height: 268px;
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      flex-shrink: 0;
+    }
+    .silhouette-legend-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .comp-cat-header {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .comp-item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--macro-bg);
+      border-radius: 9px;
+      padding: 6px 8px;
+      font-size: 11px;
+      gap: 6px;
+    }
+    .comp-item-left {
       display: flex;
       align-items: center;
       gap: 6px;
-      transition: all 0.15s;
       min-width: 0;
-      word-break: break-word;
-      white-space: normal;
-      line-height: 1.25;
     }
-    .bia-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; flex-shrink: 0; }
+    .comp-swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .comp-label {
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .comp-val {
+      font-weight: 800;
+      color: var(--text);
+      flex-shrink: 0;
+      font-size: 11px;
+    }
 
-    /* Spotify Queue Reorder List Styles */
+    /* Bodygram SVG Chart & Clean Metric Pills */
+    .bia-svg-chart { width: 100%; height: 185px; overflow: visible; margin: 10px 0 8px; }
+    .bia-category-block {
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 10px 8px;
+      margin-bottom: 10px;
+    }
+    .bia-category-title {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin: 0 0 8px 2px;
+    }
+    .bia-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bia-metric-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      line-height: 1.2;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    .bia-metric-pill:active {
+      transform: scale(0.96);
+    }
+    .bia-metric-pill.active {
+      font-weight: 700;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+    .bia-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      transition: transform 0.16s ease;
+    }
+    .bia-metric-pill.active .bia-pill-dot {
+      transform: scale(1.2);
+    }
+
+    /* Reorder List Styles */
     .reorder-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 20px; }
     .reorder-item {
       display: flex;
@@ -521,7 +634,7 @@
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         </button>
         <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
-          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
     </div>
@@ -639,7 +752,13 @@
       </div>
     </div>
 
-    <div class="container" style="padding-top: 10px;" id="stats-dynamic-container"></div>
+    <div class="container">
+      <div class="main-type-switch">
+        <button class="main-type-btn active" id="s-tab-nutrition" onclick="setStatsTab('nutrition')" data-i18n="nutritionTab">Nutrition</button>
+        <button class="main-type-btn" id="s-tab-body" onclick="setStatsTab('body')" data-i18n="bodyTab">Body</button>
+      </div>
+      <div id="stats-dynamic-container"></div>
+    </div>
   </div>
 
   <!-- BOTTOM NAVIGATION -->
@@ -1038,6 +1157,9 @@
         groupByMealTab: "Group by Meal",
         searchPlaceholder: "Search...",
         statsTitle: "Statistics",
+        nutritionTab: "Nutrition",
+        bodyTab: "Body",
+        bodyCompositionTitle: "Body Composition",
         calorieTrend: "Calorie Trend",
         sevenDays: "7 Days",
         thirtyDays: "30 Days",
@@ -1143,7 +1265,7 @@
         tut5Title: "5. Barcode Scanner",
         tut5Desc: "Use the built-in barcode scanner to instantly look up food products via Open Food Facts or match items already stored in your pantry.",
         tut6Title: "6. Statistics & Trends",
-        tut6Desc: "Track your 7-day or 30-day calorie averages, variance percentages, macro distribution charts, and repository totals. Easily export or import your JSON backup files.",
+        tut6Desc: "Switch between Nutrition and Body stats. Track your 7-day or 30-day calorie averages, macro distribution charts, and your interactive body composition silhouette.",
         tut7Title: "7. Bodygram (BIA)",
         tut7Desc: "Set up your personal profile and track bioimpedance metrics over time (Phase Angle, TBW, ECW, ICW, Lean Mass, Fat Mass, BMR, TEE, etc.) with custom interactive trend charts and examination history.",
         tut8Title: "8. Settings & Languages",
@@ -1213,6 +1335,9 @@
         groupByMealTab: "Raggruppa per pasto",
         searchPlaceholder: "Cerca...",
         statsTitle: "Statistiche",
+        nutritionTab: "Nutrition",
+        bodyTab: "Body",
+        bodyCompositionTitle: "Composizione Corporea",
         calorieTrend: "Andamento calorie",
         sevenDays: "7 Giorni",
         thirtyDays: "30 Giorni",
@@ -1318,7 +1443,7 @@
         tut5Title: "5. Scanner Codice a Barre",
         tut5Desc: "Usa la fotocamera per scansionare i codici a barre e cercare i prodotti tramite Open Food Facts o abbinarli agli elementi salvati nella tua dispensa.",
         tut6Title: "6. Statistiche e Andamento",
-        tut6Desc: "Monitora le medie a 7 o 30 giorni delle calorie, la percentuale di variazione, i grafici dei macro e lo stato del repository. Puoi anche esportare o importare i backup JSON.",
+        tut6Desc: "Scegli tra le schede Nutrition e Body. Monitora le medie caloriche, i macro e visualizza la composizione corporea sulla sagoma umana.",
         tut7Title: "7. Bodygram (BIA)",
         tut7Desc: "Configura il tuo profilo personale e traccia i parametri bioimpedenziometrici clinici nel tempo (Angolo di fase, Massa Magra, Acqua Corporea Totale, ecc.) tramite grafici interattivi e storico degli esami.",
         tut8Title: "8. Impostazioni e Lingue",
@@ -1388,6 +1513,9 @@
         groupByMealTab: "Agrupar por comida",
         searchPlaceholder: "Buscar...",
         statsTitle: "Estadísticas",
+        nutritionTab: "Nutrition",
+        bodyTab: "Body",
+        bodyCompositionTitle: "Composición Corporal",
         calorieTrend: "Tendencia de calorías",
         sevenDays: "7 Días",
         thirtyDays: "30 Días",
@@ -1419,7 +1547,7 @@
         close: "Cerrar",
         pantryStatsTitle: "Resumen de Despensa y Recetas",
         totalIngredients: "Ingredientes Totales",
-        totalRecipes: "Recetas Totales",
+        totalRecipes: "Recetas Total",
         avgIngredientKcal: "Kcal Promedio por 100g",
         quickAddTitle: "Añadir Rápido",
         foodMealName: "Nombre del alimento / comida",
@@ -1493,7 +1621,7 @@
         tut5Title: "5. Escáner de Código de Barras",
         tut5Desc: "Usa el escáner incorporado para buscar productos instantáneamente a través de Open Food Facts o relacionarlos con tu despensa.",
         tut6Title: "6. Estadísticas y Tendencias",
-        tut6Desc: "Controla tus promedios de calorías de 7 o 30 días, porcentajes de variación, gráficos de macros y totales. Exporta o importa tus copias de seguridad en JSON.",
+        tut6Desc: "Alterna entre Nutrition y Body. Controla tus promedios de calorías, gráficos de macros y la composición corporal en la silueta humana.",
         tut7Title: "7. Bodygram (BIA)",
         tut7Desc: "Configura tu perfil personal y registra métricas de bioimpedancia clínica a lo largo del tiempo (Ángulo de fase, Masa Magra, Agua Corporal Total, etc.) con gráficos de tendencias interactivos.",
         tut8Title: "8. Ajustes e Idiomas",
@@ -1567,7 +1695,11 @@
     if (!settings.lang) settings.lang = 'en';
 
     let draftSettings = JSON.parse(JSON.stringify(settings));
-    let statsSectionOrder = JSON.parse(localStorage.getItem('dp_stats_order')) || ['calories', 'macros', 'bodygram'];
+    
+    let nutritionSectionOrder = JSON.parse(localStorage.getItem('dp_nutrition_order')) || ['calories', 'macros'];
+    let bodySectionOrder = JSON.parse(localStorage.getItem('dp_body_order')) || ['silhouette', 'bodygram'];
+    let mainStatsTab = 'nutrition';
+    let selectedSilhouetteExamId = null;
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
@@ -1606,6 +1738,13 @@
       const parts = isoDateStr.split('-');
       if (parts.length !== 3) return isoDateStr;
       return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    function formatShortDateDisplay(isoDateStr) {
+      if (!isoDateStr) return '';
+      const parts = isoDateStr.split('-');
+      if (parts.length !== 3) return isoDateStr;
+      return `${parts[2]}/${parts[1]}`;
     }
 
     function applyTranslations() {
@@ -1686,7 +1825,8 @@
       localStorage.setItem('dp_recipes', JSON.stringify(recipes));
       localStorage.setItem('dp_diary', JSON.stringify(diary));
       localStorage.setItem('dp_settings', JSON.stringify(settings));
-      localStorage.setItem('dp_stats_order', JSON.stringify(statsSectionOrder));
+      localStorage.setItem('dp_nutrition_order', JSON.stringify(nutritionSectionOrder));
+      localStorage.setItem('dp_body_order', JSON.stringify(bodySectionOrder));
       if (bodygramProfile) localStorage.setItem('dp_bg_profile', JSON.stringify(bodygramProfile));
       localStorage.setItem('dp_bg_exams', JSON.stringify(bodygramExams));
     }
@@ -1814,7 +1954,6 @@
               sublistHtml = `<div class="food-sublist">${subItemsRows}</div>`;
             }
 
-            // Ricetta o Ingrediente: Titolo + "·" + Peso (esattamente come richiesto, senza portion, senza parentesi)
             let weightVal = item.grams || 0;
             let displayLabel = `${weightVal}g`;
             if (item.quantityLabel && item.quantityLabel.includes('Quick Add')) {
@@ -2924,6 +3063,13 @@
       }
     }
 
+    function setStatsTab(tab) {
+      mainStatsTab = tab;
+      document.getElementById('s-tab-nutrition').className = 'main-type-btn' + (tab === 'nutrition' ? ' active' : '');
+      document.getElementById('s-tab-body').className = 'main-type-btn' + (tab === 'body' ? ' active' : '');
+      renderStats();
+    }
+
     function setChartRange(range) {
       currentChartRange = range;
       renderStats();
@@ -2936,10 +3082,13 @@
       const sectionNames = {
         calories: t('calorieTrend'),
         macros: t('macronutrientsTrend'),
+        silhouette: t('bodyCompositionTitle'),
         bodygram: t('bodygramTitle')
       };
 
-      statsSectionOrder.forEach((secKey, idx) => {
+      const activeOrderList = mainStatsTab === 'nutrition' ? nutritionSectionOrder : bodySectionOrder;
+
+      activeOrderList.forEach((secKey, idx) => {
         const div = document.createElement('div');
         div.className = 'reorder-item';
         div.setAttribute('data-sec', secKey);
@@ -2961,11 +3110,12 @@
     }
 
     function moveStatsSection(index, direction) {
+      const activeOrderList = mainStatsTab === 'nutrition' ? nutritionSectionOrder : bodySectionOrder;
       const newIndex = index + direction;
-      if (newIndex < 0 || newIndex >= statsSectionOrder.length) return;
-      let temp = statsSectionOrder[index];
-      statsSectionOrder[index] = statsSectionOrder[newIndex];
-      statsSectionOrder[newIndex] = temp;
+      if (newIndex < 0 || newIndex >= activeOrderList.length) return;
+      let temp = activeOrderList[index];
+      activeOrderList[index] = activeOrderList[newIndex];
+      activeOrderList[newIndex] = temp;
       openReorderStatsModal();
     }
 
@@ -3083,6 +3233,7 @@
         bodygramExams.unshift(examObj);
       }
       bodygramExams.sort((a, b) => new Date(b.date) - new Date(a.date));
+      selectedSilhouetteExamId = examObj.id;
 
       persist();
       closeModals();
@@ -3094,6 +3245,7 @@
       if (!editId) return;
       if (confirm(t('deleteExam') + '?')) {
         bodygramExams = bodygramExams.filter(e => e.id !== editId);
+        if (selectedSilhouetteExamId === editId) selectedSilhouetteExamId = null;
         persist();
         closeModals();
         renderStats();
@@ -3146,6 +3298,7 @@
       if (!viewingDetailExamId) return;
       if (confirm(t('deleteExam') + '?')) {
         bodygramExams = bodygramExams.filter(e => e.id !== viewingDetailExamId);
+        if (selectedSilhouetteExamId === viewingDetailExamId) selectedSilhouetteExamId = null;
         persist();
         closeModals();
         renderStats();
@@ -3174,14 +3327,152 @@
       renderStats();
     }
 
+    function onSilhouetteExamChange(examId) {
+      selectedSilhouetteExamId = examId;
+      renderStats();
+    }
+
+    function renderBodySilhouetteCard(container) {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      if (!bodygramProfile || bodygramExams.length === 0) {
+        card.innerHTML = `
+          <div class="stats-section-header">
+            <div class="stats-title-group">
+              <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+              <span class="stats-section-title">${t('bodyCompositionTitle')}</span>
+            </div>
+          </div>
+          <div style="text-align: center; padding: 12px 0 6px;">
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">${!bodygramProfile ? 'Set up your profile to view your body composition.' : t('noBiaExams')}</div>
+            <button class="btn-primary" onclick="${!bodygramProfile ? 'openBodygramSetupModal()' : 'openBodygramModal()'}" style="margin-bottom:0;">
+              ${!bodygramProfile ? t('setupBodygram') : t('addBiaExamBtn')}
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+        return;
+      }
+
+      // Sorted exams newest first
+      const sortedExams = [...bodygramExams].sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (!selectedSilhouetteExamId || !sortedExams.find(e => e.id === selectedSilhouetteExamId)) {
+        selectedSilhouetteExamId = sortedExams[0].id;
+      }
+      const exam = sortedExams.find(e => e.id === selectedSilhouetteExamId) || sortedExams[0];
+
+      const optionsHtml = sortedExams.map(ex => {
+        const sel = ex.id === exam.id ? 'selected' : '';
+        return `<option value="${ex.id}" ${sel}>${formatDateDisplay(ex.date)}</option>`;
+      }).join('');
+
+      const totalWeight = Number(exam.weight) || 1;
+      const biaConfig = getBiaMetricsConfig();
+      const metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
+      const categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
+
+      // Kilograms metrics with percentage of total body mass
+      const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
+      const liquidKeys = ['ecw', 'icw'];
+
+      const kgItems = kgKeys.map(k => {
+        const val = Number(exam[k]) || 0;
+        const pct = totalWeight > 0 ? Math.max(0, (val / totalWeight) * 100) : 0;
+        return { key: k, label: metricsMap[k] || k, val, pct, color: biaConfig[k].color };
+      }).filter(item => item.val > 0);
+
+      const liquidItems = liquidKeys.map(k => {
+        const val = Number(exam[k]) || 0;
+        const pct = totalWeight > 0 ? Math.max(0, (val / totalWeight) * 100) : 0;
+        return { key: k, label: metricsMap[k] || k, val, pct, color: biaConfig[k].color };
+      }).filter(item => item.val > 0);
+
+      const allFillSegments = [...kgItems, ...liquidItems];
+      const totalSliceUnits = allFillSegments.reduce((s, item) => s + item.pct, 0) || 100;
+
+      // Build horizontal stacked fill bands from bottom (y=230) to top (y=10) inside SVG viewBox 0 0 100 240
+      const figTop = 10;
+      const figHeight = 220;
+      let currentY = figTop + figHeight;
+      let fillRectsHtml = '';
+
+      allFillSegments.forEach(seg => {
+        const bandH = (seg.pct / totalSliceUnits) * figHeight;
+        currentY -= bandH;
+        fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${seg.color}" opacity="0.88"><title>${seg.label}: ${seg.pct.toFixed(1)}%</title></rect>`;
+      });
+
+      const isFemale = bodygramProfile.gender === 'F';
+      // Geometric Polyline Anatomical Silhouettes
+      const malePolygonPoints = "50,10 57,13 60,21 58,31 54,36 55,42 74,48 83,68 85,112 79,115 74,74 68,62 65,108 67,162 65,222 56,222 52,144 48,144 44,222 35,222 33,162 35,108 32,62 26,74 21,115 15,112 17,68 26,48 45,42 46,36 42,31 40,21 43,13";
+      const femalePolygonPoints = "50,10 56,13 59,21 57,30 53,35 54,41 69,47 77,67 80,109 75,111 70,72 64,61 60,92 67,118 63,168 60,222 52,222 50,144 48,144 40,222 37,168 33,118 40,92 36,61 30,72 25,111 20,109 23,67 31,47 46,41 47,35 43,30 41,21 44,13";
+      const polyPoints = isFemale ? femalePolygonPoints : malePolygonPoints;
+
+      const renderLegendGroup = (title, items) => {
+        if (items.length === 0) return '';
+        const rows = items.map(it => `
+          <div class="comp-item-row">
+            <div class="comp-item-left">
+              <span class="comp-swatch" style="background:${it.color};"></span>
+              <span class="comp-label">${it.label}</span>
+            </div>
+            <span class="comp-val">${it.pct.toFixed(1)}%</span>
+          </div>
+        `).join('');
+        return `<div class="comp-cat-header">${title}</div>${rows}`;
+      };
+
+      const legendHtml = `
+        ${renderLegendGroup(categoriesMap.kilograms, kgItems)}
+        ${renderLegendGroup(categoriesMap.liters, liquidItems)}
+      `;
+
+      card.innerHTML = `
+        <div class="stats-section-header">
+          <div class="stats-title-group">
+            <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+            <span class="stats-section-title">${t('bodyCompositionTitle')}</span>
+          </div>
+          <select class="exam-selector-select" onchange="onSilhouetteExamChange(this.value)">
+            ${optionsHtml}
+          </select>
+        </div>
+
+        <div class="silhouette-wrapper">
+          <div class="silhouette-svg-box">
+            <svg viewBox="0 0 100 235" width="100%" height="100%">
+              <defs>
+                <clipPath id="body-poly-clip">
+                  <polygon points="${polyPoints}" />
+                </clipPath>
+              </defs>
+              <polygon points="${polyPoints}" fill="var(--card)" />
+              <g clip-path="url(#body-poly-clip)">
+                ${fillRectsHtml}
+              </g>
+              <polygon points="${polyPoints}" fill="none" stroke="var(--text)" stroke-width="2" stroke-linejoin="round" opacity="0.75" />
+            </svg>
+          </div>
+          <div class="silhouette-legend-col">
+            ${legendHtml || `<div style="font-size:12px; color:var(--muted);">Add weight & body metrics to visualize breakdown.</div>`}
+          </div>
+        </div>
+      `;
+
+      container.appendChild(card);
+    }
+
     function renderBodygramSvgChart() {
       if (bodygramExams.length === 0 || activeBiaMetrics.size === 0) return '';
       let sorted = [...bodygramExams].sort((a, b) => new Date(a.date) - new Date(b.date));
       
       let width = 420;
-      let height = 160;
-      let padding = 25;
-      let rightPadding = 45;
+      let height = 180;
+      let leftPadding = 24;
+      let topPadding = 18;
+      let bottomPadding = 32;
+      let rightPadding = 44;
 
       let minDate = new Date(sorted[0].date).getTime();
       let maxDate = new Date(sorted[sorted.length - 1].date).getTime();
@@ -3223,21 +3514,33 @@
 
       let svgLines = '';
       let labelsHtml = '';
+      let xAxisLabelsHtml = '';
 
-      let numTicks = 6;
+      let numTicks = 5;
       let tickStep = maxVal / numTicks;
+      const plotHeight = height - topPadding - bottomPadding;
+      const plotWidth = width - leftPadding - rightPadding;
 
       for (let i = 0; i <= numTicks; i++) {
         let valAtTick = Math.round((i * tickStep) * 10) / 10;
-        let yPos = height - padding - ((i / numTicks) * (height - (padding * 2)));
-        labelsHtml += `<text x="${width - rightPadding + 8}" y="${yPos + 3}" fill="var(--muted)" font-size="9" font-weight="600">${valAtTick}</text>`;
-        svgLines += `<line x1="${padding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>`;
+        let yPos = height - bottomPadding - ((i / numTicks) * plotHeight);
+        labelsHtml += `<text x="${width - rightPadding + 8}" y="${yPos + 3}" fill="var(--muted)" font-size="10" font-weight="600">${valAtTick}</text>`;
+        svgLines += `<line x1="${leftPadding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.6" stroke-dasharray="3,3" opacity="0.45"/>`;
       }
 
-      sorted.forEach(e => {
+      const maxXLabels = 5;
+      const labelStride = Math.max(1, Math.ceil(sorted.length / maxXLabels));
+
+      sorted.forEach((e, idx) => {
         let tVal = new Date(e.date).getTime();
-        let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
-        svgLines += `<line x1="${x}" y1="${padding}" x2="${x}" y2="${height - padding}" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.55"/>`;
+        let x = sorted.length === 1
+          ? leftPadding + plotWidth / 2
+          : leftPadding + ((tVal - minDate) / dateRange) * plotWidth;
+        svgLines += `<line x1="${x}" y1="${topPadding}" x2="${x}" y2="${height - bottomPadding}" stroke="var(--border)" stroke-width="0.8" stroke-dasharray="4,4" opacity="0.5"/>`;
+
+        if (idx % labelStride === 0 || idx === sorted.length - 1) {
+          xAxisLabelsHtml += `<text x="${x}" y="${height - 10}" text-anchor="middle" fill="var(--muted)" font-size="10" font-weight="600">${formatShortDateDisplay(e.date)}</text>`;
+        }
       });
 
       activeBiaMetrics.forEach(metricKey => {
@@ -3253,9 +3556,11 @@
 
         let points = sorted.map((e, idx) => {
           let tVal = new Date(e.date).getTime();
-          let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
+          let x = sorted.length === 1
+            ? leftPadding + plotWidth / 2
+            : leftPadding + ((tVal - minDate) / dateRange) * plotWidth;
           let v = values[idx];
-          let y = height - padding - ((v / maxVal) * (height - (padding * 2)));
+          let y = height - bottomPadding - ((v / maxVal) * plotHeight);
           return { x, y, val: v, date: formatDateDisplay(e.date) };
         });
 
@@ -3273,11 +3578,12 @@
 
       return `
         <svg class="bia-svg-chart" viewBox="0 0 ${width} ${height}" preserveAspectRatio="none">
-          <line x1="${padding}" y1="${height - padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
-          <line x1="${padding}" y1="${padding}" x2="${padding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
-          <line x1="${width - rightPadding}" y1="${padding}" x2="${width - rightPadding}" y2="${height - padding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${leftPadding}" y1="${height - bottomPadding}" x2="${width - rightPadding}" y2="${height - bottomPadding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${leftPadding}" y1="${topPadding}" x2="${leftPadding}" y2="${height - bottomPadding}" stroke="var(--border)" stroke-width="1" />
+          <line x1="${width - rightPadding}" y1="${topPadding}" x2="${width - rightPadding}" y2="${height - bottomPadding}" stroke="var(--border)" stroke-width="1" />
           ${svgLines}
           ${labelsHtml}
+          ${xAxisLabelsHtml}
         </svg>
       `;
     }
@@ -3321,119 +3627,126 @@
       if (!dynamicContainer) return;
       dynamicContainer.innerHTML = '';
 
-      statsSectionOrder.forEach(secKey => {
-        if (secKey === 'calories') {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = `
-            <div class="stats-section-header">
-              <div class="stats-title-group">
-                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
-                <span class="stats-section-title" data-i18n="calorieTrend">Calorie Trend</span>
+      if (mainStatsTab === 'nutrition') {
+        nutritionSectionOrder.forEach(secKey => {
+          if (secKey === 'calories') {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="stats-section-header">
+                <div class="stats-title-group">
+                  <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.5 4 6.5 2 2 3 3.5 3 6a5.5 5.5 0 0 1-11 0z"/></svg>
+                  <span class="stats-section-title" data-i18n="calorieTrend">${t('calorieTrend')}</span>
+                </div>
+                <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
+                  <button class="main-type-btn ${currentChartRange === 'week' ? 'active' : ''}" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;">${t('sevenDays')}</button>
+                  <button class="main-type-btn ${currentChartRange === 'month' ? 'active' : ''}" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;">${t('thirtyDays')}</button>
+                </div>
               </div>
-              <div class="main-type-switch" style="margin-bottom:0; width: 140px;">
-                <button class="main-type-btn ${currentChartRange === 'week' ? 'active' : ''}" onclick="setChartRange('week')" style="padding: 6px; font-size: 11px;" data-i18n="sevenDays">7 Days</button>
-                <button class="main-type-btn ${currentChartRange === 'month' ? 'active' : ''}" onclick="setChartRange('month')" style="padding: 6px; font-size: 11px;" data-i18n="thirtyDays">30 Days</button>
+              
+              <div class="chart-container" id="calorie-chart-bars"></div>
+
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
+                <span class="stat-label">${t('averagePeriod')}</span>
+                <span class="stat-value" id="stat-avg-kcal">${avgKcal} kcal</span>
               </div>
-            </div>
-            
-            <div class="chart-container" id="calorie-chart-bars"></div>
-
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 12px; font-size: 14px;">
-              <span class="stat-label" data-i18n="averagePeriod">Average Period</span>
-              <span class="stat-value" id="stat-avg-kcal">${avgKcal} kcal</span>
-            </div>
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
-              <span class="stat-label" data-i18n="variance">Variance</span>
-              <span class="stat-value" id="stat-kcal-diff">0%</span>
-            </div>
-          `;
-          dynamicContainer.appendChild(card);
-
-          const chartContainer = card.querySelector('#calorie-chart-bars');
-          rawDays.forEach(item => {
-            let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
-            const col = document.createElement('div');
-            col.className = 'chart-col';
-            col.innerHTML = `
-              <div style="font-size: 8px; color: var(--muted); margin-bottom: 2px;">${item.kcal > 0 ? Math.round(item.kcal) : ''}</div>
-              <div class="chart-bar ${item.isToday ? 'today' : ''}" style="height: ${heightPercent}%;"></div>
-              <div class="chart-label">${currentChartRange === 'month' ? '' : item.label}</div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 6px; font-size: 14px;">
+                <span class="stat-label">${t('variance')}</span>
+                <span class="stat-value" id="stat-kcal-diff">0%</span>
+              </div>
             `;
-            chartContainer.appendChild(col);
-          });
+            dynamicContainer.appendChild(card);
 
-          let diffPercent = avgKcal > 0 ? Math.round(((todayKcal - avgKcal) / avgKcal) * 100) : 0;
-          let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
-          const diffEl = card.querySelector('#stat-kcal-diff');
-          diffEl.innerText = diffString;
-          diffEl.style.color = 'var(--green)';
+            const chartContainer = card.querySelector('#calorie-chart-bars');
+            rawDays.forEach(item => {
+              let heightPercent = item.kcal > 0 ? Math.max(8, Math.round((item.kcal / maxKcal) * 100)) : 4;
+              const col = document.createElement('div');
+              col.className = 'chart-col';
+              col.innerHTML = `
+                <div style="font-size: 8px; color: var(--muted); margin-bottom: 2px;">${item.kcal > 0 ? Math.round(item.kcal) : ''}</div>
+                <div class="chart-bar ${item.isToday ? 'today' : ''}" style="height: ${heightPercent}%;"></div>
+                <div class="chart-label">${currentChartRange === 'month' ? '' : item.label}</div>
+              `;
+              chartContainer.appendChild(col);
+            });
 
-        } else if (secKey === 'macros') {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = `
-            <div class="stats-section-header">
-              <div class="stats-title-group">
-                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                <span class="stats-section-title" data-i18n="macronutrientsTrend">Macronutrients Trend</span>
+            let diffPercent = avgKcal > 0 ? Math.round(((todayKcal - avgKcal) / avgKcal) * 100) : 0;
+            let diffString = (diffPercent >= 0 ? '+' : '') + diffPercent + '%';
+            const diffEl = card.querySelector('#stat-kcal-diff');
+            diffEl.innerText = diffString;
+            diffEl.style.color = 'var(--green)';
+
+          } else if (secKey === 'macros') {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="stats-section-header">
+                <div class="stats-title-group">
+                  <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                  <span class="stats-section-title">${t('macronutrientsTrend')}</span>
+                </div>
               </div>
-            </div>
-            
-            <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
+              
+              <div id="macros-weekly-container" style="margin-bottom: 14px;"></div>
 
-            <div style="border-top: 1px solid var(--border); padding-top: 12px;">
-              <div class="stat-row"><span class="stat-label" data-i18n="avgProtein">Average Protein</span><span class="stat-value">${avgP}g</span></div>
-              <div class="stat-row"><span class="stat-label" data-i18n="avgCarbs">Average Carbs</span><span class="stat-value">${avgC}g</span></div>
-              <div class="stat-row"><span class="stat-label" data-i18n="avgFat">Average Fat</span><span class="stat-value">${avgF}g</span></div>
-            </div>
-          `;
-          dynamicContainer.appendChild(card);
-
-          const macroWeeklyContainer = card.querySelector('#macros-weekly-container');
-          let maxMacroVal = 50;
-          rawDays.slice(-7).forEach(d => {
-            if (d.prot > maxMacroVal) maxMacroVal = d.prot;
-            if (d.carb > maxMacroVal) maxMacroVal = d.carb;
-            if (d.fat > maxMacroVal) maxMacroVal = d.fat;
-          });
-
-          rawDays.slice(-7).forEach(day => {
-            let pPct = Math.min(100, Math.round((day.prot / maxMacroVal) * 100));
-            let cPct = Math.min(100, Math.round((day.carb / maxMacroVal) * 100));
-            let fPct = Math.min(100, Math.round((day.fat / maxMacroVal) * 100));
-
-            const row = document.createElement('div');
-            row.className = 'macro-day-row';
-            row.innerHTML = `
-              <span class="macro-day-label">${day.label}</span>
-              <div class="macro-bars-stack">
-                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
-                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
-                <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
+              <div style="border-top: 1px solid var(--border); padding-top: 12px;">
+                <div class="stat-row"><span class="stat-label">${t('avgProtein')}</span><span class="stat-value">${avgP}g</span></div>
+                <div class="stat-row"><span class="stat-label">${t('avgCarbs')}</span><span class="stat-value">${avgC}g</span></div>
+                <div class="stat-row"><span class="stat-label">${t('avgFat')}</span><span class="stat-value">${avgF}g</span></div>
               </div>
-              <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
             `;
-            macroWeeklyContainer.appendChild(row);
-          });
+            dynamicContainer.appendChild(card);
 
-        } else if (secKey === 'bodygram') {
-          const card = document.createElement('div');
-          card.className = 'card';
-          card.innerHTML = `
-            <div class="stats-section-header">
-              <div class="stats-title-group">
-                <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
-                <span class="stats-section-title" data-i18n="bodygramTitle">Bodygram (BIA)</span>
+            const macroWeeklyContainer = card.querySelector('#macros-weekly-container');
+            let maxMacroVal = 50;
+            rawDays.slice(-7).forEach(d => {
+              if (d.prot > maxMacroVal) maxMacroVal = d.prot;
+              if (d.carb > maxMacroVal) maxMacroVal = d.carb;
+              if (d.fat > maxMacroVal) maxMacroVal = d.fat;
+            });
+
+            rawDays.slice(-7).forEach(day => {
+              let pPct = Math.min(100, Math.round((day.prot / maxMacroVal) * 100));
+              let cPct = Math.min(100, Math.round((day.carb / maxMacroVal) * 100));
+              let fPct = Math.min(100, Math.round((day.fat / maxMacroVal) * 100));
+
+              const row = document.createElement('div');
+              row.className = 'macro-day-row';
+              row.innerHTML = `
+                <span class="macro-day-label">${day.label}</span>
+                <div class="macro-bars-stack">
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
+                </div>
+                <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
+              `;
+              macroWeeklyContainer.appendChild(row);
+            });
+          }
+        });
+      } else {
+        bodySectionOrder.forEach(secKey => {
+          if (secKey === 'silhouette') {
+            renderBodySilhouetteCard(dynamicContainer);
+          } else if (secKey === 'bodygram') {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+              <div class="stats-section-header">
+                <div class="stats-title-group">
+                  <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
+                  <span class="stats-section-title">${t('bodygramTitle')}</span>
+                </div>
+                <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
               </div>
-              <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
-            </div>
-            <div id="bodygram-content-wrapper"></div>
-          `;
-          dynamicContainer.appendChild(card);
-          renderBodygramContentInsideCard(card.querySelector('#bodygram-content-wrapper'));
-        }
-      });
+              <div id="bodygram-content-wrapper"></div>
+            `;
+            dynamicContainer.appendChild(card);
+            renderBodygramContentInsideCard(card.querySelector('#bodygram-content-wrapper'));
+          }
+        });
+      }
     }
 
     function renderBodygramContentInsideCard(wrapper) {
@@ -3443,7 +3756,7 @@
         wrapper.innerHTML = `
           <div style="text-align: center; padding: 10px 0 6px;">
             <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Set up your profile to track bioimpedance metrics over time.</div>
-            <button class="btn-primary" onclick="openBodygramSetupModal()" data-i18n="setupBodygram">Setup bodygram</button>
+            <button class="btn-primary" onclick="openBodygramSetupModal()">${t('setupBodygram')}</button>
           </div>
         `;
         return;
@@ -3465,27 +3778,29 @@
       let categoriesHtml = '';
       Object.keys(catGroups).forEach(catKey => {
         let keys = catGroups[catKey];
-        let chipsHtml = '';
+        let pillsHtml = '';
         keys.forEach(key => {
           let isActive = activeBiaMetrics.has(key);
           let color = biaConfig[key].color;
           
-          let chipStyle = '';
+          let pillStyle = '';
           if (isActive) {
-            chipStyle = `background: ${color}22; color: ${color}; border-color: transparent;`;
+            pillStyle = `background: ${color}1A; color: ${color}; border-color: ${color};`;
           }
 
-          chipsHtml += `
-            <div class="bia-toggle-chip ${isActive ? 'active' : ''}" style="${chipStyle}" onclick="toggleBiaMetric('${key}')">
-              <div class="bia-dot" style="color: ${color};"></div>
+          pillsHtml += `
+            <button type="button" class="bia-metric-pill ${isActive ? 'active' : ''}" style="${pillStyle}" onclick="toggleBiaMetric('${key}')">
+              <span class="bia-pill-dot" style="background: ${color};"></span>
               <span>${metricsMap[key] || key}</span>
-            </div>
+            </button>
           `;
         });
 
         categoriesHtml += `
-          <div class="bia-category-title" style="color: var(--muted);">${categoriesMap[catKey] || catKey}</div>
-          <div class="bia-toggles-grid">${chipsHtml}</div>
+          <div class="bia-category-block">
+            <div class="bia-category-title">${categoriesMap[catKey] || catKey}</div>
+            <div class="bia-pills-wrap">${pillsHtml}</div>
+          </div>
         `;
       });
 
@@ -3513,15 +3828,15 @@
       wrapper.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted);">
           <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} yrs, ${bodygramProfile.height}cm)</span>
-          <span style="cursor: pointer; color: var(--green); font-weight: 600;" onclick="openBodygramSetupModal()" data-i18n="editProfile">Edit Profile</span>
+          <span style="cursor: pointer; color: var(--green); font-weight: 600;" onclick="openBodygramSetupModal()">${t('editProfile')}</span>
         </div>
 
         ${bodygramExams.length > 0 ? renderBodygramSvgChart() : ''}
-        ${categoriesHtml}
+        <div style="margin-top: 8px;">${categoriesHtml}</div>
 
         <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
-          <span style="font-size: 14px; font-weight: 700; color: var(--text);" data-i18n="biaHistory">Exam History</span>
-          <button class="btn-primary" onclick="openBodygramModal()" style="width: auto; padding: 8px 14px; font-size: 13px; margin-bottom: 0;" data-i18n="addBiaExamBtn">+ Add BIA Exam</button>
+          <span style="font-size: 14px; font-weight: 700; color: var(--text);">${t('biaHistory')}</span>
+          <button class="btn-primary" onclick="openBodygramModal()" style="width: auto; padding: 8px 14px; font-size: 13px; margin-bottom: 0;">${t('addBiaExamBtn')}</button>
         </div>
 
         <div style="margin-top: 10px; max-height: 220px; overflow-y: auto;">
@@ -3600,7 +3915,7 @@
         { titleKey: 'tut8Title', descKey: 'tut8Desc' }
       ];
 
-      topics.forEach((top, idx) => {
+      topics.forEach((top) => {
         const item = document.createElement('div');
         item.className = 'tutorial-item';
         item.innerHTML = `
@@ -3684,7 +3999,7 @@
     function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
     
     function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, statsSectionOrder, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, nutritionSectionOrder, bodySectionOrder, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
       a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
     }
@@ -3699,7 +4014,8 @@
           if (d.recipes) recipes = d.recipes;
           if (d.diary) diary = d.diary;
           if (d.settings) settings = d.settings;
-          if (d.statsSectionOrder) statsSectionOrder = d.statsSectionOrder;
+          if (d.nutritionSectionOrder) nutritionSectionOrder = d.nutritionSectionOrder;
+          if (d.bodySectionOrder) bodySectionOrder = d.bodySectionOrder;
           if (d.bodygramProfile) bodygramProfile = d.bodygramProfile;
           if (d.bodygramExams) bodygramExams = d.bodygramExams;
           applyTheme(); persist(); applyTranslations(); renderDiary(); alert(t('restored'));
