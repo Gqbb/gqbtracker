@@ -1566,15 +1566,12 @@
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
-    // Temporary draft state for settings modal before clicking Save
     let draftSettings = JSON.parse(JSON.stringify(settings));
-
     let statsSectionOrder = JSON.parse(localStorage.getItem('dp_stats_order')) || ['calories', 'macros', 'bodygram'];
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
     
-    // Dynamic BIA Metrics config: 'weight' color reflects current accent color dynamically
     function getBiaMetricsConfig() {
       const accent = settings.accentColor || '#147D44';
       return {
@@ -1817,14 +1814,18 @@
               sublistHtml = `<div class="food-sublist">${subItemsRows}</div>`;
             }
 
-            // Exclude the word "portion" entirely, display only the weight / quantity label
-            let qLabelDisplay = item.quantityLabel ? `${item.quantityLabel}` : '';
+            // Ricetta o Ingrediente: Titolo + "·" + Peso (esattamente come richiesto, senza portion, senza parentesi)
+            let weightVal = item.grams || 0;
+            let displayLabel = `${weightVal}g`;
+            if (item.quantityLabel && item.quantityLabel.includes('Quick Add')) {
+              displayLabel = item.quantityLabel;
+            }
 
             rowsHtml += `
               <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}">
                 ${iconHtml}
                 <div class="food-info">
-                  <div class="food-name">${item.name} ${qLabelDisplay}</div>
+                  <div class="food-name">${item.name} · ${displayLabel}</div>
                   <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
                 </div>
                 <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
@@ -2928,9 +2929,6 @@
       renderStats();
     }
 
-    // ==========================================
-    // STATS SECTIONS REORDERING
-    // ==========================================
     function openReorderStatsModal() {
       const container = document.getElementById('reorder-list-container');
       container.innerHTML = '';
@@ -2977,9 +2975,6 @@
       renderStats();
     }
 
-    // ==========================================
-    // BODYGRAM (BIA) LOGIC
-    // ==========================================
     function calculateAge(dobString) {
       if (!dobString) return 0;
       const dob = new Date(dobString);
@@ -3239,7 +3234,6 @@
         svgLines += `<line x1="${padding}" y1="${yPos}" x2="${width - rightPadding}" y2="${yPos}" stroke="var(--border)" stroke-width="0.5" stroke-dasharray="3,3" opacity="0.4"/>`;
       }
 
-      // Vertical dashed grid lines for each exam date
       sorted.forEach(e => {
         let tVal = new Date(e.date).getTime();
         let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
@@ -3476,7 +3470,6 @@
           let isActive = activeBiaMetrics.has(key);
           let color = biaConfig[key].color;
           
-          // Custom chip style: when active, background is a soft tint of its color and NO border outline as requested
           let chipStyle = '';
           if (isActive) {
             chipStyle = `background: ${color}22; color: ${color}; border-color: transparent;`;
@@ -3584,7 +3577,6 @@
     }
 
     function closeModalsSettings() {
-      // Closes settings modal without saving draft changes (discards modifications)
       closeModals();
     }
 
