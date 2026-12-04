@@ -335,7 +335,8 @@
 
     /* Bodygram SVG Chart & Toggles */
     .bia-svg-chart { width: 100%; height: 160px; overflow: visible; margin: 10px 0; }
-    .bia-toggles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+    .bia-category-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin: 10px 0 4px 2px; }
+    .bia-toggles-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-bottom: 6px; }
     .bia-toggle-chip {
       background: var(--macro-bg);
       border: 1px solid var(--border);
@@ -777,7 +778,7 @@
 
       <div class="row-2">
         <div class="input-group"><label>BMR (kcal) - Basal Met.</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label>TEE (kcal) - Tot. Energy</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label>TDEE (kcal) - Tot. Energy</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
 
       <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Save Exam</button>
@@ -1211,20 +1212,27 @@
         addBiaExamBtn: "+ Add BIA Exam",
         editProfile: "Edit Profile",
         biaHistory: "Exam History",
+        biaCategories: {
+          kilograms: "Chilogrammi",
+          liters: "Litri",
+          index: "Indice",
+          degrees: "Gradi",
+          calories: "Calorie"
+        },
         biaMetrics: {
-          weight: "Weight",
+          weight: "Peso",
           bmi: "BMI",
-          pa: "Phase Angle",
-          tbw: "Total Water",
-          ecw: "Extra Water",
-          icw: "Intra Water",
-          ffm: "Lean Mass",
-          fm: "Fat Mass",
-          bcm: "Cell Mass",
-          smm: "Skelet. Muscle",
-          asmm: "Append. Muscle",
-          bmr: "Basal Met.",
-          tee: "Tot. Energy"
+          pa: "Angolo di Fase",
+          tbw: "Acqua Totale",
+          ecw: "Acqua Extracellulare",
+          icw: "Acqua Intracellulare",
+          ffm: "Massa Magra",
+          fm: "Massa Grassa",
+          bcm: "Massa Cellulare",
+          smm: "Massa Muscoloscheletrica",
+          asmm: "Massa Appendicolare",
+          bmr: "Metabolismo Basale",
+          tee: "TDEE (Dispendio Totale)"
         }
       },
       it: {
@@ -1374,20 +1382,27 @@
         addBiaExamBtn: "+ Aggiungi Esame BIA",
         editProfile: "Modifica Profilo",
         biaHistory: "Storico Esami",
+        biaCategories: {
+          kilograms: "Chilogrammi",
+          liters: "Litri",
+          index: "Indice",
+          degrees: "Gradi",
+          calories: "Calorie"
+        },
         biaMetrics: {
           weight: "Peso",
           bmi: "BMI",
           pa: "Angolo di Fase",
           tbw: "Acqua Totale",
-          ecw: "Acqua Extracell.",
-          icw: "Acqua Intracell.",
+          ecw: "Acqua Extracellulare",
+          icw: "Acqua Intracellulare",
           ffm: "Massa Magra",
           fm: "Massa Grassa",
           bcm: "Massa Cellulare",
           smm: "Massa Muscoloscheletrica",
-          asmm: "Massa Musc. Appendicolare",
+          asmm: "Massa Appendicolare",
           bmr: "Metabolismo Basale",
-          tee: "Dispendio Totale"
+          tee: "TDEE (Dispendio Totale)"
         }
       },
       es: {
@@ -1537,20 +1552,27 @@
         addBiaExamBtn: "+ Añadir Examen BIA",
         editProfile: "Editar Perfil",
         biaHistory: "Historial de Exámenes",
+        biaCategories: {
+          kilograms: "Kilogramos",
+          liters: "Litros",
+          index: "Índice",
+          degrees: "Grados",
+          calories: "Calorías"
+        },
         biaMetrics: {
           weight: "Peso",
           bmi: "BMI",
           pa: "Ángulo de Fase",
           tbw: "Agua Total",
-          ecw: "Agua Extracel.",
-          icw: "Agua Intracell.",
+          ecw: "Agua Extracelular",
+          icw: "Agua Intracelular",
           ffm: "Masa Magra",
           fm: "Masa Grasa",
           bcm: "Masa Celular",
           smm: "Masa Musculoesquelética",
-          asmm: "Masa Musc. Apendicular",
+          asmm: "Masa Apendicular",
           bmr: "Metabolismo Basal",
-          tee: "Gasto Energético Total"
+          tee: "TDEE (Gasto Energético Total)"
         }
       }
     };
@@ -1581,19 +1603,19 @@
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
     
     const BIA_METRICS_CONFIG = {
-      weight: { color: '#147D44', unit: 'kg', unitCategory: 'kg', showPct: false },
-      bmi: { color: '#06B6D4', unit: '', unitCategory: 'bmi', showPct: false },
-      pa: { color: '#2563EB', unit: '°', unitCategory: 'deg', showPct: false },
-      tbw: { color: '#7C3AED', unit: 'L', unitCategory: 'L', showPct: true },
-      ecw: { color: '#DB2777', unit: 'L', unitCategory: 'L', showPct: true },
-      icw: { color: '#EA580C', unit: 'L', unitCategory: 'L', showPct: true },
-      ffm: { color: '#06B6D4', unit: 'kg', unitCategory: 'kg', showPct: true },
-      fm: { color: '#84CC16', unit: 'kg', unitCategory: 'kg', showPct: true },
-      bcm: { color: '#F59E0B', unit: 'kg', unitCategory: 'kg', showPct: true },
-      smm: { color: '#6366F1', unit: 'kg', unitCategory: 'kg', showPct: true },
-      asmm: { color: '#EC4899', unit: 'kg', unitCategory: 'kg', showPct: true },
-      bmr: { color: '#10B981', unit: 'kcal', unitCategory: 'kcal', showPct: false },
-      tee: { color: '#3B82F6', unit: 'kcal', unitCategory: 'kcal', showPct: false }
+      weight: { color: '#147D44', unitCategory: 'kilograms', showPct: false },
+      bmi: { color: '#06B6D4', unitCategory: 'index', showPct: false },
+      pa: { color: '#2563EB', unitCategory: 'degrees', showPct: false },
+      tbw: { color: '#7C3AED', unitCategory: 'liters', showPct: true },
+      ecw: { color: '#DB2777', unitCategory: 'liters', showPct: true },
+      icw: { color: '#EA580C', unitCategory: 'liters', showPct: true },
+      ffm: { color: '#06B6D4', unitCategory: 'kilograms', showPct: true },
+      fm: { color: '#84CC16', unitCategory: 'kilograms', showPct: true },
+      bcm: { color: '#F59E0B', unitCategory: 'kilograms', showPct: true },
+      smm: { color: '#6366F1', unitCategory: 'kilograms', showPct: true },
+      asmm: { color: '#EC4899', unitCategory: 'kilograms', showPct: true },
+      bmr: { color: '#10B981', unitCategory: 'calories', showPct: false },
+      tee: { color: '#3B82F6', unitCategory: 'calories', showPct: false }
     };
     let activeBiaMetrics = new Set(['weight']);
 
@@ -3056,11 +3078,12 @@
         let val = (key === 'bmi') ? bmiVal : exam[key];
         if (val !== undefined && val !== null && val !== 0) {
           let cfg = BIA_METRICS_CONFIG[key];
-          let formattedVal = `${val} ${cfg.unit}`.trim();
+          let unitSuffix = cfg.unitCategory === 'kilograms' ? 'kg' : (cfg.unitCategory === 'liters' ? 'L' : (cfg.unitCategory === 'calories' ? 'kcal' : (cfg.unitCategory === 'degrees' ? '°' : '')));
+          let formattedVal = `${val} ${unitSuffix}`.trim();
           
           if (cfg.showPct && totalWeight > 0) {
             let pct = ((Number(val) / totalWeight) * 100).toFixed(1);
-            formattedVal = `${val} ${cfg.unit} · <span style="color:var(--muted); font-weight:600;">${pct}%</span>`;
+            formattedVal = `${val} ${unitSuffix} · <span style="color:var(--muted); font-weight:600;">${pct}%</span>`;
           }
 
           html += `
@@ -3089,7 +3112,6 @@
     function toggleBiaMetric(metricKey) {
       const targetCategory = BIA_METRICS_CONFIG[metricKey]?.unitCategory;
       
-      // Mutual exclusion based on category
       let toRemove = [];
       activeBiaMetrics.forEach(existingKey => {
         if (BIA_METRICS_CONFIG[existingKey]?.unitCategory !== targetCategory) {
@@ -3123,7 +3145,9 @@
 
       let heightM = bodygramProfile && bodygramProfile.height ? bodygramProfile.height / 100 : 1.75;
 
-      // Find global min (always 0) and max for active metrics
+      let category = null;
+      activeBiaMetrics.forEach(k => { category = BIA_METRICS_CONFIG[k]?.unitCategory; });
+
       let allValues = [];
       activeBiaMetrics.forEach(metricKey => {
         sorted.forEach(e => {
@@ -3138,22 +3162,31 @@
         });
       });
 
-      let maxVal = allValues.length > 0 ? Math.max(...allValues) : 10;
-      if (maxVal === 0) maxVal = 10;
-      maxVal = maxVal * 1.15; // Give breathing room at top
+      let rawMax = allValues.length > 0 ? Math.max(...allValues) : 10;
+      if (rawMax === 0) rawMax = 10;
+
+      let step = 10;
+      if (category === 'kilograms') step = 10;
+      else if (category === 'liters') step = 10;
+      else if (category === 'index') step = 5;
+      else if (category === 'degrees') step = 2;
+      else if (category === 'calories') step = 500;
+
+      let maxVal = Math.ceil(rawMax / step) * step;
+      if (maxVal <= rawMax) maxVal += step;
+      if (maxVal === 0) maxVal = step;
 
       let svgLines = '';
       let labelsHtml = '';
 
-      // Y-Axis labels (0 at bottom, maxVal at top)
       let midVal = maxVal / 2;
       let y0 = height - padding;
       let yMid = height - padding - (0.5 * (height - (padding * 2)));
       let yTop = padding;
 
       labelsHtml += `<text x="${width - rightPadding + 8}" y="${y0 + 4}" fill="var(--muted)" font-size="9" font-weight="600">0</text>`;
-      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yMid + 3}" fill="var(--muted)" font-size="9" font-weight="600">${Math.round(midVal * 10) / 10}</text>`;
-      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yTop + 4}" fill="var(--muted)" font-size="9" font-weight="600">${Math.round(maxVal * 10) / 10}</text>`;
+      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yMid + 3}" fill="var(--muted)" font-size="9" font-weight="600">${midVal}</text>`;
+      labelsHtml += `<text x="${width - rightPadding + 8}" y="${yTop + 4}" fill="var(--muted)" font-size="9" font-weight="600">${maxVal}</text>`;
 
       activeBiaMetrics.forEach(metricKey => {
         let values = sorted.map(e => {
@@ -3170,7 +3203,6 @@
           let tVal = new Date(e.date).getTime();
           let x = padding + ((tVal - minDate) / dateRange) * (width - padding - rightPadding);
           let v = values[idx];
-          // Scale from 0 to maxVal
           let y = height - padding - ((v / maxVal) * (height - (padding * 2)));
           return { x, y, val: v, date: formatDateDisplay(e.date) };
         });
@@ -3214,17 +3246,35 @@
 
       let age = calculateAge(bodygramProfile.dob);
       let metricsMap = I18N[settings.lang]?.biaMetrics || I18N.en.biaMetrics;
+      let categoriesMap = I18N[settings.lang]?.biaCategories || I18N.en.biaCategories;
 
-      let togglesHtml = '';
-      Object.keys(BIA_METRICS_CONFIG).forEach(key => {
-        let isActive = activeBiaMetrics.has(key);
-        let color = BIA_METRICS_CONFIG[key].color;
-        let unitLabel = BIA_METRICS_CONFIG[key].unit ? ` [${BIA_METRICS_CONFIG[key].unit}]` : '';
-        togglesHtml += `
-          <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
-            <div class="bia-dot" style="color: ${color};"></div>
-            <span>${metricsMap[key] || key}${unitLabel}</span>
-          </div>
+      // Group metrics by unit category
+      let catGroups = {
+        kilograms: ['weight', 'ffm', 'fm', 'bcm', 'smm', 'asmm'],
+        liters: ['tbw', 'ecw', 'icw'],
+        index: ['bmi'],
+        degrees: ['pa'],
+        calories: ['bmr', 'tee']
+      };
+
+      let categoriesHtml = '';
+      Object.keys(catGroups).forEach(catKey => {
+        let keys = catGroups[catKey];
+        let chipsHtml = '';
+        keys.forEach(key => {
+          let isActive = activeBiaMetrics.has(key);
+          let color = BIA_METRICS_CONFIG[key].color;
+          chipsHtml += `
+            <div class="bia-toggle-chip ${isActive ? 'active' : ''}" onclick="toggleBiaMetric('${key}')">
+              <div class="bia-dot" style="color: ${color};"></div>
+              <span>${metricsMap[key] || key}</span>
+            </div>
+          `;
+        });
+
+        categoriesHtml += `
+          <div class="bia-category-title">${categoriesMap[catKey] || catKey}</div>
+          <div class="bia-toggles-grid">${chipsHtml}</div>
         `;
       });
 
@@ -3256,7 +3306,7 @@
         </div>
 
         ${bodygramExams.length > 0 ? renderBodygramSvgChart() : ''}
-        ${bodygramExams.length > 0 ? `<div class="bia-toggles-grid">${togglesHtml}</div>` : ''}
+        ${categoriesHtml}
 
         <div style="margin-top: 16px; display: flex; justify-content: space-between; align-items: center;">
           <span style="font-size: 14px; font-weight: 700; color: var(--text);" data-i18n="biaHistory">Exam History</span>
