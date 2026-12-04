@@ -122,7 +122,6 @@
 
     .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
     
-    /* Pantry item & Multi-select styles */
     .pantry-item { 
       display: flex; 
       align-items: center; 
@@ -164,7 +163,6 @@
       stroke: #FFFFFF;
     }
 
-    /* Dropdown Menu for Selection */
     .selection-menu-wrapper {
       position: relative;
       display: flex;
@@ -225,7 +223,6 @@
       flex-shrink: 0;
     }
 
-    /* Import Preview List & Sections */
     .import-section-title {
       font-size: 12px;
       font-weight: 700;
@@ -336,6 +333,53 @@
     .macro-horiz-bar-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
     .macro-day-vals { width: 90px; text-align: right; font-size: 11px; font-weight: 600; color: var(--text); }
 
+    /* Tutorial Accordion Styles */
+    .tutorial-item {
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 8px;
+      overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .tutorial-header {
+      padding: 14px 16px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+    .tutorial-header svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--muted);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: transform 0.25s ease;
+    }
+    .tutorial-item.open .tutorial-header svg {
+      transform: rotate(180deg);
+      stroke: var(--green);
+    }
+    .tutorial-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      padding: 0 16px;
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+    .tutorial-item.open .tutorial-content {
+      max-height: 300px;
+      padding-bottom: 16px;
+    }
+
     .bottom-nav { 
       position: fixed; 
       bottom: max(16px, calc(16px + env(safe-area-inset-bottom, 0px))); 
@@ -425,9 +469,14 @@
   <div id="view-diary" class="view active">
     <div class="header">
       <h1 class="page-h1" id="current-date-label">Today</h1>
-      <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
-        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-      </button>
+      <div style="display: flex; gap: 8px;">
+        <button class="circle-btn" onclick="openTutorialModal()" title="Help & Tutorial">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        </button>
+        <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06-.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        </button>
+      </div>
     </div>
 
     <div class="container">
@@ -473,7 +522,6 @@
         <h1 class="page-h1" id="pantry-header-title">Ingredients</h1>
       </div>
 
-      <!-- Default Header Actions (Scan & Add) -->
       <div id="pantry-default-actions" style="display: flex; gap: 8px;">
         <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
@@ -483,7 +531,6 @@
         </button>
       </div>
 
-      <!-- Selection Header Actions (Hamburger Menu) -->
       <div id="pantry-selection-actions" class="selection-menu-wrapper" style="display: none;">
         <button class="circle-btn" id="btn-selection-menu" onclick="toggleSelectionMenu(event)" title="Options">
           <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
@@ -541,7 +588,6 @@
 
     <div class="container" style="padding-top: 10px;">
       
-      <!-- SECTION 1: CALORIES & TREND -->
       <div class="card">
         <div class="stats-section-header">
           <div class="stats-title-group">
@@ -566,7 +612,6 @@
         </div>
       </div>
 
-      <!-- SECTION 2: MACRONUTRIENTS -->
       <div class="card">
         <div class="stats-section-header">
           <div class="stats-title-group">
@@ -584,7 +629,6 @@
         </div>
       </div>
 
-      <!-- SECTION 3: REPOSITORY & HISTORY -->
       <div class="card">
         <div style="font-size: 16px; font-weight: 700; margin-bottom: 12px;" data-i18n="repositoryHistory">Repository & History</div>
         <div class="stat-row"><span class="stat-label" data-i18n="totalIngredients">Total Ingredients in Pantry</span><span class="stat-value" id="stat-total-pantry">0</span></div>
@@ -608,6 +652,24 @@
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
       <span data-i18n="navStats">Stats</span>
+    </div>
+  </div>
+
+  <!-- MODAL: TUTORIAL / HELP GUIDE -->
+  <div class="modal-backdrop" id="modal-tutorial">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 18px 0; position: static;">
+        <span class="modal-header-title" data-i18n="tutTitle">App Guide & Tutorial</span>
+        <button class="circle-btn" onclick="closeModals()">✕</button>
+      </div>
+
+      <div style="font-size: 13px; color: var(--muted); margin-bottom: 16px;" data-i18n="tutSubtitle">
+        Tap any topic below to learn how to use every feature of Daily Plate.
+      </div>
+
+      <div id="tutorial-accordion-container">
+        <!-- Generato via JS -->
+      </div>
     </div>
   </div>
 
@@ -647,7 +709,6 @@
       
       <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Display & Appearance</div>
       
-      <!-- Language Selector -->
       <div class="input-group" style="margin-bottom: 14px;">
         <label data-i18n="languageLabel">Language</label>
         <select id="setting-language" class="input-field" onchange="previewLanguage()">
@@ -862,9 +923,6 @@
   </div>
 
   <script>
-    // ==========================================
-    // DICTIONARIES (i18n)
-    // ==========================================
     const I18N = {
       en: {
         today: "Today",
@@ -977,7 +1035,23 @@
         deleteSelectedConfirm: "Delete {count} selected {label}?",
         shareCopied: "Share link copied to clipboard! Paste it on WhatsApp.",
         quickAddDefault: "Quick Add",
-        quickMealName: "Quick Meal"
+        quickMealName: "Quick Meal",
+        tutTitle: "App Guide & Tutorial",
+        tutSubtitle: "Tap any topic below to learn how to use every feature of Daily Plate.",
+        tut1Title: "1. Diary & Meal Logging",
+        tut1Desc: "Navigate through days using the top weekly strip. Tap any meal category (Breakfast, Lunch, Dinner, Snack) to add ingredients or recipes. Adjust grams to instantly preview total calories and macronutrients for that portion.",
+        tut2Title: "2. Pantry & Ingredients",
+        tut2Desc: "Manage your ingredients catalog. Add new items with complete nutritional values per 100g, edit them, or delete them. Long-press any item to enter multi-selection mode.",
+        tut3Title: "3. Recipes Builder",
+        tut3Desc: "Combine multiple ingredients with specific quantities to create custom recipes. The app automatically calculates total recipe weight and nutritional totals, allowing you to log portions seamlessly.",
+        tut4Title: "4. WhatsApp Sharing & Smart Import",
+        tut4Desc: "Select multiple ingredients or recipes in your pantry/recipes tab, tap the menu, and choose 'Share Selected' to generate a WhatsApp link. When someone opens your shared link, Daily Plate opens an import preview modal with smart duplicate detection via barcodes/names, letting you filter or import items instantly.",
+        tut5Title: "5. Barcode Scanner",
+        tut5Desc: "Use the built-in barcode scanner to instantly look up food products via Open Food Facts or match items already stored in your pantry.",
+        tut6Title: "6. Statistics & Trends",
+        tut6Desc: "Track your 7-day or 30-day calorie averages, variance percentages, macro distribution charts, and repository totals. Easily export or import your JSON backup files.",
+        tut7Title: "7. Settings & Languages",
+        tut7Desc: "Customize your daily macro targets, toggle dark theme, switch between English, Italian, or Spanish, and personalize your accent color."
       },
       it: {
         today: "Oggi",
@@ -1090,7 +1164,23 @@
         deleteSelectedConfirm: "Eliminare {count} {label} selezionati?",
         shareCopied: "Link di condivisione copiato negli appunti! Incollalo su WhatsApp.",
         quickAddDefault: "Aggiunta Rapida",
-        quickMealName: "Pasto Rapido"
+        quickMealName: "Pasto Rapido",
+        tutTitle: "Guida e Tutorial dell'App",
+        tutSubtitle: "Tocca qualsiasi argomento qui sotto per scoprire come usare ogni funzione di Daily Plate.",
+        tut1Title: "1. Diario e Registrazione Pasti",
+        tut1Desc: "Sfoglia i giorni usando la barra settimanale in alto. Tocca un pasto (Colazione, Pranzo, Cena, Spuntino) per aggiungere ingredienti o ricette. Regola i grammi per vedere l'anteprima istantanea di calorie e macronutrienti della porzione.",
+        tut2Title: "2. Dispensa e Ingredienti",
+        tut2Desc: "Gestisci il tuo catalogo di ingredienti. Aggiungi nuovi alimenti con i valori nutrizionali completi per 100g, modificali o eliminali. Tieni premuto a lungo su un elemento per attivare la selezione multipla.",
+        tut3Title: "3. Creazione Ricette",
+        tut3Desc: "Combina più ingredienti con quantità specifiche per creare ricette personalizzate. L'app calcola automaticamente il peso e i totali nutrizionali della ricetta, permettendoti di registrare facilmente le porzioni.",
+        tut4Title: "4. Condivisione WhatsApp e Importazione",
+        tut4Desc: "Seleziona più ingredienti o ricette nella dispensa/ricette, apri il menu e scegli 'Condividi selezionati' per generare un link WhatsApp. Chi apre il link vedrà una modale di importazione intelligente con riconoscimento duplicati (tramite codice a barre o nome) per decidere cosa importare.",
+        tut5Title: "5. Scanner Codice a Barre",
+        tut5Desc: "Usa la fotocamera per scansionare i codici a barre e cercare i prodotti tramite Open Food Facts o abbinarli agli elementi salvati nella tua dispensa.",
+        tut6Title: "6. Statistiche e Andamento",
+        tut6Desc: "Monitora le medie a 7 o 30 giorni delle calorie, la percentuale di variazione, i grafici dei macro e lo stato del repository. Puoi anche esportare o importare i backup JSON.",
+        tut7Title: "7. Impostazioni e Lingue",
+        tut7Desc: "Personalizza i tuoi obiettivi giornalieri di macro, attiva il tema scuro, scegli tra Inglese, Italiano e Spagnolo e personalizza il colore d'accento."
       },
       es: {
         today: "Hoy",
@@ -1203,7 +1293,23 @@
         deleteSelectedConfirm: "¿Eliminar {count} seleccionados?",
         shareCopied: "¡Enlace copiado al portapapeles! Pégalo en WhatsApp.",
         quickAddDefault: "Añadir Rápido",
-        quickMealName: "Comida Rápida"
+        quickMealName: "Comida Rápida",
+        tutTitle: "Guía y Tutorial de la App",
+        tutSubtitle: "Toca cualquier tema a continuación para aprender a usar cada función de Daily Plate.",
+        tut1Title: "1. Diario y Registro de Comidas",
+        tut1Desc: "Navega por los días usando la barra semanal superior. Toca cualquier comida (Desayuno, Almuerzo, Cena, Merienda) para agregar ingredientes o recetas. Ajusta los gramos para ver una vista previa instantánea de calorías y macros.",
+        tut2Title: "2. Despensa e Ingredientes",
+        tut2Desc: "Gestiona tu catálogo de ingredientes. Añade nuevos elementos con sus valores nutricionales completos por 100g, edítalos o elimínalos. Mantén presionado un elemento para entrar en el modo de selección múltiple.",
+        tut3Title: "3. Creador de Recetas",
+        tut3Desc: "Combina varios ingredientes con cantidades específicas para crear recetas personalizadas. La aplicación calcula automáticamente el peso total y los totales nutricionales.",
+        tut4Title: "4. Compartir por WhatsApp e Importación",
+        tut4Desc: "Selecciona múltiples ingredientes o recetas, abre el menú y elige 'Compartir seleccionados' para generar un enlace de WhatsApp. Al abrirlo, se abrirá una ventana de importación inteligente.",
+        tut5Title: "5. Escáner de Código de Barras",
+        tut5Desc: "Usa el escáner incorporado para buscar productos instantáneamente a través de Open Food Facts o relacionarlos con tu despensa.",
+        tut6Title: "6. Estadísticas y Tendencias",
+        tut6Desc: "Controla tus promedios de calorías de 7 o 30 días, porcentajes de variación, gráficos de macros y totales. Exporta o importa tus copias de seguridad en JSON.",
+        tut7Title: "7. Ajustes e Idiomas",
+        tut7Desc: "Personaliza tus objetivos diarios de macros, activa el tema oscuro, cambia entre Inglés, Italiano o Español y elige tu color de acento."
       }
     };
 
@@ -1226,8 +1332,6 @@
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let recipes = JSON.parse(localStorage.getItem('dp_recipes')) || [];
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    
-    // Impostazioni standard: lingua predefinita in inglese 'en'
     let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
     if (!settings.lang) settings.lang = 'en';
 
@@ -1249,6 +1353,7 @@
         const key = el.getAttribute('data-i18n-placeholder');
         el.placeholder = t(key);
       });
+      renderTutorialAccordion();
     }
     
     function getTodayIsoString() {
@@ -1361,7 +1466,6 @@
       let mondayDate = new Date(mondayIso + 'T12:00:00');
       let currentDateObj = new Date(selectedDate + 'T12:00:00');
       
-      const dayNames = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
       let localeCode = settings.lang === 'it' ? 'it-IT' : (settings.lang === 'es' ? 'es-ES' : 'en-US');
       let monthName = currentDateObj.toLocaleString(localeCode, { month: 'long' });
       document.getElementById('current-date-label').innerText = `${currentDateObj.getDate()} ${monthName} ${currentDateObj.getFullYear()}`;
@@ -1436,11 +1540,14 @@
               sublistHtml = `<div class="food-sublist">${subItemsRows}</div>`;
             }
 
+            // MODIFICA: Nessuna parola "portion", solo il peso tra parentesi (es. 155g)
+            let qLabelDisplay = item.quantityLabel ? `(${item.quantityLabel})` : '';
+
             rowsHtml += `
               <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}">
                 ${iconHtml}
                 <div class="food-info">
-                  <div class="food-name">${item.name} ${item.quantityLabel ? '('+item.quantityLabel+')' : ''}</div>
+                  <div class="food-name">${item.name} ${qLabelDisplay}</div>
                   <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
                 </div>
                 <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
@@ -2317,6 +2424,7 @@
           name: selectedItem.name,
           icon: selectedItem.icon || '🌿',
           grams: val,
+          quantityLabel: `${val}g`, // Solo il peso puro
           kcal: selectedItem.kcal * r,
           prot: selectedItem.prot * r,
           carb: selectedItem.carb * r,
@@ -2345,7 +2453,7 @@
           name: selectedItem.name,
           icon: selectedItem.icon || '🍳',
           grams: val,
-          quantityLabel: `${val}g`,
+          quantityLabel: `${val}g`, // Solo il peso puro, senza "portion"
           kcal: t_rec.kcal * ratio,
           prot: t_rec.prot * ratio,
           carb: t_rec.carb * ratio,
@@ -2662,6 +2770,54 @@
     function toggleTheme() { settings.darkMode = document.getElementById('setting-dark-mode').checked; applyTheme(); persist(); }
     function toggleIconDisplay() { settings.showIcons = document.getElementById('setting-show-icons').checked; persist(); renderDiary(); }
     function toggleMacroDisplay() { settings.showTargets = document.getElementById('setting-show-targets').checked; persist(); renderDiary(); }
+
+    function openTutorialModal() {
+      renderTutorialAccordion();
+      document.getElementById('modal-tutorial').classList.add('open');
+    }
+
+    function renderTutorialAccordion() {
+      const container = document.getElementById('tutorial-accordion-container');
+      container.innerHTML = '';
+
+      const topics = [
+        { titleKey: 'tut1Title', descKey: 'tut1Desc' },
+        { titleKey: 'tut2Title', descKey: 'tut2Desc' },
+        { titleKey: 'tut3Title', descKey: 'tut3Desc' },
+        { titleKey: 'tut4Title', descKey: 'tut4Desc' },
+        { titleKey: 'tut5Title', descKey: 'tut5Desc' },
+        { titleKey: 'tut6Title', descKey: 'tut6Desc' },
+        { titleKey: 'tut7Title', descKey: 'tut7Desc' }
+      ];
+
+      topics.forEach((top, idx) => {
+        const item = document.createElement('div');
+        item.className = 'tutorial-item';
+        item.innerHTML = `
+          <div class="tutorial-header" onclick="toggleTutorialItem(this)">
+            <span>${t(top.titleKey)}</span>
+            <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </div>
+          <div class="tutorial-content">
+            <p style="margin: 0;">${t(top.descKey)}</p>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function toggleTutorialItem(headerEl) {
+      const parent = headerEl.parentElement;
+      const wasOpen = parent.classList.contains('open');
+      
+      // Chiude tutti
+      document.querySelectorAll('.tutorial-item').forEach(el => el.classList.remove('open'));
+      
+      // Se non era aperto, lo apre
+      if (!wasOpen) {
+        parent.classList.add('open');
+      }
+    }
 
     function saveSettings() {
       settings.lang = document.getElementById('setting-language').value;
