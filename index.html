@@ -1213,6 +1213,7 @@
         biaHistory: "Exam History",
         biaMetrics: {
           weight: "Weight",
+          bmi: "BMI",
           pa: "Phase Angle",
           tbw: "Total Water",
           ecw: "Extra Water",
@@ -1375,6 +1376,7 @@
         biaHistory: "Storico Esami",
         biaMetrics: {
           weight: "Peso",
+          bmi: "BMI",
           pa: "Angolo di Fase",
           tbw: "Acqua Totale",
           ecw: "Acqua Extracell.",
@@ -1537,6 +1539,7 @@
         biaHistory: "Historial de Exámenes",
         biaMetrics: {
           weight: "Peso",
+          bmi: "BMI",
           pa: "Ángulo de Fase",
           tbw: "Agua Total",
           ecw: "Agua Extracel.",
@@ -1577,18 +1580,19 @@
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
     const BIA_METRICS_CONFIG = {
-      weight: { color: '#147D44', unit: 'kg', isKgOrL: true },
-      pa: { color: '#2563EB', unit: '°', isKgOrL: false },
-      tbw: { color: '#7C3AED', unit: 'L', isKgOrL: true },
-      ecw: { color: '#DB2777', unit: 'L', isKgOrL: true },
-      icw: { color: '#EA580C', unit: 'L', isKgOrL: true },
-      ffm: { color: '#06B6D4', unit: 'kg', isKgOrL: true },
-      fm: { color: '#84CC16', unit: 'kg', isKgOrL: true },
-      bcm: { color: '#F59E0B', unit: 'kg', isKgOrL: true },
-      smm: { color: '#6366F1', unit: 'kg', isKgOrL: true },
-      asmm: { color: '#EC4899', unit: 'kg', isKgOrL: true },
-      bmr: { color: '#10B981', unit: 'kcal', isKgOrL: false },
-      tee: { color: '#3B82F6', unit: 'kcal', isKgOrL: false }
+      weight: { color: '#147D44', unit: 'kg', showPct: false },
+      bmi: { color: '#06B6D4', unit: '', showPct: false },
+      pa: { color: '#2563EB', unit: '°', showPct: false },
+      tbw: { color: '#7C3AED', unit: 'L', showPct: true },
+      ecw: { color: '#DB2777', unit: 'L', showPct: true },
+      icw: { color: '#EA580C', unit: 'L', showPct: true },
+      ffm: { color: '#06B6D4', unit: 'kg', showPct: true },
+      fm: { color: '#84CC16', unit: 'kg', showPct: true },
+      bcm: { color: '#F59E0B', unit: 'kg', showPct: true },
+      smm: { color: '#6366F1', unit: 'kg', showPct: true },
+      asmm: { color: '#EC4899', unit: 'kg', showPct: true },
+      bmr: { color: '#10B981', unit: 'kcal', showPct: false },
+      tee: { color: '#3B82F6', unit: 'kcal', showPct: false }
     };
     let activeBiaMetrics = new Set(['weight']);
 
@@ -3041,17 +3045,21 @@
       let html = `<div style="font-size: 15px; font-weight: 700; margin-bottom: 12px; color: var(--green);">${formatDateDisplay(exam.date)}</div>`;
       
       const totalWeight = Number(exam.weight) || 0;
+      let bmiVal = 0;
+      if (bodygramProfile && bodygramProfile.height > 0 && totalWeight > 0) {
+        let heightM = bodygramProfile.height / 100;
+        bmiVal = Number((totalWeight / (heightM * heightM)).toFixed(1));
+      }
 
       Object.keys(BIA_METRICS_CONFIG).forEach(key => {
-        let val = exam[key];
-        if (val !== undefined && val !== null) {
+        let val = (key === 'bmi') ? bmiVal : exam[key];
+        if (val !== undefined && val !== null && val !== 0) {
           let cfg = BIA_METRICS_CONFIG[key];
-          let formattedVal = `${val} ${cfg.unit}`;
-          if (cfg.isKgOrL && totalWeight > 0 && key !== 'weight') {
+          let formattedVal = `${val} ${cfg.unit}`.trim();
+          
+          if (cfg.showPct && totalWeight > 0) {
             let pct = ((Number(val) / totalWeight) * 100).toFixed(1);
-            formattedVal += ` (${pct}%)`;
-          } else if (key === 'weight' && totalWeight > 0) {
-            formattedVal += ` (100%)`;
+            formattedVal = `${val} ${cfg.unit} · <span style="color:var(--muted); font-weight:600;">${pct}%</span>`;
           }
 
           html += `
@@ -3101,9 +3109,17 @@
       let dateRange = maxDate - minDate || 1;
 
       let svgLines = '';
+      let heightM = bodygramProfile && bodygramProfile.height ? bodygramProfile.height / 100 : 1.75;
 
       activeBiaMetrics.forEach(metricKey => {
-        let values = sorted.map(e => Number(e[metricKey]) || 0);
+        let values = sorted.map(e => {
+          if (metricKey === 'bmi') {
+            let w = Number(e.weight) || 0;
+            return w > 0 ? Number((w / (heightM * heightM)).toFixed(1)) : 0;
+          }
+          return Number(e[metricKey]) || 0;
+        });
+
         let minVal = Math.min(...values);
         let maxVal = Math.max(...values);
         let valRange = maxVal - minVal || 1;
@@ -3112,7 +3128,7 @@
         let points = sorted.map((e, idx) => {
           let tVal = new Date(e.date).getTime();
           let x = padding + ((tVal - minDate) / dateRange) * (width - (padding * 2));
-          let v = Number(e[metricKey]) || 0;
+          let v = values[idx];
           let y = height - padding - ((v - minVal) / valRange) * (height - (padding * 2));
           return { x, y, val: v, date: formatDateDisplay(e.date) };
         });
@@ -3175,10 +3191,11 @@
           examsListHtml += `
             <div class="pantry-item" onclick="openBiaDetailsModal('${ex.id}')">
               <div style="display:flex; align-items:center; flex:1; min-width:0;">
-                <div class="food-icon" style="background: var(--green-light); color: var(--green);">📈</div>
+                <div class="food-icon" style="background: var(--green-light); color: var(--green);">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
+                </div>
                 <div style="min-width:0;">
-                  <div class="food-name">${formatDateDisplay(ex.date)}</div>
-                  <div class="food-meta">${ex.weight} kg · ${ex.pa}° PA · ${ex.ffm} kg FFM</div>
+                  <div class="food-name" style="font-size: 16px; font-weight: 700;">${formatDateDisplay(ex.date)}</div>
                 </div>
               </div>
               <div style="color: var(--muted); font-size: 14px;">›</div>
