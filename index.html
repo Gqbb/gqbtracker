@@ -50,6 +50,7 @@
       background-color: var(--bg);
       color: var(--text);
       user-select: none;
+      -webkit-user-select: none;
       transition: background 0.2s, color 0.2s;
       width: 100%;
       min-height: 100vh;
@@ -70,10 +71,11 @@
       background: var(--bg); 
       position: sticky; 
       top: 0; 
-      z-index: 10; 
+      z-index: 20; 
     }
     
-    .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; }
+    .circle-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--text); box-shadow: var(--shadow); cursor: pointer; flex-shrink: 0; transition: background 0.15s, border-color 0.15s; }
+    .circle-btn:active { transform: scale(0.95); }
     .circle-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     
     .container { padding: 0 18px; max-width: 480px; margin: 0 auto; }
@@ -99,7 +101,10 @@
     .macro-target.ok { color: var(--green); }
 
     .btn-primary { width: 100%; background: var(--green); color: white; border: none; border-radius: 14px; padding: 15px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 10px; box-shadow: 0 4px 12px rgba(20, 125, 68, 0.2); }
+    .btn-primary svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+    
     .btn-danger { width: 100%; background: var(--card); color: var(--red); border: 1px solid var(--red); border-radius: 14px; padding: 14px; font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 10px; cursor: pointer; margin-bottom: 12px; }
+    .btn-danger svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
     
     .meal-card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; cursor: pointer; }
     .meal-title { font-size: 17px; font-weight: 700; color: var(--text); }
@@ -109,14 +114,168 @@
     .food-sublist { padding-left: 52px; padding-bottom: 8px; border-top: 1px dashed var(--border); margin-top: -2px; background: var(--macro-bg); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .food-subitem { font-size: 12px; color: var(--muted); padding-top: 4px; display: flex; justify-content: space-between; padding-right: 12px; }
 
-    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; }
+    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease; }
     .food-info { flex: 1; min-width: 0; }
     .food-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
     .food-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
     .delete-x { color: var(--muted); font-size: 18px; padding: 6px 10px; cursor: pointer; }
 
     .page-h1 { font-size: 26px; font-weight: 800; margin: 0; color: var(--text); letter-spacing: -0.5px; }
-    .pantry-item { display: flex; align-items: center; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+    
+    /* Pantry item & Multi-select styles */
+    .pantry-item { 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      padding: 12px 8px; 
+      margin: 0 -8px;
+      border-bottom: 1px solid var(--border); 
+      border-radius: 12px;
+      cursor: pointer; 
+      transition: background 0.15s ease;
+    }
+    .pantry-item:last-child { border-bottom: none; }
+    .pantry-item.selected {
+      background: rgba(20, 125, 68, 0.12);
+    }
+    [data-theme="dark"] .pantry-item.selected {
+      background: rgba(255, 255, 255, 0.06);
+    }
+    .pantry-item.selected .food-icon {
+      background: var(--green-light);
+      color: var(--green);
+      transform: scale(1.05);
+      box-shadow: 0 2px 8px rgba(20, 125, 68, 0.2);
+    }
+    [data-theme="dark"] .pantry-item.selected .food-icon {
+      background: rgba(20, 125, 68, 0.3);
+      color: #FFFFFF;
+    }
+    .pantry-item.selected .food-icon svg {
+      width: 22px;
+      height: 22px;
+      stroke: var(--green);
+      fill: none;
+      stroke-width: 2.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    [data-theme="dark"] .pantry-item.selected .food-icon svg {
+      stroke: #FFFFFF;
+    }
+
+    /* Dropdown Menu for Selection */
+    .selection-menu-wrapper {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .selection-dropdown {
+      display: none;
+      position: absolute;
+      top: 46px;
+      right: 0;
+      min-width: 195px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.22);
+      z-index: 100;
+      overflow: hidden;
+      padding: 6px;
+    }
+    .selection-dropdown.open {
+      display: block;
+      animation: fadeDrop 0.15s ease-out;
+    }
+    @keyframes fadeDrop {
+      from { opacity: 0; transform: translateY(-6px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .dropdown-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .dropdown-item:hover, .dropdown-item:active {
+      background: var(--macro-bg);
+    }
+    .dropdown-item.danger {
+      color: var(--red);
+    }
+    .dropdown-item svg {
+      width: 18px;
+      height: 18px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex-shrink: 0;
+    }
+
+    /* Import Preview List & Sections */
+    .import-section-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin: 12px 0 6px 2px;
+    }
+    .import-preview-list {
+      background: var(--macro-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 10px 12px;
+      max-height: 28vh;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+    .import-preview-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .import-preview-item:last-child {
+      border-bottom: none;
+    }
+    .import-move-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--green);
+      box-shadow: var(--shadow);
+      flex-shrink: 0;
+    }
+    .import-move-btn svg {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
 
     .main-type-switch { display: flex; gap: 8px; margin-bottom: 12px; background: var(--macro-bg); padding: 4px; border-radius: 16px; border: 1px solid var(--border); }
     .main-type-btn { flex: 1; background: transparent; border: none; border-radius: 12px; padding: 10px; font-size: 14px; font-weight: 700; color: var(--muted); cursor: pointer; text-align: center; transition: all 0.2s; }
@@ -291,8 +450,13 @@
   <!-- VIEW 2: INGREDIENTS & RECIPES -->
   <div id="view-ingredients" class="view">
     <div class="header">
-      <h1 class="page-h1" id="pantry-header-title">Ingredients</h1>
-      <div style="display: flex; gap: 8px;">
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="circle-btn" id="btn-cancel-selection" onclick="clearSelection()" title="Cancel Selection" style="display: none;">✕</button>
+        <h1 class="page-h1" id="pantry-header-title">Ingredients</h1>
+      </div>
+
+      <!-- Default Header Actions (Scan & Add) -->
+      <div id="pantry-default-actions" style="display: flex; gap: 8px;">
         <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </button>
@@ -300,7 +464,29 @@
           <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
       </div>
+
+      <!-- Selection Header Actions (Hamburger Menu) -->
+      <div id="pantry-selection-actions" class="selection-menu-wrapper" style="display: none;">
+        <button class="circle-btn" id="btn-selection-menu" onclick="toggleSelectionMenu(event)" title="Options">
+          <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+        <div class="selection-dropdown" id="selection-dropdown">
+          <button class="dropdown-item" onclick="shareSelectedItems()">
+            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+            <span>Share Selected</span>
+          </button>
+          <button class="dropdown-item" onclick="selectAllVisible()">
+            <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+            <span>Select All</span>
+          </button>
+          <button class="dropdown-item danger" onclick="deleteSelectedItems()">
+            <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            <span>Delete Selected</span>
+          </button>
+        </div>
+      </div>
     </div>
+
     <div class="container">
       <div class="main-type-switch">
         <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')">Ingredients</button>
@@ -404,6 +590,32 @@
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
       <span>Stats</span>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT SHARED ITEMS -->
+  <div class="modal-backdrop" id="modal-import-shared">
+    <div class="modal-sheet">
+      <div class="header" style="padding: 0 0 14px 0; position: static;">
+        <span class="modal-header-title" id="import-modal-title">Import Items</span>
+        <button class="circle-btn" onclick="dismissSharedImport()">✕</button>
+      </div>
+      <p id="import-modal-subtitle" style="font-size: 14px; color: var(--muted); margin-top: 0; margin-bottom: 12px; line-height: 1.4;">
+        Review incoming items and select which ones to add.
+      </p>
+
+      <div id="import-sections-container"></div>
+
+      <div class="row-2" style="margin-top: 12px;">
+        <button class="btn-danger" onclick="dismissSharedImport()" style="margin-bottom: 0;">
+          <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          Cancel
+        </button>
+        <button class="btn-primary" onclick="confirmSharedImport()" style="margin-bottom: 0;">
+          <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          Import Selected
+        </button>
+      </div>
     </div>
   </div>
 
@@ -664,12 +876,27 @@
     let mainPantryTab = 'ingredients';
     let pantryViewMode = 'all';
 
+    // Multi-selection & Sharing State
+    let selectedPantryIds = new Set();
+    let pendingSharedPayload = null;
+    let importStateNew = [];
+    let importStateExisting = [];
+
     let currentRecipeBuilder = { id: '', name: '', icon: '🍳', items: [] };
 
     document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
       backdrop.addEventListener('click', (e) => {
         if (e.target === backdrop) closeModals();
       });
+    });
+
+    // Close selection dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      const wrapper = document.getElementById('pantry-selection-actions');
+      const dropdown = document.getElementById('selection-dropdown');
+      if (dropdown && dropdown.classList.contains('open') && wrapper && !wrapper.contains(e.target)) {
+        dropdown.classList.remove('open');
+      }
     });
 
     function applyTheme() {
@@ -694,6 +921,9 @@
     }
 
     function switchTab(tab) {
+      if (selectedPantryIds.size > 0 && tab !== 'ingredients') {
+        clearSelection(false);
+      }
       currentTab = tab;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
@@ -833,28 +1063,514 @@
     }
 
     function setMainTab(tab) {
+      clearSelection(false);
       mainPantryTab = tab;
       document.getElementById('p-tab-ing').className = 'main-type-btn' + (tab === 'ingredients' ? ' active' : '');
       document.getElementById('p-tab-rec').className = 'main-type-btn' + (tab === 'recipes' ? ' active' : '');
-      
-      const scanBtn = document.getElementById('btn-scan-pantry');
-      const title = document.getElementById('pantry-header-title');
-
-      if (tab === 'ingredients') {
-        scanBtn.style.display = 'flex';
-        title.innerText = 'Ingredients';
-      } else {
-        scanBtn.style.display = 'none';
-        title.innerText = 'Recipes';
-      }
+      updatePantryHeaderUI();
       renderPantrySection();
     }
 
     function setPantryView(mode) {
+      clearSelection(false);
       pantryViewMode = mode;
       document.getElementById('pantry-tab-all').className = 'pantry-tab-btn' + (mode === 'all' ? ' active' : '');
       document.getElementById('pantry-tab-meals').className = 'pantry-tab-btn' + (mode === 'meals' ? ' active' : '');
       renderPantrySection();
+    }
+
+    /* ==========================================================
+       MULTI-SELECT & HAMBURGER MENU LOGIC
+    ========================================================== */
+    function updatePantryHeaderUI() {
+      const title = document.getElementById('pantry-header-title');
+      const cancelBtn = document.getElementById('btn-cancel-selection');
+      const defaultActions = document.getElementById('pantry-default-actions');
+      const selectionActions = document.getElementById('pantry-selection-actions');
+      const scanBtn = document.getElementById('btn-scan-pantry');
+      const dropdown = document.getElementById('selection-dropdown');
+
+      if (selectedPantryIds.size > 0) {
+        cancelBtn.style.display = 'flex';
+        title.innerText = `${selectedPantryIds.size} selected`;
+        defaultActions.style.display = 'none';
+        selectionActions.style.display = 'flex';
+      } else {
+        cancelBtn.style.display = 'none';
+        title.innerText = mainPantryTab === 'ingredients' ? 'Ingredients' : 'Recipes';
+        defaultActions.style.display = 'flex';
+        selectionActions.style.display = 'none';
+        if (dropdown) dropdown.classList.remove('open');
+        scanBtn.style.display = mainPantryTab === 'ingredients' ? 'flex' : 'none';
+      }
+    }
+
+    function toggleItemSelection(id) {
+      if (selectedPantryIds.has(id)) {
+        selectedPantryIds.delete(id);
+      } else {
+        selectedPantryIds.add(id);
+      }
+      updatePantryHeaderUI();
+      renderPantrySection();
+    }
+
+    function clearSelection(shouldRender = true) {
+      selectedPantryIds.clear();
+      updatePantryHeaderUI();
+      if (shouldRender) renderPantrySection();
+    }
+
+    function toggleSelectionMenu(e) {
+      e.stopPropagation();
+      const dropdown = document.getElementById('selection-dropdown');
+      dropdown.classList.toggle('open');
+    }
+
+    function selectAllVisible() {
+      const q = (document.getElementById('pantry-search').value || '').toLowerCase();
+      if (mainPantryTab === 'ingredients') {
+        pantry.filter(i => i.name.toLowerCase().includes(q)).forEach(i => selectedPantryIds.add(i.id));
+      } else {
+        recipes.filter(r => r.name.toLowerCase().includes(q)).forEach(r => selectedPantryIds.add(r.id));
+      }
+      document.getElementById('selection-dropdown').classList.remove('open');
+      updatePantryHeaderUI();
+      renderPantrySection();
+    }
+
+    function deleteSelectedItems() {
+      document.getElementById('selection-dropdown').classList.remove('open');
+      const count = selectedPantryIds.size;
+      if (count === 0) return;
+
+      const label = mainPantryTab === 'ingredients' ? 'ingredient(s)' : 'recipe(s)';
+      if (confirm(`Delete ${count} selected ${label}?`)) {
+        if (mainPantryTab === 'ingredients') {
+          pantry = pantry.filter(i => !selectedPantryIds.has(i.id));
+        } else {
+          recipes = recipes.filter(r => !selectedPantryIds.has(r.id));
+        }
+        persist();
+        clearSelection(true);
+      }
+    }
+
+    function attachLongPressHandlers(element, itemId, normalClickCallback) {
+      let pressTimer = null;
+      let isLongPress = false;
+      let startX = 0, startY = 0;
+
+      const startPress = (e) => {
+        isLongPress = false;
+        if (e.touches && e.touches.length > 0) {
+          startX = e.touches[0].clientX;
+          startY = e.touches[0].clientY;
+        }
+        pressTimer = setTimeout(() => {
+          isLongPress = true;
+          if (navigator.vibrate) navigator.vibrate(35);
+          toggleItemSelection(itemId);
+        }, 420);
+      };
+
+      const cancelPress = () => {
+        if (pressTimer) {
+          clearTimeout(pressTimer);
+          pressTimer = null;
+        }
+      };
+
+      const movePress = (e) => {
+        if (!pressTimer || !e.touches || e.touches.length === 0) return;
+        const dx = Math.abs(e.touches[0].clientX - startX);
+        const dy = Math.abs(e.touches[0].clientY - startY);
+        if (dx > 10 || dy > 10) {
+          cancelPress();
+        }
+      };
+
+      element.addEventListener('touchstart', startPress, { passive: true });
+      element.addEventListener('touchmove', movePress, { passive: true });
+      element.addEventListener('touchend', cancelPress);
+      element.addEventListener('touchcancel', cancelPress);
+
+      element.addEventListener('mousedown', (e) => {
+        if (e.button === 0) startPress(e);
+      });
+      element.addEventListener('mouseup', cancelPress);
+      element.addEventListener('mouseleave', cancelPress);
+
+      element.addEventListener('contextmenu', (e) => {
+        e.preventDefault();
+      });
+
+      element.addEventListener('click', (e) => {
+        if (isLongPress) {
+          e.preventDefault();
+          e.stopPropagation();
+          return;
+        }
+        if (selectedPantryIds.size > 0) {
+          toggleItemSelection(itemId);
+        } else {
+          normalClickCallback();
+        }
+      });
+    }
+
+    /* ==========================================================
+       WHATSAPP / LINK SHARING & IMPORT LOGIC
+    ========================================================== */
+    function encodePayloadToBase64(obj) {
+      const jsonStr = JSON.stringify(obj);
+      const bytes = new TextEncoder().encode(jsonStr);
+      let binString = '';
+      for (let i = 0; i < bytes.length; i++) {
+        binString += String.fromCharCode(bytes[i]);
+      }
+      return btoa(binString).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeBase64ToPayload(b64Url) {
+      let b64 = b64Url.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const binString = atob(b64);
+      const bytes = new Uint8Array(binString.length);
+      for (let i = 0; i < binString.length; i++) {
+        bytes[i] = binString.charCodeAt(i);
+      }
+      const jsonStr = new TextDecoder().decode(bytes);
+      return JSON.parse(jsonStr);
+    }
+
+    async function shareSelectedItems() {
+      document.getElementById('selection-dropdown').classList.remove('open');
+      if (selectedPantryIds.size === 0) return;
+
+      let payload = null;
+      let shareTitle = 'Daily Plate';
+      let shareText = '';
+
+      if (mainPantryTab === 'ingredients') {
+        const selectedIngs = pantry
+          .filter(i => selectedPantryIds.has(i.id))
+          .map(i => ({
+            n: i.name,
+            ic: i.icon || '🌿',
+            b: i.barcode || '',
+            k: i.kcal,
+            p: i.prot,
+            c: i.carb,
+            f: i.fat
+          }));
+
+        payload = { v: 1, t: 'ing', d: selectedIngs };
+        shareTitle = selectedIngs.length === 1 ? selectedIngs[0].n : `${selectedIngs.length} Ingredients`;
+        shareText = selectedIngs.length === 1
+          ? `Add "${selectedIngs[0].n}" to your Daily Plate pantry:`
+          : `Add these ${selectedIngs.length} ingredients to your Daily Plate pantry:`;
+      } else {
+        const selectedRecs = recipes.filter(r => selectedPantryIds.has(r.id));
+        const neededIngMap = new Map();
+
+        const serializedRecipes = selectedRecs.map(rec => {
+          const items = rec.items.map(ri => {
+            const ing = pantry.find(p => p.id === ri.ingredientId);
+            if (!ing) return null;
+            if (!neededIngMap.has(ing.id)) {
+              neededIngMap.set(ing.id, {
+                oid: ing.id,
+                n: ing.name,
+                ic: ing.icon || '🌿',
+                b: ing.barcode || '',
+                k: ing.kcal,
+                p: ing.prot,
+                c: ing.carb,
+                f: ing.fat
+              });
+            }
+            return { oid: ing.id, g: ri.grams };
+          }).filter(Boolean);
+
+          return {
+            n: rec.name,
+            ic: rec.icon || '🍳',
+            it: items
+          };
+        });
+
+        payload = {
+          v: 1,
+          t: 'rec',
+          ings: Array.from(neededIngMap.values()),
+          recs: serializedRecipes
+        };
+
+        shareTitle = serializedRecipes.length === 1 ? serializedRecipes[0].n : `${serializedRecipes.length} Recipes`;
+        shareText = serializedRecipes.length === 1
+          ? `Add the recipe "${serializedRecipes[0].n}" to your Daily Plate:`
+          : `Add these ${serializedRecipes.length} recipes to your Daily Plate:`;
+      }
+
+      const encoded = encodePayloadToBase64(payload);
+      const baseUrl = window.location.origin + window.location.pathname;
+      const shareUrl = `${baseUrl}?import=${encoded}`;
+
+      clearSelection(true);
+
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: `Daily Plate - ${shareTitle}`,
+            text: shareText,
+            url: shareUrl
+          });
+        } catch (err) {
+          // User cancelled share sheet
+        }
+      } else {
+        try {
+          await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+          alert('Share link copied to clipboard! Paste it on WhatsApp.');
+        } catch {
+          prompt('Copy this link to share on WhatsApp:', shareUrl);
+        }
+      }
+    }
+
+    function checkIncomingSharedData() {
+      const params = new URLSearchParams(window.location.search);
+      const importParam = params.get('import');
+      if (!importParam) return;
+
+      try {
+        const data = decodeBase64ToPayload(importParam);
+        if (!data || !data.t) return;
+
+        pendingSharedPayload = data;
+        importStateNew = [];
+        importStateExisting = [];
+
+        if (data.t === 'ing' && Array.isArray(data.d)) {
+          data.d.forEach(item => {
+            const cleanBarcode = (item.b || '').trim();
+            const cleanName = item.n.trim().toLowerCase();
+
+            // 1. Controllo prioritario tramite Codice a Barre
+            let found = null;
+            if (cleanBarcode) {
+              found = pantry.find(p => (p.barcode || '').trim() === cleanBarcode);
+            }
+            // 2. Fallback sul nome se non trova il barcode
+            if (!found) {
+              found = pantry.find(p => p.name.trim().toLowerCase() === cleanName);
+            }
+
+            if (found) {
+              importStateExisting.push({ type: 'ing', data: item });
+            } else {
+              importStateNew.push({ type: 'ing', data: item });
+            }
+          });
+        } else if (data.t === 'rec' && Array.isArray(data.recs)) {
+          // Controlla ricette esistenti per nome
+          data.recs.forEach(rec => {
+            const cleanRecName = rec.n.trim().toLowerCase();
+            const foundRec = recipes.find(r => r.name.trim().toLowerCase() === cleanRecName);
+            if (foundRec) {
+              importStateExisting.push({ type: 'rec', data: rec, ings: data.ings || [] });
+            } else {
+              importStateNew.push({ type: 'rec', data: rec, ings: data.ings || [] });
+            }
+          });
+        }
+
+        renderImportModalUI();
+        document.getElementById('modal-import-shared').classList.add('open');
+      } catch (e) {
+        console.error('Failed to parse shared link:', e);
+        cleanUrlQuery();
+      }
+    }
+
+    function renderImportModalUI() {
+      const container = document.getElementById('import-sections-container');
+      container.innerHTML = '';
+
+      // Sezione Nuove Aggiunte
+      const newTitle = document.createElement('div');
+      newTitle.className = 'import-section-title';
+      newTitle.innerText = `New Additions (${importStateNew.length})`;
+      container.appendChild(newTitle);
+
+      const newList = document.createElement('div');
+      newList.className = 'import-preview-list';
+      if (importStateNew.length === 0) {
+        newList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">No new items</div>`;
+      } else {
+        importStateNew.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'import-preview-item';
+          const name = item.type === 'ing' ? item.data.n : item.data.n;
+          const icon = item.type === 'ing' ? (item.data.ic || '🌿') : (item.data.ic || '🍳');
+          const meta = item.type === 'ing' 
+            ? `${Math.round(item.data.k)} kcal · ${item.data.p}p / 100g` 
+            : `${item.data.it.length} ingredients`;
+
+          row.innerHTML = `
+            <div class="food-icon" style="width:34px; height:34px; font-size:15px;">${icon}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="food-name" style="font-size:14px;">${name}</div>
+              <div class="food-meta">${meta}</div>
+            </div>
+            <div class="import-move-btn" onclick="moveImportItem('new', 'existing', ${idx})" title="Move to Existing">
+              <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </div>
+          `;
+          newList.appendChild(row);
+        });
+      }
+      container.appendChild(newList);
+
+      // Sezione Già Esistenti
+      const exTitle = document.createElement('div');
+      exTitle.className = 'import-section-title';
+      exTitle.innerText = `Already Existing (${importStateExisting.length})`;
+      container.appendChild(exTitle);
+
+      const exList = document.createElement('div');
+      exList.className = 'import-preview-list';
+      if (importStateExisting.length === 0) {
+        exList.innerHTML = `<div style="font-size:13px; color:var(--muted); text-align:center; padding:6px 0;">None</div>`;
+      } else {
+        importStateExisting.forEach((item, idx) => {
+          const row = document.createElement('div');
+          row.className = 'import-preview-item';
+          const name = item.type === 'ing' ? item.data.n : item.data.n;
+          const icon = item.type === 'ing' ? (item.data.ic || '🌿') : (item.data.ic || '🍳');
+
+          row.innerHTML = `
+            <div class="import-move-btn" onclick="moveImportItem('existing', 'new', ${idx})" title="Force Add">
+              <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
+            <div class="food-icon" style="width:34px; height:34px; font-size:15px;">${icon}</div>
+            <div style="flex:1; min-width:0;">
+              <div class="food-name" style="font-size:14px;">${name} <span style="font-size:11px; color:var(--red);">(Exists)</span></div>
+              <div class="food-meta">Skipped automatically</div>
+            </div>
+          `;
+          exList.appendChild(row);
+        });
+      }
+      container.appendChild(exList);
+    }
+
+    function moveImportItem(fromList, toList, idx) {
+      if (fromList === 'new' && toList === 'existing') {
+        const item = importStateNew.splice(idx, 1)[0];
+        importStateExisting.push(item);
+      } else if (fromList === 'existing' && toList === 'new') {
+        const item = importStateExisting.splice(idx, 1)[0];
+        importStateNew.push(item);
+      }
+      renderImportModalUI();
+    }
+
+    function cleanUrlQuery() {
+      const cleanUrl = window.location.origin + window.location.pathname;
+      window.history.replaceState({}, document.title, cleanUrl);
+    }
+
+    function dismissSharedImport() {
+      pendingSharedPayload = null;
+      cleanUrlQuery();
+      closeModals();
+    }
+
+    function confirmSharedImport() {
+      if (!pendingSharedPayload) return;
+
+      // Importa solo gli elementi presenti nella lista "New Additions" (che ora include anche quelli eventualmente spostati dall'utente)
+      let importedIngCount = 0;
+      let importedRecCount = 0;
+
+      importStateNew.forEach(entry => {
+        if (entry.type === 'ing') {
+          const item = entry.data;
+          pantry.unshift({
+            id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+            name: item.n,
+            icon: item.ic || '🌿',
+            barcode: item.b || '',
+            kcal: Number(item.k) || 0,
+            prot: Number(item.p) || 0,
+            carb: Number(item.c) || 0,
+            fat: Number(item.f) || 0
+          });
+          importedIngCount++;
+        } else if (entry.type === 'rec') {
+          const rec = entry.data;
+          const allIngs = entry.ings || [];
+          
+          // Mappa gli ingredienti interni della ricetta
+          const mappedItems = rec.it.map(ri => {
+            const refIng = allIngs.find(i => i.oid === ri.oid);
+            if (!refIng) return null;
+
+            // Cerca prima per barcode poi per nome nella dispensa locale
+            let localIng = null;
+            const refBarcode = (refIng.b || '').trim();
+            const refName = refIng.n.trim().toLowerCase();
+
+            if (refBarcode) {
+              localIng = pantry.find(p => (p.barcode || '').trim() === refBarcode);
+            }
+            if (!localIng) {
+              localIng = pantry.find(p => p.name.trim().toLowerCase() === refName);
+            }
+
+            if (localIng) {
+              return { ingredientId: localIng.id, grams: Number(ri.g) || 0 };
+            } else {
+              // Se l'ingrediente non esiste proprio, lo crea al volo
+              const newIngId = Date.now().toString() + Math.random().toString(36).slice(2, 6);
+              pantry.unshift({
+                id: newIngId,
+                name: refIng.n,
+                icon: refIng.ic || '🌿',
+                barcode: refIng.b || '',
+                kcal: Number(refIng.k) || 0,
+                prot: Number(refIng.p) || 0,
+                carb: Number(refIng.c) || 0,
+                fat: Number(refIng.f) || 0
+              });
+              return { ingredientId: newIngId, grams: Number(ri.g) || 0 };
+            }
+          }).filter(Boolean);
+
+          if (mappedItems.length > 0) {
+            recipes.unshift({
+              id: Date.now().toString() + Math.random().toString(36).slice(2, 6),
+              name: rec.n,
+              icon: rec.ic || '🍳',
+              items: mappedItems
+            });
+            importedRecCount++;
+          }
+        }
+      });
+
+      persist();
+      dismissSharedImport();
+
+      if (pendingSharedPayload.t === 'rec') {
+        switchTab('ingredients');
+        setMainTab('recipes');
+      } else {
+        switchTab('ingredients');
+        setMainTab('ingredients');
+      }
     }
 
     function openGlobalAddModal() {
@@ -883,10 +1599,19 @@
             let names = [...new Set(diary.filter(e => e.meal === meal).map(e => e.name))];
             let matched = pantry.filter(i => names.includes(i.name) && i.name.toLowerCase().includes(q));
             const card = document.createElement('div'); card.className = 'card';
-            let rows = matched.length === 0 ? `<div style="font-size:13px; color:var(--muted);">No ingredients for ${meal}</div>` : matched.map(i => {
-              const d = document.createElement('div'); d.appendChild(createIngredientRow(i)); return d.innerHTML;
-            }).join('');
-            card.innerHTML = `<div style="font-size: 17px; font-weight: 700; margin-bottom: 10px;">${meal}</div>${rows}`;
+            const header = document.createElement('div');
+            header.style.cssText = 'font-size: 17px; font-weight: 700; margin-bottom: 10px;';
+            header.innerText = meal;
+            card.appendChild(header);
+
+            if (matched.length === 0) {
+              const empty = document.createElement('div');
+              empty.style.cssText = 'font-size:13px; color:var(--muted);';
+              empty.innerText = `No ingredients for ${meal}`;
+              card.appendChild(empty);
+            } else {
+              matched.forEach(i => card.appendChild(createIngredientRow(i)));
+            }
             container.appendChild(card);
           });
         }
@@ -910,10 +1635,19 @@
             let names = [...new Set(diary.filter(e => e.meal === meal && e.isRecipe).map(e => e.name))];
             let matched = recipes.filter(r => names.includes(r.name) && r.name.toLowerCase().includes(q));
             const card = document.createElement('div'); card.className = 'card';
-            let rows = matched.length === 0 ? `<div style="font-size:13px; color:var(--muted);">No recipes logged for ${meal}</div>` : matched.map(r => {
-              const d = document.createElement('div'); d.appendChild(createRecipeRow(r)); return d.innerHTML;
-            }).join('');
-            card.innerHTML = `<div style="font-size: 17px; font-weight: 700; margin-bottom: 10px;">${meal}</div>${rows}`;
+            const header = document.createElement('div');
+            header.style.cssText = 'font-size: 17px; font-weight: 700; margin-bottom: 10px;';
+            header.innerText = meal;
+            card.appendChild(header);
+
+            if (matched.length === 0) {
+              const empty = document.createElement('div');
+              empty.style.cssText = 'font-size:13px; color:var(--muted);';
+              empty.innerText = `No recipes logged for ${meal}`;
+              card.appendChild(empty);
+            } else {
+              matched.forEach(r => card.appendChild(createRecipeRow(r)));
+            }
             container.appendChild(card);
           });
         }
@@ -921,37 +1655,47 @@
     }
 
     function createIngredientRow(item) {
+      const isSelected = selectedPantryIds.has(item.id);
       const div = document.createElement('div');
-      div.className = 'pantry-item';
+      div.className = 'pantry-item' + (isSelected ? ' selected' : '');
+      const iconContent = isSelected
+        ? `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : (item.icon || '🌿');
+
       div.innerHTML = `
-        <div style="display:flex; align-items:center; flex:1;">
-          <div class="food-icon">${item.icon || '🌿'}</div>
-          <div>
+        <div style="display:flex; align-items:center; flex:1; min-width:0;">
+          <div class="food-icon">${iconContent}</div>
+          <div style="min-width:0;">
             <div class="food-name">${item.name}</div>
             <div class="food-meta">${item.prot}p · ${item.carb}c · ${item.fat}f per 100g</div>
           </div>
         </div>
-        <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
+        <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(item.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal</span></div>
       `;
-      div.onclick = () => openEditIngredientModal(item);
+      attachLongPressHandlers(div, item.id, () => openEditIngredientModal(item));
       return div;
     }
 
     function createRecipeRow(recipe) {
+      const isSelected = selectedPantryIds.has(recipe.id);
       let totals = calculateRecipeTotals(recipe);
       const div = document.createElement('div');
-      div.className = 'pantry-item';
+      div.className = 'pantry-item' + (isSelected ? ' selected' : '');
+      const iconContent = isSelected
+        ? `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        : (recipe.icon || '🍳');
+
       div.innerHTML = `
-        <div style="display:flex; align-items:center; flex:1;">
-          <div class="food-icon">${recipe.icon || '🍳'}</div>
-          <div>
+        <div style="display:flex; align-items:center; flex:1; min-width:0;">
+          <div class="food-icon">${iconContent}</div>
+          <div style="min-width:0;">
             <div class="food-name">${recipe.name}</div>
             <div class="food-meta">${recipe.items.length} ingredients · Total weight: ${totals.totalGrams}g</div>
           </div>
         </div>
-        <div style="text-align:right;"><strong style="color:var(--text);">${Math.round(totals.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal tot</span></div>
+        <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(totals.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal tot</span></div>
       `;
-      div.onclick = () => openEditRecipeModal(recipe);
+      attachLongPressHandlers(div, recipe.id, () => openEditRecipeModal(recipe));
       return div;
     }
 
@@ -1590,6 +2334,7 @@
 
     applyTheme();
     renderDiary();
+    checkIncomingSharedData();
   </script>
 </body>
 </html>
