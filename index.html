@@ -978,6 +978,7 @@
         reorderSectionsTitle: "Reorder Sections",
         reorderSectionsSubtitle: "Organize the order of sections in the statistics view.",
         saveOrder: "Save Order",
+        years: "y/o",
         biaCategories: {
           kilograms: "Mass (kg)",
           liters: "Water (L)",
@@ -1161,6 +1162,7 @@
         reorderSectionsTitle: "Riordina Sezioni",
         reorderSectionsSubtitle: "Organizza l'ordine delle sezioni nelle statistiche.",
         saveOrder: "Salva Ordine",
+        years: "anni",
         biaCategories: {
           kilograms: "Masse (kg)",
           liters: "Acqua (L)",
@@ -1344,6 +1346,7 @@
         reorderSectionsTitle: "Reordenar Secciones",
         reorderSectionsSubtitle: "Organiza el orden de las secciones en estadísticas.",
         saveOrder: "Guardar Orden",
+        years: "años",
         biaCategories: {
           kilograms: "Masas (kg)",
           liters: "Agua (L)",
@@ -3686,7 +3689,7 @@
 
       wrapper.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted);">
-          <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} anni, ${bodygramProfile.height}cm)</span>
+          <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} ${t('years')}, ${bodygramProfile.height}cm)</span>
           <span style="cursor: pointer; color: var(--green); font-weight: 600;" onclick="openBodygramSetupModal()">${t('editProfile')}</span>
         </div>
 
