@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Daily Plate" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Daily Plate - Clinical Nutrition</title>
+  <title>Daily Plate</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon_apple.png" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -312,10 +312,10 @@
     <div class="header">
       <h1 class="page-h1" id="current-date-label">Today</h1>
       <div style="display: flex; gap: 8px;">
-        <button class="circle-btn" onclick="openTutorialModal()" title="Help & Tutorial">
+        <button class="circle-btn" onclick="openTutorialModal()" title="Guida & Tutorial">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
         </button>
-        <button class="circle-btn" onclick="openSettingsModal()" title="Settings">
+        <button class="circle-btn" onclick="openSettingsModal()" title="Impostazioni">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
         </button>
       </div>
@@ -329,23 +329,23 @@
       </div>
 
       <div class="card">
-        <div class="kcal-hero" onclick="switchTab('stats')" title="View Statistics">
+        <div class="kcal-hero" onclick="switchTab('stats')" title="Vedi Statistiche">
           <span class="kcal-big" id="tot-kcal">0</span>
-          <span class="kcal-label" data-i18n="kcalToday">kcal today ↗</span>
+          <span class="kcal-label" data-i18n="kcalToday">kcal oggi ↗</span>
         </div>
         <div class="macro-grid">
           <div class="macro-box">
-            <span class="macro-name" data-i18n="protein">Protein</span>
+            <span class="macro-name" data-i18n="protein">Proteine</span>
             <span class="macro-val" id="tot-prot">0g</span>
             <span class="macro-target" id="target-prot" style="display:none;"></span>
           </div>
           <div class="macro-box">
-            <span class="macro-name" data-i18n="carbs">Carbs</span>
+            <span class="macro-name" data-i18n="carbs">Carboidrati</span>
             <span class="macro-val" id="tot-carb">0g</span>
             <span class="macro-target" id="target-carb" style="display:none;"></span>
           </div>
           <div class="macro-box">
-            <span class="macro-name" data-i18n="fat">Fat</span>
+            <span class="macro-name" data-i18n="fat">Grassi</span>
             <span class="macro-val" id="tot-fat">0g</span>
             <span class="macro-target" id="target-fat" style="display:none;"></span>
           </div>
@@ -360,38 +360,38 @@
   <div id="view-ingredients" class="view">
     <div class="header">
       <div style="display: flex; align-items: center; gap: 10px;">
-        <button class="circle-btn" id="btn-cancel-selection" onclick="clearSelection()" title="Cancel Selection" style="display: none;">✕</button>
-        <h1 class="page-h1" id="pantry-header-title">Ingredients</h1>
+        <button class="circle-btn" id="btn-cancel-selection" onclick="clearSelection()" title="Annulla Selezione" style="display: none;">✕</button>
+        <h1 class="page-h1" id="pantry-header-title">Ingredienti</h1>
       </div>
 
       <div id="pantry-default-actions" style="display: flex; gap: 8px;">
-        <button class="circle-btn" onclick="openPantryStatsModal()" title="Pantry & Recipes Statistics">
+        <button class="circle-btn" onclick="openPantryStatsModal()" title="Statistiche Dispensa e Ricette">
           <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
         </button>
-        <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scan Barcode">
+        <button class="circle-btn" id="btn-scan-pantry" onclick="startScannerForPantry()" title="Scansiona Codice a Barre">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </button>
-        <button class="circle-btn" onclick="openGlobalAddModal()" title="Add New">
+        <button class="circle-btn" onclick="openGlobalAddModal()" title="Aggiungi Nuovo">
           <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </button>
       </div>
 
       <div id="pantry-selection-actions" class="selection-menu-wrapper" style="display: none;">
-        <button class="circle-btn" id="btn-selection-menu" onclick="toggleSelectionMenu(event)" title="Options">
+        <button class="circle-btn" id="btn-selection-menu" onclick="toggleSelectionMenu(event)" title="Opzioni">
           <svg viewBox="0 0 24 24"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
         </button>
         <div class="selection-dropdown" id="selection-dropdown">
           <button class="dropdown-item" onclick="shareSelectedItems()">
             <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
-            <span data-i18n="shareSelected">Share Selected</span>
+            <span data-i18n="shareSelected">Condividi Selezionati</span>
           </button>
           <button class="dropdown-item" onclick="selectAllVisible()">
             <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
-            <span data-i18n="selectAll">Select All</span>
+            <span data-i18n="selectAll">Seleziona Tutti</span>
           </button>
           <button class="dropdown-item danger" onclick="deleteSelectedItems()">
             <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
-            <span data-i18n="deleteSelected">Delete Selected</span>
+            <span data-i18n="deleteSelected">Elimina Selezionati</span>
           </button>
         </div>
       </div>
@@ -399,17 +399,17 @@
 
     <div class="container">
       <div class="main-type-switch">
-        <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')" data-i18n="ingredientsTab">Ingredients</button>
-        <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')" data-i18n="recipesTab">Recipes</button>
+        <button class="main-type-btn active" id="p-tab-ing" onclick="setMainTab('ingredients')" data-i18n="ingredientsTab">Ingredienti</button>
+        <button class="main-type-btn" id="p-tab-rec" onclick="setMainTab('recipes')" data-i18n="recipesTab">Ricette</button>
       </div>
 
       <div class="pantry-controls">
-        <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')" data-i18n="allTab">All</div>
-        <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')" data-i18n="groupByMealTab">Group by Meal</div>
+        <div class="pantry-tab-btn active" id="pantry-tab-all" onclick="setPantryView('all')" data-i18n="allTab">Tutti</div>
+        <div class="pantry-tab-btn" id="pantry-tab-meals" onclick="setPantryView('meals')" data-i18n="groupByMealTab">Raggruppa per Pasto</div>
       </div>
 
       <div class="input-group" style="margin-bottom: 14px;">
-        <input type="text" id="pantry-search" class="input-field" placeholder="Search..." oninput="renderPantrySection()" data-i18n-placeholder="searchPlaceholder" />
+        <input type="text" id="pantry-search" class="input-field" placeholder="Cerca..." oninput="renderPantrySection()" data-i18n-placeholder="searchPlaceholder" />
       </div>
 
       <div id="pantry-content-container"></div>
@@ -419,15 +419,15 @@
   <!-- VIEW 3: STATS -->
   <div id="view-stats" class="view">
     <div class="header">
-      <h1 class="page-h1" data-i18n="statsTitle">Statistics</h1>
+      <h1 class="page-h1" data-i18n="statsTitle">Statistiche</h1>
       <div style="display: flex; gap: 8px;">
-        <button class="circle-btn" onclick="openReorderStatsModal()" title="Reorder Sections">
+        <button class="circle-btn" onclick="openReorderStatsModal()" title="Riordina Sezioni">
           <svg viewBox="0 0 24 24"><path d="M17 3a2.828 2.828 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"></path></svg>
         </button>
-        <button class="circle-btn" onclick="exportBackup()" title="Export JSON Backup">
+        <button class="circle-btn" onclick="exportBackup()" title="Esporta Backup JSON">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
         </button>
-        <button class="circle-btn" onclick="document.getElementById('import-file').click()" title="Import JSON Backup">
+        <button class="circle-btn" onclick="document.getElementById('import-file').click()" title="Importa Backup JSON">
           <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
         </button>
         <input type="file" id="import-file" accept=".json" style="display:none" onchange="importBackup(event)" />
@@ -436,8 +436,8 @@
 
     <div class="container">
       <div class="main-type-switch">
-        <button class="main-type-btn active" id="s-tab-nutrition" onclick="setStatsTab('nutrition')" data-i18n="nutritionTab">Nutrition</button>
-        <button class="main-type-btn" id="s-tab-body" onclick="setStatsTab('body')" data-i18n="bodyTab">Body</button>
+        <button class="main-type-btn active" id="s-tab-nutrition" onclick="setStatsTab('nutrition')" data-i18n="nutritionTab">Nutrizione</button>
+        <button class="main-type-btn" id="s-tab-body" onclick="setStatsTab('body')" data-i18n="bodyTab">Corpo</button>
       </div>
       <div id="stats-dynamic-container"></div>
     </div>
@@ -447,15 +447,15 @@
   <div class="bottom-nav">
     <div class="nav-item active" id="nav-diary" onclick="switchTab('diary')">
       <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
-      <span data-i18n="navDiary">Diary</span>
+      <span data-i18n="navDiary">Diario</span>
     </div>
     <div class="nav-item" id="nav-ingredients" onclick="switchTab('ingredients')">
       <svg viewBox="0 0 24 24"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
-      <span data-i18n="navPantry">Pantry & Recipes</span>
+      <span data-i18n="navPantry">Dispensa & Ricette</span>
     </div>
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')">
       <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg>
-      <span data-i18n="navStats">Stats</span>
+      <span data-i18n="navStats">Statistiche</span>
     </div>
   </div>
 
@@ -463,11 +463,11 @@
   <div class="modal-backdrop" id="modal-pantry-stats">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="pantryStatsTitle">Pantry & Recipes Overview</span>
+        <span class="modal-header-title" data-i18n="pantryStatsTitle">Panoramica Dispensa</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div id="pantry-stats-content" style="max-height: 60vh; overflow-y: auto; margin-bottom: 16px;"></div>
-      <button class="btn-primary" onclick="closeModals()" data-i18n="close">Close</button>
+      <button class="btn-primary" onclick="closeModals()" data-i18n="close">Chiudi</button>
     </div>
   </div>
 
@@ -475,14 +475,14 @@
   <div class="modal-backdrop" id="modal-reorder-stats">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="reorderSectionsTitle">Reorder Statistics Sections</span>
+        <span class="modal-header-title" data-i18n="reorderSectionsTitle">Riordina Sezioni Statistiche</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <p style="font-size: 13px; color: var(--muted); margin-top: 0; margin-bottom: 16px;" data-i18n="reorderSectionsSubtitle">
-        Use the up and down arrows to arrange how sections appear in your stats view.
+        Usa le frecce per decidere l'ordine delle sezioni nella schermata statistiche.
       </p>
       <div class="reorder-list" id="reorder-list-container"></div>
-      <button class="btn-primary" onclick="saveStatsOrder()" data-i18n="saveOrder">Save Order</button>
+      <button class="btn-primary" onclick="saveStatsOrder()" data-i18n="saveOrder">Salva Ordine</button>
     </div>
   </div>
 
@@ -490,31 +490,31 @@
   <div class="modal-backdrop" id="modal-bodygram-setup">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0; position: static;">
-        <span class="modal-header-title" data-i18n="setupBodygramProfile">Setup Bodygram Profile</span>
+        <span class="modal-header-title" data-i18n="setupBodygramProfile">Configura Profilo BIA</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="input-group">
-        <label data-i18n="nameLabel">Name</label>
-        <input type="text" id="bg-profile-name" class="input-field" placeholder="e.g. Mario Rossi" />
+        <label data-i18n="nameLabel">Nome</label>
+        <input type="text" id="bg-profile-name" class="input-field" placeholder="es. Mario Rossi" />
       </div>
       <div class="row-2">
         <div class="input-group">
-          <label data-i18n="genderLabel">Gender</label>
+          <label data-i18n="genderLabel">Sesso</label>
           <select id="bg-profile-gender" class="input-field">
-            <option value="M" data-i18n="genderMale">Male</option>
-            <option value="F" data-i18n="genderFemale">Female</option>
+            <option value="M" data-i18n="genderMale">Maschio</option>
+            <option value="F" data-i18n="genderFemale">Femmina</option>
           </select>
         </div>
         <div class="input-group">
-          <label data-i18n="heightLabel">Height (cm)</label>
+          <label data-i18n="heightLabel">Altezza (cm)</label>
           <input type="number" id="bg-profile-height" class="input-field" inputmode="decimal" placeholder="175" />
         </div>
       </div>
       <div class="input-group">
-        <label data-i18n="birthDateLabel">Birth Date</label>
+        <label data-i18n="birthDateLabel">Data di Nascita</label>
         <input type="date" id="bg-profile-dob" class="input-field" />
       </div>
-      <button class="btn-primary" onclick="saveBodygramProfile()" data-i18n="saveProfile">Save Profile</button>
+      <button class="btn-primary" onclick="saveBodygramProfile()" data-i18n="saveProfile">Salva Profilo</button>
     </div>
   </div>
 
@@ -522,40 +522,40 @@
   <div class="modal-backdrop" id="modal-bodygram-exam">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="bia-modal-title" data-i18n="newBiaExam">New BIA Exam</span>
+        <span class="modal-header-title" id="bia-modal-title" data-i18n="newBiaExam">Nuovo Esame BIA</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="bia-edit-id" />
       <div class="input-group">
-        <label data-i18n="examDateLabel">Exam Date</label>
+        <label data-i18n="examDateLabel">Data Esame</label>
         <input type="date" id="bia-date" class="input-field" />
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.weight">Total Body Mass (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.pa">Phase Angle (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.weight">Peso Totale (kg)</label><input type="number" id="bia-weight" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.pa">Angolo di Fase (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.tbw">TBW (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.ecw">ECW (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tbw">Acqua Totale - TBW (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ecw">Acqua Extracellulare - ECW (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.icw">ICW (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.ffm">FFM (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.icw">Acqua Intracellulare - ICW (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ffm">Massa Magra - FFM (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.fm">FM (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.bcm">BCM (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.fm">Massa Grassa - FM (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bcm">Massa Cellulare - BCM (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.smm">SMM (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.asmm">ASMM (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.smm">Massa Muscolare - SMM (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.asmm">Massa Muscolare Arti - ASMM (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.bmr">BMR (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.tee">TDEE (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bmr">Metabolismo Basale - BMR (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tee">Dispendio Energetico - TDEE (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Save Exam</button>
-      <button class="btn-danger" id="btn-delete-bia" onclick="deleteCurrentBiaExam()" style="display:none;" data-i18n="deleteExam">Delete Exam</button>
+      <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Salva Esame</button>
+      <button class="btn-danger" id="btn-delete-bia" onclick="deleteCurrentBiaExam()" style="display:none;" data-i18n="deleteExam">Elimina Esame</button>
     </div>
   </div>
 
@@ -563,11 +563,11 @@
   <div class="modal-backdrop" id="modal-bia-details">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="bia-detail-title" data-i18n="examDetails">Exam Details</span>
+        <span class="modal-header-title" id="bia-detail-title" data-i18n="examDetails">Dettagli Esame</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div id="bia-detail-content" style="max-height: 50vh; overflow-y: auto; margin-bottom: 16px;"></div>
-      <button class="btn-danger" onclick="deleteExamFromDetail()" data-i18n="deleteExam">Delete Exam</button>
+      <button class="btn-danger" onclick="deleteExamFromDetail()" data-i18n="deleteExam">Elimina Esame</button>
     </div>
   </div>
 
@@ -575,11 +575,11 @@
   <div class="modal-backdrop" id="modal-tutorial">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="tutTitle">App Guide & Tutorial</span>
+        <span class="modal-header-title" data-i18n="tutTitle">Guida dell'App</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div style="font-size: 13px; color: var(--muted); margin-bottom: 16px;" data-i18n="tutSubtitle">
-        Tap any topic below to learn how to use every feature of Daily Plate.
+        Tocca un argomento per scoprire come usare ogni funzione di Daily Plate.
       </div>
       <div id="tutorial-accordion-container"></div>
     </div>
@@ -589,21 +589,21 @@
   <div class="modal-backdrop" id="modal-import-shared">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 14px 0; position: static;">
-        <span class="modal-header-title" id="import-modal-title" data-i18n="importItems">Import Items</span>
+        <span class="modal-header-title" id="import-modal-title" data-i18n="importItems">Importa Elementi</span>
         <button class="circle-btn" onclick="dismissSharedImport()">✕</button>
       </div>
       <p id="import-modal-subtitle" style="font-size: 14px; color: var(--muted); margin-top: 0; margin-bottom: 12px; line-height: 1.4;" data-i18n="importSubtitle">
-        Review incoming items and select which ones to add.
+        Controlla gli elementi in arrivo e seleziona quelli da aggiungere.
       </p>
       <div id="import-sections-container"></div>
       <div class="row-2" style="margin-top: 12px;">
         <button class="btn-danger" onclick="dismissSharedImport()" style="margin-bottom: 0;">
           <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-          <span data-i18n="cancel">Cancel</span>
+          <span data-i18n="cancel">Annulla</span>
         </button>
         <button class="btn-primary" onclick="confirmSharedImport()" style="margin-bottom: 0;">
           <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span data-i18n="importSelected">Import Selected</span>
+          <span data-i18n="importSelected">Importa Selezionati</span>
         </button>
       </div>
     </div>
@@ -613,43 +613,43 @@
   <div class="modal-backdrop" id="modal-settings">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="settingsTitle">Settings</span>
+        <span class="modal-header-title" data-i18n="settingsTitle">Impostazioni</span>
         <button class="circle-btn" onclick="closeModalsSettings()">✕</button>
       </div>
       
-      <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Display & Appearance</div>
+      <div class="settings-section-title" style="margin-top:0;" data-i18n="displayAppearance">Aspetto</div>
       <div class="input-group" style="margin-bottom: 14px;">
-        <label data-i18n="languageLabel">Language</label>
+        <label data-i18n="languageLabel">Lingua</label>
         <select id="setting-language" class="input-field" onchange="previewSettingsChange()">
-          <option value="en">English (Clinical)</option>
-          <option value="it">Italiano (Clinico)</option>
-          <option value="es">Español (Clínico)</option>
+          <option value="en">English</option>
+          <option value="it">Italiano</option>
+          <option value="es">Español</option>
         </select>
       </div>
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;" data-i18n="darkTheme">Dark Theme</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="darkTheme">Tema Scurito</span>
         <label class="switch"><input type="checkbox" id="setting-dark-mode" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;" data-i18n="showIconsDiary">Show Emoji Icons in Diary</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="showIconsDiary">Mostra Icone Emoji nel Diario</span>
         <label class="switch"><input type="checkbox" id="setting-show-icons" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
       <div class="toggle-row">
-        <span style="font-size: 15px; font-weight: 500;" data-i18n="showMacroTargets">Show Macro Targets</span>
+        <span style="font-size: 15px; font-weight: 500;" data-i18n="showMacroTargets">Mostra Obiettivi Macro</span>
         <label class="switch"><input type="checkbox" id="setting-show-targets" onchange="previewSettingsChange()" /><span class="slider"></span></label>
       </div>
 
-      <div class="settings-section-title" data-i18n="accentColor">Accent Color</div>
+      <div class="settings-section-title" data-i18n="accentColor">Colore Principale</div>
       <div class="color-picker-row" id="color-picker-container"></div>
 
-      <div class="settings-section-title" data-i18n="dailyMacroTargets">Daily Macro Targets</div>
+      <div class="settings-section-title" data-i18n="dailyMacroTargets">Obiettivi Macronutrienti Giornalieri</div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="protG">Protein (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
-        <div class="input-group"><label data-i18n="carbG">Carbs (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label data-i18n="protG">Proteine (g)</label><input type="number" id="t-prot" class="input-field" inputmode="decimal" /></div>
+        <div class="input-group"><label data-i18n="carbG">Carboidrati (g)</label><input type="number" id="t-carb" class="input-field" inputmode="decimal" /></div>
       </div>
-      <div class="input-group"><label data-i18n="fatG">Fat (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
+      <div class="input-group"><label data-i18n="fatG">Grassi (g)</label><input type="number" id="t-fat" class="input-field" inputmode="decimal" /></div>
 
-      <button class="btn-primary" onclick="saveSettings()" style="margin-top: 6px;" data-i18n="saveSettings">Save Settings</button>
+      <button class="btn-primary" onclick="saveSettings()" style="margin-top: 6px;" data-i18n="saveSettings">Salva Impostazioni</button>
     </div>
   </div>
 
@@ -657,22 +657,22 @@
   <div class="modal-backdrop" id="modal-picker">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="picker-modal-title">Select Item</span>
+        <span class="modal-header-title" id="picker-modal-title">Seleziona Elemento</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="pantry-controls" style="margin-bottom: 12px;">
-        <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')" data-i18n="ingredientsTab">Ingredients</div>
-        <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')" data-i18n="recipesTab">Recipes</div>
+        <div class="pantry-tab-btn active" id="pick-tab-ing" onclick="setPickerMode('ingredients')" data-i18n="ingredientsTab">Ingredienti</div>
+        <div class="pantry-tab-btn" id="pick-tab-rec" onclick="setPickerMode('recipes')" data-i18n="recipesTab">Ricette</div>
       </div>
       <div class="search-row-flex">
-        <input type="text" id="picker-search" class="input-field" placeholder="Search..." oninput="renderPickerList()" style="margin-bottom:0;" data-i18n-placeholder="searchPlaceholder" />
-        <div class="quick-add-icon-btn" onclick="startScannerForPicker()" title="Scan Barcode">
+        <input type="text" id="picker-search" class="input-field" placeholder="Cerca..." oninput="renderPickerList()" style="margin-bottom:0;" data-i18n-placeholder="searchPlaceholder" />
+        <div class="quick-add-icon-btn" onclick="startScannerForPicker()" title="Scansiona Codice a Barre">
           <svg viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"></path><circle cx="12" cy="13" r="4"></circle></svg>
         </div>
-        <div class="quick-add-icon-btn" onclick="openNewIngredientFromPicker()" title="Add New Ingredient">
+        <div class="quick-add-icon-btn" onclick="openNewIngredientFromPicker()" title="Aggiungi Ingrediente">
           <svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
         </div>
-        <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Quick Add">
+        <div class="quick-add-icon-btn" onclick="openQuickAddModal()" title="Aggiunta Rapida">
           <svg viewBox="0 0 24 24"><polyline points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polyline></svg>
         </div>
       </div>
@@ -684,23 +684,23 @@
   <div class="modal-backdrop" id="modal-quick-add">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0; position: static;">
-        <span class="modal-header-title" data-i18n="quickAddTitle">Quick Add</span>
+        <span class="modal-header-title" data-i18n="quickAddTitle">Aggiunta Rapida</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="input-group">
-        <label data-i18n="foodMealName">Food / Meal Name</label>
-        <input type="text" id="qa-name" class="input-field" placeholder="e.g. Snack bar, Restaurant meal" data-i18n-placeholder="quickAddPlaceholder" />
+        <label data-i18n="foodMealName">Nome Alimento / Pasto</label>
+        <input type="text" id="qa-name" class="input-field" placeholder="es. Snack, Pasto fuori casa" data-i18n-placeholder="quickAddPlaceholder" />
       </div>
       <div class="input-group">
-        <label data-i18n="caloriesKcal">Calories (kcal) *</label>
+        <label data-i18n="caloriesKcal">Calorie (kcal) *</label>
         <input type="number" id="qa-kcal" class="input-field" inputmode="decimal" placeholder="0" />
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="protG">Protein (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label data-i18n="carbG">Carbs (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="protG">Proteine (g)</label><input type="number" id="qa-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="carbG">Carboidrati (g)</label><input type="number" id="qa-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <div class="input-group"><label data-i18n="fatG">Fat (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
-      <button class="btn-primary" onclick="confirmQuickAdd()" data-i18n="addToDiary">Add to Diary</button>
+      <div class="input-group"><label data-i18n="fatG">Grassi (g)</label><input type="number" id="qa-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
+      <button class="btn-primary" onclick="confirmQuickAdd()" data-i18n="addToDiary">Aggiungi al Diario</button>
     </div>
   </div>
 
@@ -708,42 +708,42 @@
   <div class="modal-backdrop" id="modal-grams">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0; position: static;">
-        <span class="modal-header-title" id="grams-modal-title">Log Item</span>
+        <span class="modal-header-title" id="grams-modal-title">Registra Elemento</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="card" style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; background: var(--macro-bg);">
         <div class="food-icon" id="grams-preview-icon" style="width: 52px; height: 52px; font-size: 26px; border-radius: 16px;">🌿</div>
         <div style="flex: 1; min-width: 0;">
-          <div id="grams-food-name" style="font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Name</div>
+          <div id="grams-food-name" style="font-size: 18px; font-weight: 700; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">Nome</div>
           <div id="grams-food-base-meta" style="font-size: 13px; color: var(--muted); margin-top: 3px;">Per 100g: 0 kcal</div>
         </div>
       </div>
       <div class="card" style="margin-bottom: 20px; background: var(--card); border: 1px solid var(--border);">
-        <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;" data-i18n="livePreview">Live Preview</div>
+        <div style="font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 10px; letter-spacing: 0.5px;" data-i18n="livePreview">Anteprima in Tempo Reale</div>
         <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 12px;">
           <span style="font-size: 32px; font-weight: 800; color: var(--green); line-height: 1;" id="preview-kcal">0</span>
-          <span style="font-size: 14px; color: var(--muted); font-weight: 600;" data-i18n="totalCalories">Total Calories (kcal)</span>
+          <span style="font-size: 14px; color: var(--muted); font-weight: 600;" data-i18n="totalCalories">Calorie Totali (kcal)</span>
         </div>
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center;">
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="proteinUpper">PROTEIN</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="proteinUpper">PROTEINE</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-prot">0g</span>
           </div>
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="carbsUpper">CARBS</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="carbsUpper">CARBOIDRATI</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-carb">0g</span>
           </div>
           <div style="background: var(--macro-bg); padding: 8px; border-radius: 10px;">
-            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="fatUpper">FAT</span>
+            <span style="font-size: 10px; color: var(--muted); display: block;" data-i18n="fatUpper">GRASSI</span>
             <span style="font-size: 15px; font-weight: 700; color: var(--text);" id="preview-fat">0g</span>
           </div>
         </div>
       </div>
       <div class="input-group">
-        <label id="grams-label-text" data-i18n="quantityGrams">Quantity (Grams)</label>
+        <label id="grams-label-text" data-i18n="quantityGrams">Quantità (Grammi)</label>
         <input type="number" id="input-grams" class="input-field" value="100" inputmode="decimal" oninput="updateGramsPreview()" />
       </div>
-      <button class="btn-primary" onclick="confirmAddEntry()" data-i18n="confirmAndLog">Confirm & Log</button>
+      <button class="btn-primary" onclick="confirmAddEntry()" data-i18n="confirmAndLog">Conferma e Registra</button>
     </div>
   </div>
 
@@ -751,25 +751,25 @@
   <div class="modal-backdrop" id="modal-new-ing">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="ing-modal-title">New Ingredient</span>
+        <span class="modal-header-title" id="ing-modal-title">Nuovo Ingrediente</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="ing-edit-id" />
       <div class="row-2" style="grid-template-columns: 80px 1fr;">
-        <div class="input-group"><label data-i18n="emojiLabel">Emoji</label><input type="text" id="ing-icon" class="input-field" style="text-align:center; font-size:20px;" value="🌿" maxlength="4" /></div>
-        <div class="input-group"><label data-i18n="nameLabel">Name</label><input type="text" id="ing-name" class="input-field" placeholder="e.g. Chicken breast" /></div>
+        <div class="input-group"><label data-i18n="emojiLabel">Icona</label><input type="text" id="ing-icon" class="input-field" style="text-align:center; font-size:20px;" value="🌿" maxlength="4" /></div>
+        <div class="input-group"><label data-i18n="nameLabel">Nome</label><input type="text" id="ing-name" class="input-field" placeholder="es. Petto di pollo" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="barcodeLabel">Barcode</label><input type="text" id="ing-barcode" class="input-field" placeholder="Optional" /></div>
-        <div class="input-group"><label data-i18n="kcalLabel">Calories (kcal)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="barcodeLabel">Codice a Barre</label><input type="text" id="ing-barcode" class="input-field" placeholder="Opzionale" /></div>
+        <div class="input-group"><label data-i18n="kcalLabel">Calorie (kcal / 100g)</label><input type="number" id="ing-kcal" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <div class="row-2" style="grid-template-columns: 1fr 1fr 1fr;">
-        <div class="input-group"><label data-i18n="protShort">Protein</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label data-i18n="carbShort">Carbs</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label data-i18n="fatShort">Fat</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="protShort">Proteine</label><input type="number" id="ing-prot" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="carbShort">Carbo</label><input type="number" id="ing-carb" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="fatShort">Grassi</label><input type="number" id="ing-fat" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
-      <button class="btn-primary" onclick="saveIngredientData()" data-i18n="saveIngredient">Save Ingredient</button>
-      <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;" data-i18n="deleteIngredient">Delete Ingredient</button>
+      <button class="btn-primary" onclick="saveIngredientData()" data-i18n="saveIngredient">Salva Ingrediente</button>
+      <button class="btn-danger" id="btn-delete-ing" onclick="deleteCurrentIngredient()" style="display:none;" data-i18n="deleteIngredient">Elimina Ingrediente</button>
     </div>
   </div>
 
@@ -777,19 +777,19 @@
   <div class="modal-backdrop" id="modal-recipe">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="rec-modal-title">New Recipe</span>
+        <span class="modal-header-title" id="rec-modal-title">Nuova Ricetta</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="rec-edit-id" />
       <div class="row-2" style="grid-template-columns: 80px 1fr;">
-        <div class="input-group"><label data-i18n="emojiLabel">Emoji</label><input type="text" id="rec-icon" class="input-field" style="text-align:center; font-size:20px;" value="🍳" maxlength="4" /></div>
-        <div class="input-group"><label data-i18n="recipeNameLabel">Recipe Name</label><input type="text" id="rec-name" class="input-field" placeholder="e.g. Protein Pancake" /></div>
+        <div class="input-group"><label data-i18n="emojiLabel">Icona</label><input type="text" id="rec-icon" class="input-field" style="text-align:center; font-size:20px;" value="🍳" maxlength="4" /></div>
+        <div class="input-group"><label data-i18n="recipeNameLabel">Nome Ricetta</label><input type="text" id="rec-name" class="input-field" placeholder="es. Pancake Proteico" /></div>
       </div>
-      <div class="settings-section-title" style="margin-top:0;" data-i18n="ingredientsInsideRecipe">Ingredients inside Recipe</div>
+      <div class="settings-section-title" style="margin-top:0;" data-i18n="ingredientsInsideRecipe">Ingredienti della Ricetta</div>
       <div id="recipe-ingredients-builder" style="margin-bottom: 14px; max-height: 30vh; overflow-y: auto;"></div>
-      <button class="btn-primary" onclick="openAddIngredientToRecipeModal()" style="background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; margin-bottom: 14px;" data-i18n="addIngredientBtn">+ Add Ingredient</button>
-      <button class="btn-primary" onclick="saveRecipeData()" data-i18n="saveRecipe">Save Recipe</button>
-      <button class="btn-danger" id="btn-delete-rec" onclick="deleteCurrentRecipe()" style="display:none;" data-i18n="deleteRecipe">Delete Recipe</button>
+      <button class="btn-primary" onclick="openAddIngredientToRecipeModal()" style="background: var(--card); color: var(--text); border: 1px solid var(--border); box-shadow: none; margin-bottom: 14px;" data-i18n="addIngredientBtn">+ Aggiungi Ingrediente</button>
+      <button class="btn-primary" onclick="saveRecipeData()" data-i18n="saveRecipe">Salva Ricetta</button>
+      <button class="btn-danger" id="btn-delete-rec" onclick="deleteCurrentRecipe()" style="display:none;" data-i18n="deleteRecipe">Elimina Ricetta</button>
     </div>
   </div>
 
@@ -797,7 +797,7 @@
   <div class="modal-backdrop" id="modal-rec-add-ing">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="selectIngredient">Select Ingredient</span>
+        <span class="modal-header-title" id="selectIngredient">Seleziona Ingrediente</span>
         <button class="circle-btn" onclick="document.getElementById('modal-rec-add-ing').classList.remove('open')">✕</button>
       </div>
       <div id="rec-add-ing-list" style="max-height: 40vh; overflow-y: auto; margin-bottom: 16px;"></div>
@@ -808,11 +808,11 @@
   <div class="modal-backdrop" id="modal-scanner">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" data-i18n="scanBarcode">Scan Barcode</span>
+        <span class="modal-header-title" data-i18n="scanBarcode">Scansiona Codice a Barre</span>
         <button class="circle-btn" onclick="stopScanner()">✕</button>
       </div>
       <div id="reader"></div>
-      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);" data-i18n="alignBarcode">Align barcode...</p>
+      <p id="scanner-status" style="text-align:center; font-size:13px; color:var(--muted);" data-i18n="alignBarcode">Inquadra il codice a barre...</p>
     </div>
   </div>
 
@@ -820,168 +820,168 @@
     const I18N = {
       en: {
         today: "Today",
-        kcalToday: "kcal intake ↗",
-        protein: "Protein (Amino Acid Pool)",
-        carbs: "Glycides / Carbs",
-        fat: "Lipids",
-        breakfast: "Morning Intake",
-        lunch: "Midday Meal",
-        dinner: "Evening Meal",
-        snack: "Supplemental Intake",
-        ingredients: "Nutritional Raw Materials",
-        recipes: "Formulated Preparations",
-        shareSelected: "Export Selected Data",
-        selectAll: "Select All Elements",
-        deleteSelected: "Delete Selected Elements",
-        ingredientsTab: "Raw Materials",
-        recipesTab: "Formulations",
-        allTab: "Complete Registry",
-        groupByMealTab: "Categorize by Meal",
-        searchPlaceholder: "Search clinical items...",
-        statsTitle: "Clinical Analytics",
-        nutritionTab: "Nutritional Intake",
-        bodyTab: "Body Composition",
-        bodyCompositionTitle: "Anthropometric Compartments",
+        kcalToday: "kcal today ↗",
+        protein: "Protein",
+        carbs: "Carbs",
+        fat: "Fat",
+        breakfast: "Breakfast",
+        lunch: "Lunch",
+        dinner: "Dinner",
+        snack: "Snack",
+        ingredients: "Ingredients",
+        recipes: "Recipes",
+        shareSelected: "Share Selected",
+        selectAll: "Select All",
+        deleteSelected: "Delete Selected",
+        ingredientsTab: "Ingredients",
+        recipesTab: "Recipes",
+        allTab: "All",
+        groupByMealTab: "Group by Meal",
+        searchPlaceholder: "Search...",
+        statsTitle: "Statistics",
+        nutritionTab: "Nutrition",
+        bodyTab: "Body",
+        bodyCompositionTitle: "Body Composition",
         macroViewBtn: "Macronutrients",
-        musclesViewBtn: "Hydration Matrix",
-        fullViewBtn: "Comprehensive",
-        calorieTrend: "Energetic Balance Trend",
-        sevenDays: "7-Day Interval",
-        thirtyDays: "30-Day Interval",
-        averagePeriod: "Period Mean",
-        variance: "Homeostatic Deviation",
-        macronutrientsTrend: "Macronutrient Distribution Profile",
-        avgProtein: "Mean Protein Intake",
-        avgCarbs: "Mean Carbohydrate Intake",
-        avgFat: "Mean Lipid Intake",
-        navDiary: "Clinical Diary",
-        navPantry: "Catalog & Formulations",
-        navStats: "Analytics",
-        importItems: "Import Clinical Items",
-        importSubtitle: "Review incoming data before integration.",
-        cancel: "Abort",
-        importSelected: "Integrate Selected",
-        settingsTitle: "System Parameters",
-        displayAppearance: "Visual Interface",
-        languageLabel: "Clinical Terminology Locale",
-        darkTheme: "High Contrast Dark Theme",
-        showIconsDiary: "Display Glyph Icons in Diary",
-        showMacroTargets: "Display Target Thresholds",
-        accentColor: "Primary Spectral Accent",
-        dailyMacroTargets: "Prescribed Daily Macronutrient Targets",
+        musclesViewBtn: "Water Matrix",
+        fullViewBtn: "Full Profile",
+        calorieTrend: "Calorie Trend",
+        sevenDays: "7 Days",
+        thirtyDays: "30 Days",
+        averagePeriod: "Period Average",
+        variance: "Variance",
+        macronutrientsTrend: "Macronutrient Distribution",
+        avgProtein: "Average Protein",
+        avgCarbs: "Average Carbs",
+        avgFat: "Average Fat",
+        navDiary: "Diary",
+        navPantry: "Dispensa & Ricette",
+        navStats: "Stats",
+        importItems: "Import Items",
+        importSubtitle: "Review incoming items before adding them.",
+        cancel: "Cancel",
+        importSelected: "Import Selected",
+        settingsTitle: "Settings",
+        displayAppearance: "Display & Appearance",
+        languageLabel: "Language",
+        darkTheme: "Dark Theme",
+        showIconsDiary: "Show Icons in Diary",
+        showMacroTargets: "Show Macro Targets",
+        accentColor: "Accent Color",
+        dailyMacroTargets: "Daily Macro Targets",
         protG: "Protein Target (g)",
-        carbG: "Carbohydrate Target (g)",
-        fatG: "Lipid Target (g)",
-        saveSettings: "Commit Parameters",
-        close: "Dismiss",
-        pantryStatsTitle: "Catalog Overview",
-        totalIngredients: "Total Raw Materials",
-        totalRecipes: "Total Formulations",
-        avgIngredientKcal: "Mean Energy Density per 100g",
-        quickAddTitle: "Direct Caloric Entry",
-        foodMealName: "Substance / Nutritional Item",
-        quickAddPlaceholder: "e.g., Clinical Supplement, External Meal",
-        caloriesKcal: "Energy Value (kcal) *",
-        addToDiary: "Record in Diary",
-        livePreview: "Real-time Bioenergetic Projection",
-        totalCalories: "Cumulative Energy (kcal)",
-        proteinUpper: "PROTEIN FRACTION",
-        carbsUpper: "GLYCIDIC FRACTION",
-        fatUpper: "LIPIDIC FRACTION",
-        quantityGrams: "Administered Dosage (Grams)",
-        confirmAndLog: "Validate & Record",
-        newIngredient: "Register Raw Material",
-        editIngredient: "Modify Raw Material",
-        emojiLabel: "Glyph",
-        nameLabel: "Designation",
-        barcodeLabel: "UPC / EAN Barcode",
-        kcalLabel: "Energy Density (kcal / 100g)",
+        carbG: "Carbs Target (g)",
+        fatG: "Fat Target (g)",
+        saveSettings: "Save Settings",
+        close: "Close",
+        pantryStatsTitle: "Dispensa Overview",
+        totalIngredients: "Total Ingredients",
+        totalRecipes: "Total Recipes",
+        avgIngredientKcal: "Average kcal per 100g",
+        quickAddTitle: "Quick Add",
+        foodMealName: "Food / Item Name",
+        quickAddPlaceholder: "e.g., Snack, External meal",
+        caloriesKcal: "Calories (kcal) *",
+        addToDiary: "Add to Diary",
+        livePreview: "Live Preview",
+        totalCalories: "Total Calories (kcal)",
+        proteinUpper: "PROTEIN",
+        carbsUpper: "CARBS",
+        fatUpper: "FAT",
+        quantityGrams: "Quantity (Grams)",
+        confirmAndLog: "Confirm & Log",
+        newIngredient: "New Ingredient",
+        editIngredient: "Edit Ingredient",
+        emojiLabel: "Icon",
+        nameLabel: "Name",
+        barcodeLabel: "Barcode",
+        kcalLabel: "Calories (kcal / 100g)",
         protShort: "Protein",
         carbShort: "Carbs",
-        fatShort: "Lipids",
-        saveIngredient: "Commit Raw Material",
-        deleteIngredient: "Excision of Raw Material",
-        newRecipe: "Formulate Preparation",
-        editRecipe: "Modify Formulation",
-        recipeNameLabel: "Preparation Name",
-        ingredientsInsideRecipe: "Constituent Raw Materials",
-        addIngredientBtn: "+ Add Constituent",
-        saveRecipe: "Commit Formulation",
-        deleteRecipe: "Excision of Formulation",
-        selectIngredient: "Select Raw Material",
-        scanBarcode: "Optical Barcode Scanner",
-        alignBarcode: "Align barcode within sensor...",
-        noItemsLogged: "No active therapeutic intake logged",
-        noIngredientsFound: "No raw materials indexed.",
-        noRecipesFound: "No formulations indexed.",
-        createRecipe: "Formulate Preparation",
-        per100g: "per 100g reference",
-        totalWeight: "Cumulative mass",
-        portionWeight: "Ingested Portion Mass (Grams)",
-        logIngredient: "Record Raw Material Dosage",
-        logRecipePortion: "Record Formulation Portion",
-        frequentFor: "Frequent administration for",
-        frequentRecipesFor: "Frequent formulations for",
-        allIngredients: "Complete Raw Materials Index",
-        newAdditions: "Incoming Elements",
-        alreadyExisting: "Pre-existing Registry Matches",
+        fatShort: "Fat",
+        saveIngredient: "Save Ingredient",
+        deleteIngredient: "Delete Ingredient",
+        newRecipe: "New Recipe",
+        editRecipe: "Edit Recipe",
+        recipeNameLabel: "Recipe Name",
+        ingredientsInsideRecipe: "Ingredients inside Recipe",
+        addIngredientBtn: "+ Add Ingredient",
+        saveRecipe: "Save Recipe",
+        deleteRecipe: "Delete Recipe",
+        selectIngredient: "Select Ingredient",
+        scanBarcode: "Scan Barcode",
+        alignBarcode: "Align barcode...",
+        noItemsLogged: "No items logged yet",
+        noIngredientsFound: "No ingredients found.",
+        noRecipesFound: "No recipes found.",
+        createRecipe: "Create Recipe",
+        per100g: "per 100g",
+        totalWeight: "Total weight",
+        portionWeight: "Portion Weight (Grams)",
+        logIngredient: "Log Ingredient",
+        logRecipePortion: "Log Recipe Portion",
+        frequentFor: "Frequently used for",
+        frequentRecipesFor: "Frequently used for",
+        allIngredients: "All Ingredients",
+        newAdditions: "New Items",
+        alreadyExisting: "Already in Registry",
         none: "None",
-        skipItem: "Omit element",
-        addAnyway: "Force integration",
+        skipItem: "Skip item",
+        addAnyway: "Add anyway",
         restored: "Database Restored Successfully",
-        invalidFile: "Corrupted or Invalid Data File",
-        cameraError: "Optical sensor initialization error.",
-        deleteIngConfirm: "Confirm excision of raw material?",
-        deleteRecConfirm: "Confirm excision of formulation?",
-        deleteSelectedConfirm: "Confirm excision of {count} selected {label}?",
-        shareCopied: "Data transmission string copied to clipboard.",
-        quickAddDefault: "Direct Entry",
-        quickMealName: "Supplemental Bolus",
-        tutTitle: "Clinical Protocol Manual",
-        tutSubtitle: "Consult guidelines for optimal physiological tracking.",
-        tut1Title: "1. Chronological Diary & Ingestion Tracking",
-        tut1Desc: "Navigate through daily intervals using the weekly strip. Select any metabolic meal slot to integrate raw items or complex preparations. Adjust grammage to instantly simulate caloric impact.",
-        tut2Title: "2. Nutritional Catalog & Raw Materials",
-        tut2Desc: "Administer your nutritional inventory. Register items with complete 100g biochemical profiles. Long-press any item to activate multi-element batch processing.",
-        tut3Title: "3. Formulation Engine (Recipes)",
-        tut3Desc: "Synthesize compound nutritional preparations by combining precise grammages of raw materials. The system automatically computes aggregate mass and metabolic profiles.",
-        tut4Title: "4. Data Transmission & Smart Import",
-        tut4Desc: "Export selected catalog subsets via messaging protocols. External imports execute intelligent duplicate screening via barcodes and nomenclature matching.",
-        tut5Title: "5. Optical Barcode Reader",
-        tut5Desc: "Interface with international food databases (Open Food Facts) or internal catalog indices via high-speed optical scanning.",
-        tut6Title: "6. Homeostatic Analytics & Trends",
-        tut6Desc: "Examine longitudinal caloric intake distributions, macronutrient homeostasis, and anthropometric vector models.",
-        tut7Title: "7. Bioimpedance Spectroscopy (BIA Bodygram)",
-        tut7Desc: "Record bioelectrical impedance analysis exams (Phase Angle, Extracellular/Intracellular Water ratios, Skeletal Muscle Mass, Basal Metabolic Rate) with advanced temporal graphs.",
-        tut8Title: "8. System Configuration & Localization",
-        tut8Desc: "Calibrate target metabolic thresholds, toggle high-contrast display modes, and select international clinical terminology.",
+        invalidFile: "Invalid or Corrupt File",
+        cameraError: "Camera initialization error.",
+        deleteIngConfirm: "Confirm deletion of ingredient?",
+        deleteRecConfirm: "Confirm deletion of recipe?",
+        deleteSelectedConfirm: "Confirm deletion of {count} selected {label}?",
+        shareCopied: "Link copied to clipboard.",
+        quickAddDefault: "Quick Add",
+        quickMealName: "Quick Meal",
+        tutTitle: "App Guide",
+        tutSubtitle: "Check the guidelines on how to use Daily Plate.",
+        tut1Title: "1. Diary & Tracking",
+        tut1Desc: "Use the weekly strip to navigate days. Tap any meal slot to add ingredients or recipes, and easily adjust gram amounts.",
+        tut2Title: "2. Dispensa & Ingredients",
+        tut2Desc: "Manage your food items with complete 100g nutritional profiles. Long press any item for batch actions.",
+        tut3Title: "3. Recipes",
+        tut3Desc: "Combine multiple ingredients to form recipes. The app automatically calculates totals and portions.",
+        tut4Title: "4. Sharing & Import",
+        tut4Desc: "Export and share your items or import shared links with smart duplicate checking.",
+        tut5Title: "5. Barcode Scanner",
+        tut5Desc: "Use your camera to quickly scan food barcodes via Open Food Facts.",
+        tut6Title: "6. Statistics & Trends",
+        tut6Desc: "Monitor your calorie balance and macronutrient distribution over 7 or 30 days.",
+        tut7Title: "7. BIA Body Composition",
+        tut7Desc: "Log and track advanced body impedance metrics like Phase Angle, Water compartments, and Muscle mass.",
+        tut8Title: "8. Settings",
+        tut8Desc: "Customize your daily targets, dark theme, accent colors, and language.",
         bodygramTitle: "Bioelectrical Impedance (BIA)",
-        setupBodygram: "Initialize BIA Profile",
-        setupBodygramProfile: "Anthropometric Patient Profile",
+        setupBodygram: "Setup BIA Profile",
+        setupBodygramProfile: "Anthropometric Profile",
         genderLabel: "Biological Sex",
         genderMale: "Male",
         genderFemale: "Female",
-        heightLabel: "Stature (cm)",
-        birthDateLabel: "Chronological Birth Date",
-        saveProfile: "Commit Patient Profile",
-        newBiaExam: "Record Bioimpedance Exam",
-        examDateLabel: "Assessment Timestamp",
-        saveExam: "Commit Examination Data",
-        deleteExam: "Excision of Examination",
-        noBiaExams: "No bioelectrical assessments recorded.",
-        addBiaExamBtn: "+ Record BIA Assessment",
-        editProfile: "Modify Patient Profile",
-        biaHistory: "Longitudinal Exam Registry",
-        examDetails: "Examination Bioelectrical Metrics",
-        reorderSectionsTitle: "Reorder Analytics Modules",
-        reorderSectionsSubtitle: "Organize the hierarchical presentation of clinical analytics.",
-        saveOrder: "Commit Sequence",
+        heightLabel: "Height (cm)",
+        birthDateLabel: "Birth Date",
+        saveProfile: "Save Profile",
+        newBiaExam: "New BIA Exam",
+        examDateLabel: "Exam Date",
+        saveExam: "Save Exam",
+        deleteExam: "Delete Exam",
+        noBiaExams: "No bioelectrical exams recorded.",
+        addBiaExamBtn: "+ Add BIA Exam",
+        editProfile: "Edit Profile",
+        biaHistory: "Exam History",
+        examDetails: "Exam Details",
+        reorderSectionsTitle: "Reorder Sections",
+        reorderSectionsSubtitle: "Organize the order of sections in the statistics view.",
+        saveOrder: "Save Order",
         biaCategories: {
-          kilograms: "Somatotypic Mass (kg)",
-          liters: "Fluid Compartments (L)",
-          calories: "Energetic Equivalents (kcal)",
+          kilograms: "Mass (kg)",
+          liters: "Water Compartments (L)",
+          calories: "Energy Equivalents (kcal)",
           index: "Derived Indices",
-          degrees: "Bioelectrical Phase (°)"
+          degrees: "Phase Angle (°)"
         },
         biaMetrics: {
           weight: "Total Body Mass (TBM)",
@@ -989,7 +989,7 @@
           fm: "Fat Mass (FM)",
           bcm: "Body Cell Mass (BCM)",
           smm: "Skeletal Muscle Mass (SMM)",
-          asmm: "Appendicular Skeletal Muscle Mass (ASMM)",
+          asmm: "Appendicular SMM (ASMM)",
           tbw: "Total Body Water (TBW)",
           ecw: "Extracellular Water (ECW)",
           icw: "Intracellular Water (ICW)",
@@ -1000,359 +1000,359 @@
         }
       },
       it: {
-        today: "Odierno",
-        kcalToday: "kcal introdotte ↗",
-        protein: "Protidi (Pool Amminoacidico)",
-        carbs: "Glucidi",
-        fat: "Lipidi",
-        breakfast: "Pasto Mattutino",
-        lunch: "Pasto Meridiano",
-        dinner: "Pasto Serale",
-        snack: "Integrazione / Spuntino",
-        ingredients: "Materie Prime Nutrizionali",
-        recipes: "Preparazioni Formulate",
-        shareSelected: "Esportazione Dati Selezionati",
-        selectAll: "Seleziona Tutti gli Elementi",
-        deleteSelected: "Rimozione Elementi Selezionati",
-        ingredientsTab: "Materie Prime",
-        recipesTab: "Formulazioni",
-        allTab: "Registro Completo",
+        today: "Oggi",
+        kcalToday: "kcal oggi ↗",
+        protein: "Proteine",
+        carbs: "Carboidrati",
+        fat: "Grassi",
+        breakfast: "Colazione",
+        lunch: "Pranzo",
+        dinner: "Cena",
+        snack: "Spuntino",
+        ingredients: "Ingredienti",
+        recipes: "Ricette",
+        shareSelected: "Condividi Selezionati",
+        selectAll: "Seleziona Tutti",
+        deleteSelected: "Elimina Selezionati",
+        ingredientsTab: "Ingredienti",
+        recipesTab: "Ricette",
+        allTab: "Tutti",
         groupByMealTab: "Raggruppa per Pasto",
-        searchPlaceholder: "Cerca nel registro clinico...",
-        statsTitle: "Analytics Clinica",
-        nutritionTab: "Bilancio Nutrizionale",
-        bodyTab: "Composizione Corporea",
-        bodyCompositionTitle: "Compartimenti Antropometrici",
+        searchPlaceholder: "Cerca...",
+        statsTitle: "Statistiche",
+        nutritionTab: "Nutrizione",
+        bodyTab: "Corpo",
+        bodyCompositionTitle: "Composizione Corporea",
         macroViewBtn: "Macronutrienti",
         musclesViewBtn: "Matrice Idrica",
         fullViewBtn: "Profilo Completo",
-        calorieTrend: "Andamento Bilancio Energetico",
-        sevenDays: "Intervallo 7 Giorni",
-        thirtyDays: "Intervallo 30 Giorni",
+        calorieTrend: "Andamento Calorie",
+        sevenDays: "7 Giorni",
+        thirtyDays: "30 Giorni",
         averagePeriod: "Media del Periodo",
-        variance: "Deviazione Omeostatica",
-        macronutrientsTrend: "Profilo Distributivo Macronutrienti",
-        avgProtein: "Media Protidica",
-        avgCarbs: "Media Glucidica",
-        avgFat: "Media Lipidica",
-        navDiary: "Diario Clinico",
-        navPantry: "Catalogo & Formulazioni",
-        navStats: "Analytics",
-        importItems: "Importazione Dati Clinici",
-        importSubtitle: "Revisione elementi in ingresso prima dell'integrazione.",
+        variance: "Variazione",
+        macronutrientsTrend: "Distribuzione Macronutrienti",
+        avgProtein: "Media Proteine",
+        avgCarbs: "Media Carboidrati",
+        avgFat: "Media Grassi",
+        navDiary: "Diario",
+        navPantry: "Dispensa & Ricette",
+        navStats: "Statistiche",
+        importItems: "Importa Elementi",
+        importSubtitle: "Controlla gli elementi prima di aggiungerli.",
         cancel: "Annulla",
-        importSelected: "Integra Selezionati",
-        settingsTitle: "Parametri di Sistema",
-        displayAppearance: "Interfaccia Visiva",
-        languageLabel: "Terminologia Clinica",
-        darkTheme: "Tema Scuro ad Alto Contrast",
-        showIconsDiary: "Visualizza Icone nel Diario",
-        showMacroTargets: "Visualizza Soglie Target",
-        accentColor: "Accento Cromatico Spettrale",
-        dailyMacroTargets: "Target Giornalieri Prescritti",
-        protG: "Target Protidi (g)",
-        carbG: "Target Glucidi (g)",
-        fatG: "Target Lipidi (g)",
-        saveSettings: "Salva Parametri",
+        importSelected: "Importa Selezionati",
+        settingsTitle: "Impostazioni",
+        displayAppearance: "Aspetto",
+        languageLabel: "Lingua",
+        darkTheme: "Tema Scurito",
+        showIconsDiary: "Mostra Icone nel Diario",
+        showMacroTargets: "Mostra Obiettivi Macro",
+        accentColor: "Colore Principale",
+        dailyMacroTargets: "Obiettivi Macro Giornalieri",
+        protG: "Proteine (g)",
+        carbG: "Carboidrati (g)",
+        fatG: "Grassi (g)",
+        saveSettings: "Salva Impostazioni",
         close: "Chiudi",
-        pantryStatsTitle: "Panoramica Catalogo",
-        totalIngredients: "Materie Prime Totali",
-        totalRecipes: "Formulazioni Totali",
-        avgIngredientKcal: "Densità Energetica Media per 100g",
-        quickAddTitle: "Immissione Energetica Diretta",
-        foodMealName: "Sostanza / Alimento Somministrato",
-        quickAddPlaceholder: "es. Integratore Clinico, Pasto Esterno",
-        caloriesKcal: "Valore Energetico (kcal) *",
-        addToDiary: "Registra nel Diario",
-        livePreview: "Proiezione Bioenergetica in Tempo Reale",
-        totalCalories: "Energia Cumulativa (kcal)",
-        proteinUpper: "FRAZIONE PROTIDICA",
-        carbsUpper: "FRAZIONE GLUCIDICA",
-        fatUpper: "FRAZIONE LIPIDICA",
-        quantityGrams: "Dosaggio Somministrato (Grammi)",
-        confirmAndLog: "Valida e Registra",
-        newIngredient: "Registra Materia Prima",
-        editIngredient: "Modifica Materia Prima",
-        emojiLabel: "Glifo",
-        nameLabel: "Denominazione",
-        barcodeLabel: "Codice a Barre UPC/EAN",
-        kcalLabel: "Densità Energetica (kcal / 100g)",
-        protShort: "Protidi",
-        carbShort: "Glucidi",
-        fatShort: "Lipidi",
-        saveIngredient: "Registra Materia Prima",
-        deleteIngredient: "Rimozione Materia Prima",
-        newRecipe: "Formula Preparazione",
-        editRecipe: "Modifica Formulazione",
-        recipeNameLabel: "Nome della Preparazione",
-        ingredientsInsideRecipe: "Materie Prime Costituenti",
-        addIngredientBtn: "+ Aggiungi Componente",
-        saveRecipe: "Registra Formulazione",
-        deleteRecipe: "Rimozione Formulazione",
-        selectIngredient: "Seleziona Materia Prima",
-        scanBarcode: "Lettore Ottico Barcode",
-        alignBarcode: "Inquadrare il codice a barre...",
-        noItemsLogged: "Nessun apporto terapeutico attivo registrato",
-        noIngredientsFound: "Nessuna materia prima censita.",
-        noRecipesFound: "Nessuna formulazione censita.",
-        createRecipe: "Formula Preparazione",
-        per100g: "su 100g di riferimento",
-        totalWeight: "Massa cumulativa",
-        portionWeight: "Massa Porzione Ingerita (Grammi)",
-        logIngredient: "Registra Dosaggio Materia Prima",
-        logRecipePortion: "Registra Porzione Formulazione",
-        frequentFor: "Somministrazione frequente per",
-        frequentRecipesFor: "Formulazioni frequenti per",
-        allIngredients: "Indice Completo Materie Prime",
-        newAdditions: "Elementi in Arrivo",
-        alreadyExisting: "Elementi già Censiti in Anagrafica",
+        pantryStatsTitle: "Panoramica Dispensa",
+        totalIngredients: "Ingredienti Totali",
+        totalRecipes: "Ricette Totali",
+        avgIngredientKcal: "Media kcal per 100g",
+        quickAddTitle: "Aggiunta Rapida",
+        foodMealName: "Nome Alimento / Pasto",
+        quickAddPlaceholder: "es. Snack, Pasto fuori casa",
+        caloriesKcal: "Calorie (kcal) *",
+        addToDiary: "Aggiungi al Diario",
+        livePreview: "Anteprima in Tempo Reale",
+        totalCalories: "Calorie Totali (kcal)",
+        proteinUpper: "PROTEINE",
+        carbsUpper: "CARBOIDRATI",
+        fatUpper: "GRASSI",
+        quantityGrams: "Quantità (Grammi)",
+        confirmAndLog: "Conferma e Registra",
+        newIngredient: "Nuovo Ingrediente",
+        editIngredient: "Modifica Ingrediente",
+        emojiLabel: "Icona",
+        nameLabel: "Nome",
+        barcodeLabel: "Codice a Barre",
+        kcalLabel: "Calorie (kcal / 100g)",
+        protShort: "Proteine",
+        carbShort: "Carbo",
+        fatShort: "Grassi",
+        saveIngredient: "Salva Ingrediente",
+        deleteIngredient: "Elimina Ingrediente",
+        newRecipe: "Nuova Ricetta",
+        editRecipe: "Modifica Ricetta",
+        recipeNameLabel: "Nome Ricetta",
+        ingredientsInsideRecipe: "Ingredienti della Ricetta",
+        addIngredientBtn: "+ Aggiungi Ingrediente",
+        saveRecipe: "Salva Ricetta",
+        deleteRecipe: "Elimina Ricetta",
+        selectIngredient: "Seleziona Ingrediente",
+        scanBarcode: "Scansiona Codice a Barre",
+        alignBarcode: "Inquadra il codice a barre...",
+        noItemsLogged: "Nessun alimento registrato",
+        noIngredientsFound: "Nessun ingrediente trovato.",
+        noRecipesFound: "Nessuna ricetta trovata.",
+        createRecipe: "Crea Ricetta",
+        per100g: "per 100g",
+        totalWeight: "Peso totale",
+        portionWeight: "Peso della Porzione (Grammi)",
+        logIngredient: "Registra Ingrediente",
+        logRecipePortion: "Registra Porzione Ricetta",
+        frequentFor: "Più usati per",
+        frequentRecipesFor: "Più usate per",
+        allIngredients: "Tutti gli Ingredienti",
+        newAdditions: "Nuovi Elementi",
+        alreadyExisting: "Già presenti in anagrafica",
         none: "Nessuno",
-        skipItem: "Ometti elemento",
-        addAnyway: "Forza integrazione",
+        skipItem: "Salta elemento",
+        addAnyway: "Aggiungi comunque",
         restored: "Database Ripristinato con Successo",
-        invalidFile: "File Dati Corrotto o Non Valido",
-        cameraError: "Errore di inizializzazione sensore ottico.",
-        deleteIngConfirm: "Confermare la rimozione della materia prima?",
-        deleteRecConfirm: "Confermare la rimozione della formulazione?",
-        deleteSelectedConfirm: "Confermare la rimozione di {count} {label} selezionati?",
-        shareCopied: "Stringa di trasmissione dati copiata negli appunti.",
-        quickAddDefault: "Immissione Diretta",
-        quickMealName: "Bolo Supplementare",
-        tutTitle: "Manuale di Protocollo Clinico",
-        tutSubtitle: "Consultare le linee guida per il monitoraggio fisiologico ottimale.",
-        tut1Title: "1. Diario Cronologico e Monitoraggio Ingestione",
-        tut1Desc: "Navigare tra gli intervalli giornalieri tramite la barra settimanale. Selezionare qualsiasi slot di pasto metabolico per integrare singoli elementi o preparazioni complesse. Variare la grammatura per simulare l'impatto calorico.",
-        tut2Title: "2. Catalogo Nutrizionale e Materie Prime",
-        tut2Desc: "Gestire l'inventario nutrizionale. Registrare elementi con profili biochimici completi per 100g. Eseguire una pressione prolungata per attivare il trattamento batch multi-elemento.",
-        tut3Title: "3. Motore di Formulazione (Ricette)",
-        tut3Desc: "Sintetizzare preparazioni nutrizionali composte unendo grammature precise di materie prime. Il sistema calcola automaticamente la massa aggregata e i profili metabolici.",
-        tut4Title: "4. Trasmissione Dati e Importazione Intelligente",
-        tut4Desc: "Esportare subset di catalogo selezionati tramite protocolli di messaggistica. Le importazioni esterne eseguono uno screening avanzato dei duplicati tramite codici a barre e denominazione.",
-        tut5Title: "5. Lettore Ottico di Codici a Barre",
-        tut5Desc: "Interfacciarsi con database alimentari internazionali (Open Food Facts) o indici di catalogo interni tramite scansione ottica ad alta velocità.",
-        tut6Title: "6. Analytics Omeostatiche e Trend",
-        tut6Desc: "Esaminare le distribuzioni longitudinali dell'introito calorico, l'omeostasi dei macronutrienti e i modelli vettoriali antropometrici.",
-        tut7Title: "7. Spettroscopia di Bioimpedenza (BIA Bodygram)",
-        tut7Desc: "Registrare esami di analisi vettoriale di impedenza bioelettrica (Angolo di Fase, Rapporti Acqua Extracellulare/Intracellulare, Massa Muscoloscheletrica, Metabolismo Basale) mediante grafici temporali avanzati.",
-        tut8Title: "8. Configurazione di Sistema e Localizzazione",
-        tut8Desc: "Calibrare le soglie metaboliche target, attivare le modalità visive ad alto contrasto e selezionare la terminologia clinica internazionale.",
+        invalidFile: "File non valido o corrotto",
+        cameraError: "Errore di accesso alla fotocamera.",
+        deleteIngConfirm: "Confermi l'eliminazione dell'ingrediente?",
+        deleteRecConfirm: "Confermi l'eliminazione della ricetta?",
+        deleteSelectedConfirm: "Confermi l'eliminazione di {count} {label} selezionati?",
+        shareCopied: "Link copiato negli appunti.",
+        quickAddDefault: "Aggiunta Rapida",
+        quickMealName: "Pasto Rapido",
+        tutTitle: "Guida dell'App",
+        tutSubtitle: "Scopri come usare tutte le funzioni di Daily Plate.",
+        tut1Title: "1. Diario Alimentare",
+        tut1Desc: "Usa la barra dei giorni per navigare. Tocca qualsiasi pasto per aggiungere ingredienti o ricette e regola al volo i grammi.",
+        tut2Title: "2. Dispensa e Ingredienti",
+        tut2Desc: "Gestisci i tuoi alimenti con i valori nutrizionali per 100g. Tieni premuto su un elemento per selezionarne multipli.",
+        tut3Title: "3. Ricette",
+        tut3Desc: "Unisci più ingredienti per creare ricette. L'app calcola automaticamente il peso totale e i nutrienti.",
+        tut4Title: "4. Condivisione e Importazione",
+        tut4Desc: "Esporta e condividi i tuoi elementi o importali tramite link con controllo automatico dei duplicati.",
+        tut5Title: "5. Scanner Barcode",
+        tut5Desc: "Usa la fotocamera per scansionare i codici a barre dei prodotti tramite Open Food Facts.",
+        tut6Title: "6. Statistiche e Trend",
+        tut6Desc: "Tieni d'occhio l'andamento delle calorie e dei macronutrienti su intervalli di 7 o 30 giorni.",
+        tut7Title: "7. Analisi BIA",
+        tut7Desc: "Registra gli esami di bioimpedenziometria (Angolo di fase, acqua intra/extracellulare, massa muscolare).",
+        tut8Title: "8. Impostazioni",
+        tut8Desc: "Personalizza i tuoi obiettivi giornalieri, tema scuro, colori e lingua.",
         bodygramTitle: "Impedenziometria BIA",
-        setupBodygram: "Inizializza Profilo BIA",
-        setupBodygramProfile: "Profilo Antropometrico Paziente",
-        genderLabel: "Sesso Biologico",
+        setupBodygram: "Configura Profilo BIA",
+        setupBodygramProfile: "Profilo Antropometrico",
+        genderLabel: "Sesso",
         genderMale: "Maschio",
         genderFemale: "Femmina",
-        heightLabel: "Statura (cm)",
-        birthDateLabel: "Data di Nascita Anagrafica",
-        saveProfile: "Registra Profilo Paziente",
-        newBiaExam: "Registra Esame Bioimpedenziometrico",
-        examDateLabel: "Timestamp di Valutazione",
-        saveExam: "Registra Dati Esame",
-        deleteExam: "Rimozione Esame",
-        noBiaExams: "Nessuna valutazione bioelettrica registrata.",
-        addBiaExamBtn: "+ Registra Valutazione BIA",
-        editProfile: "Modifica Profilo Paziente",
-        biaHistory: "Registro Storico Esami",
-        examDetails: "Parametri Bioelettrici di Esame",
-        reorderSectionsTitle: "Riordina Moduli Analytics",
-        reorderSectionsSubtitle: "Organizzare la presentazione gerarchica delle analisi cliniche.",
-        saveOrder: "Registra Sequenza",
+        heightLabel: "Altezza (cm)",
+        birthDateLabel: "Data di Nascita",
+        saveProfile: "Salva Profilo",
+        newBiaExam: "Nuovo Esame BIA",
+        examDateLabel: "Data Esame",
+        saveExam: "Salva Esame",
+        deleteExam: "Elimina Esame",
+        noBiaExams: "Nessun esame BIA registrato.",
+        addBiaExamBtn: "+ Aggiungi Esame BIA",
+        editProfile: "Modifica Profilo",
+        biaHistory: "Storico Esami",
+        examDetails: "Dettagli Esame",
+        reorderSectionsTitle: "Riordina Sezioni",
+        reorderSectionsSubtitle: "Organizza l'ordine delle sezioni nelle statistiche.",
+        saveOrder: "Salva Ordine",
         biaCategories: {
-          kilograms: "Massa Somatotipica (kg)",
+          kilograms: "Massa (kg)",
           liters: "Compartimenti Idrici (L)",
           calories: "Equivalenti Energetici (kcal)",
           index: "Indici Derivati",
-          degrees: "Fase Bioelettrica (°)"
+          degrees: "Angolo di Fase (°)"
         },
         biaMetrics: {
-          weight: "Massa Corporea Totale (TBM)",
+          weight: "Peso Totale (TBM)",
           ffm: "Massa Magra (FFM)",
-          fm: "Massa Adiposa (FM)",
-          bcm: "Massa Cellulare Corporea (BCM)",
-          smm: "Massa Muscoloscheletrica (SMM)",
-          asmm: "Massa Magra Appendicolare (ASMM)",
-          tbw: "Acqua Corporea Totale (TBW)",
+          fm: "Massa Grassa (FM)",
+          bcm: "Massa Cellulare (BCM)",
+          smm: "Massa Muscolare (SMM)",
+          asmm: "Massa Muscolare Arti (ASMM)",
+          tbw: "Acqua Totale (TBW)",
           ecw: "Acqua Extracellulare (ECW)",
           icw: "Acqua Intracellulare (ICW)",
           bmr: "Metabolismo Basale (BMR)",
-          tee: "Dispendio Energetico Totale (TEE)",
+          tee: "Dispendio Energetico (TEE)",
           bmi: "Indice di Massa Corporea (BMI)",
           pa: "Angolo di Fase (PhA)"
         }
       },
       es: {
         today: "Hoy",
-        kcalToday: "kcal ingeridas ↗",
-        protein: "Prótidos (Pool Aminoacídico)",
-        carbs: "Glúcidos",
-        fat: "Lípidos",
-        breakfast: "Ingesta Matutina",
-        lunch: "Ingesta Mediodía",
-        dinner: "Ingesta Nocturna",
-        snack: "Suplementación / Merienda",
-        ingredients: "Materias Primas Nutricionales",
-        recipes: "Preparaciones Formuladas",
-        shareSelected: "Exportación de Datos Seleccionados",
-        selectAll: "Seleccionar Todos los Elementos",
-        deleteSelected: "Eliminar Elementos Seleccionados",
-        ingredientsTab: "Materias Primas",
-        recipesTab: "Formulaciones",
-        allTab: "Registro Completo",
+        kcalToday: "kcal hoy ↗",
+        protein: "Proteínas",
+        carbs: "Carbohidratos",
+        fat: "Grasas",
+        breakfast: "Desayuno",
+        lunch: "Almuerzo",
+        dinner: "Cena",
+        snack: "Merienda",
+        ingredients: "Ingredientes",
+        recipes: "Recetas",
+        shareSelected: "Compartir Seleccionados",
+        selectAll: "Seleccionar Todos",
+        deleteSelected: "Eliminar Seleccionados",
+        ingredientsTab: "Ingredientes",
+        recipesTab: "Recetas",
+        allTab: "Todos",
         groupByMealTab: "Agrupar por Comida",
-        searchPlaceholder: "Buscar en registro clínico...",
-        statsTitle: "Analytics Clínicas",
-        nutritionTab: "Balance Nutricional",
-        bodyTab: "Composición Corporal",
-        bodyCompositionTitle: "Compartimentos Antropométricos",
+        searchPlaceholder: "Buscar...",
+        statsTitle: "Estadísticas",
+        nutritionTab: "Nutrición",
+        bodyTab: "Cuerpo",
+        bodyCompositionTitle: "Composición Corporal",
         macroViewBtn: "Macronutrientes",
         musclesViewBtn: "Matriz Hídrica",
-        fullViewBtn: "Perfil Integral",
-        calorieTrend: "Tendencia de Balance Energético",
-        sevenDays: "Intervalo 7 Días",
-        thirtyDays: "Intervalo 30 Días",
-        averagePeriod: "Promedio del Periodo",
-        variance: "Desviación Homeostática",
-        macronutrientsTrend: "Perfil Distributivo de Macronutrientes",
-        avgProtein: "Promedio Protídico",
-        avgCarbs: "Promedio Glúcido",
-        avgFat: "Promedio Lipídico",
-        navDiary: "Diario Clínico",
-        navPantry: "Catálogo & Formulaciones",
-        navStats: "Analytics",
-        importItems: "Importación de Datos Clínicos",
-        importSubtitle: "Revisión de elementos entrantes antes de la integración.",
+        fullViewBtn: "Perfil Completo",
+        calorieTrend: "Tendencia de Calorías",
+        sevenDays: "7 Días",
+        thirtyDays: "30 Días",
+        averagePeriod: "Promedio",
+        variance: "Variación",
+        macronutrientsTrend: "Distribución de Macronutrientes",
+        avgProtein: "Promedio Proteínas",
+        avgCarbs: "Promedio Carbohidratos",
+        avgFat: "Promedio Grasas",
+        navDiary: "Diario",
+        navPantry: "Despensa & Recetas",
+        navStats: "Estadísticas",
+        importItems: "Importar Elementos",
+        importSubtitle: "Revisa los elementos antes de añadirlos.",
         cancel: "Cancelar",
-        importSelected: "Integrar Seleccionados",
-        settingsTitle: "Parámetros del Sistema",
-        displayAppearance: "Interfaz Visual",
-        languageLabel: "Terminología Clínica",
-        darkTheme: "Tema Oscuro de Alto Contraste",
+        importSelected: "Importar Seleccionados",
+        settingsTitle: "Ajustes",
+        displayAppearance: "Aspecto",
+        languageLabel: "Idioma",
+        darkTheme: "Tema Oscuro",
         showIconsDiary: "Mostrar Iconos en el Diario",
-        showMacroTargets: "Mostrar Umbrales Objetivo",
-        accentColor: "Acento Cromático Espectral",
-        dailyMacroTargets: "Objetivos Diarios Prescritos",
-        protG: "Objetivo Prótidos (g)",
-        carbG: "Objetivo Glúcidos (g)",
-        fatG: "Objetivo Lípidos (g)",
-        saveSettings: "Guardar Parámetros",
+        showMacroTargets: "Mostrar Objetivos Macro",
+        accentColor: "Color Principal",
+        dailyMacroTargets: "Objetivos de Macro Diarios",
+        protG: "Proteínas (g)",
+        carbG: "Carbohidratos (g)",
+        fatG: "Grasas (g)",
+        saveSettings: "Guardar Ajustes",
         close: "Cerrar",
-        pantryStatsTitle: "Resumen de Catálogo",
-        totalIngredients: "Materias Primas Totales",
-        totalRecipes: "Formulaciones Totales",
-        avgIngredientKcal: "Densidad Energética Media por 100g",
-        quickAddTitle: "Ingreso Energético Directo",
-        foodMealName: "Sustancia / Alimento Suministrado",
-        quickAddPlaceholder: "ej. Suplemento Clínico, Comida Externa",
-        caloriesKcal: "Valor Energético (kcal) *",
-        addToDiary: "Registrar en el Diario",
-        livePreview: "Proyección Bioenergética en Vivo",
-        totalCalories: "Energía Acumulativa (kcal)",
-        proteinUpper: "FRACCIÓN PROTÍDICA",
-        carbsUpper: "FRACCIÓN GLÚCIDA",
-        fatUpper: "FRACCIÓN LIPÍDICA",
-        quantityGrams: "Dosificación Administrada (Gramos)",
-        confirmAndLog: "Validar y Registrar",
-        newIngredient: "Registrar Materia Prima",
-        editIngredient: "Modificar Materia Prima",
-        emojiLabel: "Glifo",
-        nameLabel: "Denominación",
-        barcodeLabel: "Código de Barras UPC/EAN",
-        kcalLabel: "Densidad Energética (kcal / 100g)",
-        protShort: "Prótidos",
-        carbShort: "Glúcidos",
-        fatShort: "Lípidos",
-        saveIngredient: "Registrar Materia Prima",
-        deleteIngredient: "Excisión de Materia Prima",
-        newRecipe: "Formular Preparación",
-        editRecipe: "Modificar Formulación",
-        recipeNameLabel: "Nombre de la Preparación",
-        ingredientsInsideRecipe: "Materias Primas Constituyentes",
-        addIngredientBtn: "+ Añadir Componente",
-        saveRecipe: "Registrar Formulación",
-        deleteRecipe: "Excisión de Formulación",
-        selectIngredient: "Seleccionar Materia Prima",
-        scanBarcode: "Lector Óptico de Código de Barras",
+        pantryStatsTitle: "Resumen de Despensa",
+        totalIngredients: "Ingredientes Totales",
+        totalRecipes: "Recetas Totales",
+        avgIngredientKcal: "Promedio kcal por 100g",
+        quickAddTitle: "Añadir Rápido",
+        foodMealName: "Nombre del Alimento",
+        quickAddPlaceholder: "ej. Snack, Comida fuera",
+        caloriesKcal: "Calorías (kcal) *",
+        addToDiary: "Añadir al Diario",
+        livePreview: "Vista Previa",
+        totalCalories: "Calorías Totales (kcal)",
+        proteinUpper: "PROTEÍNAS",
+        carbsUpper: "CARBOHIDRATOS",
+        fatUpper: "GRASAS",
+        quantityGrams: "Cantidad (Gramos)",
+        confirmAndLog: "Confirmar y Registrar",
+        newIngredient: "Nuevo Ingrediente",
+        editIngredient: "Editar Ingrediente",
+        emojiLabel: "Icono",
+        nameLabel: "Nombre",
+        barcodeLabel: "Código de Barras",
+        kcalLabel: "Calorías (kcal / 100g)",
+        protShort: "Proteínas",
+        carbShort: "Carbo",
+        fatShort: "Grasas",
+        saveIngredient: "Guardar Ingrediente",
+        deleteIngredient: "Eliminar Ingrediente",
+        newRecipe: "Nueva Receta",
+        editRecipe: "Editar Receta",
+        recipeNameLabel: "Nombre de la Receta",
+        ingredientsInsideRecipe: "Ingredientes de la Receta",
+        addIngredientBtn: "+ Añadir Ingrediente",
+        saveRecipe: "Guardar Receta",
+        deleteRecipe: "Eliminar Receta",
+        selectIngredient: "Seleccionar Ingrediente",
+        scanBarcode: "Escanear Código de Barras",
         alignBarcode: "Alinee el código de barras...",
-        noItemsLogged: "Ningún aporte terapéutico activo registrado",
-        noIngredientsFound: "Sin materias primas censadas.",
-        noRecipesFound: "Sin formulaciones censadas.",
-        createRecipe: "Formular Preparación",
-        per100g: "por 100g de referencia",
-        totalWeight: "Masa acumulativa",
-        portionWeight: "Masa de Porción Ingerida (Gramos)",
-        logIngredient: "Registrar Dosis de Materia Prima",
-        logRecipePortion: "Registrar Porción de Formulación",
-        frequentFor: "Administración frecuente para",
-        frequentRecipesFor: "Formulaciones frecuentes para",
-        allIngredients: "Índice Completo de Materias Primas",
-        newAdditions: "Elementos Entrantes",
-        alreadyExisting: "Elementos ya Censados en Padrón",
+        noItemsLogged: "Ningún alimento registrado",
+        noIngredientsFound: "No se encontraron ingredientes.",
+        noRecipesFound: "No se encontraron recetas.",
+        createRecipe: "Crear Receta",
+        per100g: "por 100g",
+        totalWeight: "Peso total",
+        portionWeight: "Peso de la Porción (Gramos)",
+        logIngredient: "Registrar Ingrediente",
+        logRecipePortion: "Registrar Porción de Receta",
+        frequentFor: "Más usados para",
+        frequentRecipesFor: "Más usadas para",
+        allIngredients: "Todos los Ingredientes",
+        newAdditions: "Nuevos Elementos",
+        alreadyExisting: "Ya existentes",
         none: "Ninguno",
         skipItem: "Omitir elemento",
-        addAnyway: "Forzar integración",
-        restored: "Base de Datos Restaurada con Éxito",
-        invalidFile: "Archivo de Datos Corrupto o Inválido",
-        cameraError: "Error de inicialización del sensor óptico.",
-        deleteIngConfirm: "¿Confirmar excisión de la materia prima?",
-        deleteRecConfirm: "¿Confirmar excisión de la formulación?",
-        deleteSelectedConfirm: "¿Confirmar excisión de {count} {label} seleccionados?",
-        shareCopied: "Cadena de transmisión de datos copiada al portapapeles.",
-        quickAddDefault: "Ingreso Directo",
-        quickMealName: "Bolo Suplementario",
-        tutTitle: "Manual de Protocolo Clínico",
-        tutSubtitle: "Consulte las directrices para el seguimiento fisiológico óptimo.",
-        tut1Title: "1. Diario Cronológico y Seguimiento de Ingesta",
-        tut1Desc: "Navegue por los intervalos diarios mediante la barra semanal. Seleccione cualquier franja de comida metabólica para integrar elementos individuales o preparaciones complejas. Modifique el gramaje para simular el impacto calórico.",
-        tut2Title: "2. Catálogo Nutricional y Materias Primas",
-        tut2Desc: "Administre su inventario nutricional. Registre elementos con perfiles bioquímicos completos por 100g. Mantenga presionado para activar procesamiento por lotes.",
-        tut3Title: "3. Motor de Formulaciones (Recetas)",
-        tut3Desc: "Sintetice preparaciones nutricionales compuestas combinando gramajes precisos de materias primas. El sistema calcula automáticamente la masa agregada y los perfiles metabólicos.",
-        tut4Title: "4. Transmisión de Datos e Importación Inteligente",
-        tut4Desc: "Exporte subconjuntos de catálogo seleccionados mediante protocolos de mensajería. Las importaciones externas ejecutan un cribado avanzado de duplicados por códigos de barras y nomenclatura.",
-        tut5Title: "5. Lector Óptico de Códigos de Barras",
-        tut5Desc: "Interfacése con bases de datos alimentarias internacionales (Open Food Facts) o índices de catálogo internos mediante escaneo óptico de alta velocidad.",
-        tut6Title: "6. Analytics Homeostáticas y Tendencias",
-        tut6Desc: "Examine las distribuciones longitudinales de ingesta calórica, la homeostasis de macronutrientes y los modelos vectoriales antropométricos.",
-        tut7Title: "7. Espectroscopia de Bioimpedancia (BIA Bodygram)",
-        tut7Desc: "Registre exámenes de análisis vectorial de impedancia bioeléctrica (Ángulo de Fase, Relaciones Agua Extracelular/Intracelular, Masa Musculoesquelética, Metabolismo Basal) mediante gráficos temporales avanzados.",
-        tut8Title: "8. Configuración de Sistema y Localización",
-        tut8Desc: "Calibre los umbrales metabólicos objetivo, active los modos visuales de alto contraste y seleccione la terminología clínica internacional.",
+        addAnyway: "Añadir de todos modos",
+        restored: "Base de datos restaurada con éxito",
+        invalidFile: "Archivo inválido o corrupto",
+        cameraError: "Error al iniciar la cámara.",
+        deleteIngConfirm: "¿Confirmar eliminación del ingrediente?",
+        deleteRecConfirm: "¿Confirmar eliminación de la receta?",
+        deleteSelectedConfirm: "¿Confirmar eliminación de {count} {label} seleccionados?",
+        shareCopied: "Enlace copiado al portapapeles.",
+        quickAddDefault: "Añadir Rápido",
+        quickMealName: "Comida Rápida",
+        tutTitle: "Guía de la App",
+        tutSubtitle: "Descubre cómo usar todas las funciones de Daily Plate.",
+        tut1Title: "1. Diario de Comidas",
+        tut1Desc: "Usa la barra de días para navegar. Toca cualquier comida para añadir ingredientes o recetas y ajustar gramos.",
+        tut2Title: "2. Despensa e Ingredientes",
+        tut2Desc: "Gestiona tus alimentos con perfiles nutricionales por 100g. Mantén presionado para seleccionar varios.",
+        tut3Title: "3. Recetas",
+        tut3Desc: "Combina varios ingredientes para crear recetas. La app calcula automáticamente el peso y los nutrientes.",
+        tut4Title: "4. Compartir e Importar",
+        tut4Desc: "Exporta y comparte tus elementos o impórtalos mediante enlaces.",
+        tut5Title: "5. Lector de Códigos de Barras",
+        tut5Desc: "Usa tu cámara para escanear códigos de barras a través de Open Food Facts.",
+        tut6Title: "6. Estadísticas y Tendencias",
+        tut6Desc: "Controla tus calorías y macronutrientes en intervalos de 7 o 30 días.",
+        tut7Title: "7. Análisis BIA",
+        tut7Desc: "Registra exámenes de bioimpedancia (ángulo de fase, agua corporal, masa muscular).",
+        tut8Title: "8. Ajustes",
+        tut8Desc: "Personaliza tus objetivos diarios, tema oscuro, colores e idioma.",
         bodygramTitle: "Bioimpedancia BIA",
-        setupBodygram: "Inicializar Perfil BIA",
-        setupBodygramProfile: "Perfil Antropométrico del Paciente",
-        genderLabel: "Sexo Biológico",
+        setupBodygram: "Configurar Perfil BIA",
+        setupBodygramProfile: "Perfil Antropométrico",
+        genderLabel: "Sexo",
         genderMale: "Masculino",
         genderFemale: "Femenino",
-        heightLabel: "Estatura (cm)",
-        birthDateLabel: "Fecha de Nacimiento Registral",
-        saveProfile: "Registrar Perfil del Paciente",
-        newBiaExam: "Registrar Examen Bioimpedanciométrico",
-        examDateLabel: "Timestamp de Evaluación",
-        saveExam: "Registrar Datos del Examen",
-        deleteExam: "Excisión de Examen",
-        noBiaExams: "Sin evaluaciones bioeléctricas registradas.",
-        addBiaExamBtn: "+ Registrar Evaluación BIA",
-        editProfile: "Modificar Perfil del Paciente",
-        biaHistory: "Registro Histórico de Exámenes",
-        examDetails: "Parámetros Bioeléctricos del Examen",
-        reorderSectionsTitle: "Reordenar Módulos Analytics",
-        reorderSectionsSubtitle: "Organizar la presentación jerárquica de los análisis clínicos.",
-        saveOrder: "Registrar Secuencia",
+        heightLabel: "Altura (cm)",
+        birthDateLabel: "Fecha de Nacimiento",
+        saveProfile: "Guardar Perfil",
+        newBiaExam: "Nuevo Examen BIA",
+        examDateLabel: "Fecha del Examen",
+        saveExam: "Guardar Examen",
+        deleteExam: "Eliminar Examen",
+        noBiaExams: "No hay exámenes BIA registrados.",
+        addBiaExamBtn: "+ Añadir Examen BIA",
+        editProfile: "Editar Perfil",
+        biaHistory: "Historial de Exámenes",
+        examDetails: "Detalles del Examen",
+        reorderSectionsTitle: "Reordenar Secciones",
+        reorderSectionsSubtitle: "Organiza el orden de las secciones en estadísticas.",
+        saveOrder: "Guardar Orden",
         biaCategories: {
-          kilograms: "Masa Somatotípica (kg)",
+          kilograms: "Masa (kg)",
           liters: "Compartimentos Hídricos (L)",
           calories: "Equivalentes Energéticos (kcal)",
           index: "Índices Derivados",
-          degrees: "Fase Bioeléctrica (°)"
+          degrees: "Ángulo de Fase (°)"
         },
         biaMetrics: {
-          weight: "Masa Corporal Total (TBM)",
+          weight: "Peso Total (TBM)",
           ffm: "Masa Magra (FFM)",
-          fm: "Masa Adiposa (FM)",
-          bcm: "Masa Celular Corporal (BCM)",
-          smm: "Masa Musculoesquelética (SMM)",
-          asmm: "Masa Magra Apendicular (ASMM)",
-          tbw: "Agua Corporal Total (TBW)",
+          fm: "Masa Grasa (FM)",
+          bcm: "Masa Celular (BCM)",
+          smm: "Masa Muscular (SMM)",
+          asmm: "Masa Muscular Extremidades (ASMM)",
+          tbw: "Agua Total (TBW)",
           ecw: "Agua Extracelular (ECW)",
           icw: "Agua Intracelular (ICW)",
           bmr: "Tasa Metabólica Basal (BMR)",
@@ -1382,8 +1382,8 @@
     let pantry = JSON.parse(localStorage.getItem('dp_pantry')) || DEFAULT_PANTRY;
     let recipes = JSON.parse(localStorage.getItem('dp_recipes')) || [];
     let diary = JSON.parse(localStorage.getItem('dp_diary')) || [];
-    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'en' };
-    if (!settings.lang) settings.lang = 'en';
+    let settings = JSON.parse(localStorage.getItem('dp_settings')) || { darkMode: false, showIcons: true, showTargets: true, prot: 140, carb: 200, fat: 65, accentColor: '#147D44', lang: 'it' };
+    if (!settings.lang) settings.lang = 'it';
 
     let draftSettings = JSON.parse(JSON.stringify(settings));
     
@@ -1471,7 +1471,7 @@
     let activeMeal = 'Breakfast';
     let selectedItem = null;
     let isItemRecipe = false;
-    let editingDiaryEntryId = null; // ID per la modifica di una voce esistente nel diario
+    let editingDiaryEntryId = null;
     let pickerMode = 'ingredients';
     let scannerTarget = 'pantry';
     let html5QrCode = null;
@@ -1694,14 +1694,12 @@
       editingDiaryEntryId = entry.id;
       activeMeal = entry.meal;
 
-      // Trova l'oggetto originale in pantry o recipes se esiste, altrimenti ricrea un oggetto temporaneo
       if (entry.isRecipe) {
         let rec = recipes.find(r => r.name === entry.name);
         if (rec) {
           selectedItem = rec;
           isItemRecipe = true;
         } else {
-          // Ricetta fittizia se non trovata in anagrafica
           selectedItem = { name: entry.name, icon: entry.icon, items: [] };
           isItemRecipe = true;
         }
@@ -1711,7 +1709,6 @@
           selectedItem = ing;
           isItemRecipe = false;
         } else {
-          // Elemento rapido o personalizzato
           selectedItem = { name: entry.name, icon: entry.icon, kcal: (entry.grams > 0 ? (entry.kcal / (entry.grams/100)) : entry.kcal), prot: (entry.grams > 0 ? (entry.prot / (entry.grams/100)) : 0), carb: (entry.grams > 0 ? (entry.carb / (entry.grams/100)) : 0), fat: (entry.grams > 0 ? (entry.fat / (entry.grams/100)) : 0) };
           isItemRecipe = false;
         }
@@ -1779,7 +1776,7 @@
 
       if (selectedPantryIds.size > 0) {
         cancelBtn.style.display = 'flex';
-        title.innerText = `${selectedPantryIds.size} selected`;
+        title.innerText = `${selectedPantryIds.size} selezionati`;
         defaultActions.style.display = 'none';
         selectionActions.style.display = 'flex';
       } else {
@@ -1944,8 +1941,8 @@
         payload = { v: 1, t: 'ing', d: selectedIngs };
         shareTitle = selectedIngs.length === 1 ? selectedIngs[0].n : `${selectedIngs.length} ${t('ingredients')}`;
         shareText = selectedIngs.length === 1
-          ? `Add "${selectedIngs[0].n}" to your Daily Plate pantry:`
-          : `Add these ${selectedIngs.length} ingredients to your Daily Plate pantry:`;
+          ? `Aggiungi "${selectedIngs[0].n}" alla tua dispensa su Daily Plate:`
+          : `Aggiungi questi ${selectedIngs.length} ingredienti alla tua dispensa su Daily Plate:`;
       } else {
         const selectedRecs = recipes.filter(r => selectedPantryIds.has(r.id));
         const neededIngMap = new Map();
@@ -1985,8 +1982,8 @@
 
         shareTitle = serializedRecipes.length === 1 ? serializedRecipes[0].n : `${serializedRecipes.length} ${t('recipes')}`;
         shareText = serializedRecipes.length === 1
-          ? `Add the recipe "${serializedRecipes[0].n}" to your Daily Plate:`
-          : `Add these ${serializedRecipes.length} recipes to your Daily Plate:`;
+          ? `Aggiungi la ricetta "${serializedRecipes[0].n}" a Daily Plate:`
+          : `Aggiungi queste ${serializedRecipes.length} ricette a Daily Plate:`;
       }
 
       const encoded = encodePayloadToBase64(payload);
@@ -2008,7 +2005,7 @@
           await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
           alert(t('shareCopied'));
         } catch {
-          prompt('Copy this link to share:', shareUrl);
+          prompt('Copia questo link:', shareUrl);
         }
       }
     }
@@ -2386,7 +2383,7 @@
           <div class="${iconClass}">${iconContent}</div>
           <div style="min-width:0;">
             <div class="food-name">${recipe.name}</div>
-            <div class="food-meta">${recipe.items.length} ingredients · ${t('totalWeight')}: ${totals.totalGrams}g</div>
+            <div class="food-meta">${recipe.items.length} ingredienti · ${t('totalWeight')}: ${totals.totalGrams}g</div>
           </div>
         </div>
         <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(totals.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal tot</span></div>
@@ -2413,7 +2410,7 @@
 
     function openPickerForMeal(meal) {
       activeMeal = meal;
-      editingDiaryEntryId = null; // Nuova aggiunta
+      editingDiaryEntryId = null;
       let mealLabelKey = meal === 'Breakfast' ? 'breakfast' : (meal === 'Lunch' ? 'lunch' : (meal === 'Dinner' ? 'dinner' : 'snack'));
       document.getElementById('picker-modal-title').innerText = `${t('addToDiary')} - ${t(mealLabelKey)}`;
       document.getElementById('picker-search').value = '';
@@ -2517,7 +2514,7 @@
       let t_rec = calculateRecipeTotals(recipe);
       const row = document.createElement('div');
       row.className = 'pantry-item';
-      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t_rec.kcal)} kcal (${t_rec.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
+      row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Totale: ${Math.round(t_rec.kcal)} kcal (${t_rec.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
       row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; editingDiaryEntryId = null; openGramsModal(); };
       return row;
     }
@@ -2540,7 +2537,6 @@
       const carb = parseFloat(document.getElementById('qa-carb').value) || 0;
       const fat = parseFloat(document.getElementById('qa-fat').value) || 0;
 
-      // Verifica se esiste già un quick add con lo stesso nome nello stesso pasto/giorno
       let existing = diary.find(e => e.date === selectedDate && e.meal === activeMeal && e.name === name && !e.isRecipe && e.quantityLabel === t('quickAddDefault'));
       if (existing) {
         existing.kcal += kcal;
@@ -2614,7 +2610,6 @@
       if (val <= 0 || !selectedItem) return;
 
       if (editingDiaryEntryId) {
-        // Se stiamo modificando una voce esistente dal diario
         let entry = diary.find(e => e.id === editingDiaryEntryId);
         if (entry) {
           if (!isItemRecipe) {
@@ -2633,7 +2628,7 @@
               let subGrams = ri.grams * ratio;
               let subR = subGrams / 100;
               return {
-                name: ing ? ing.name : 'Ingredient',
+                name: ing ? ing.name : 'Ingrediente',
                 grams: Math.round(subGrams),
                 kcal: ing ? ing.kcal * subR : 0
               };
@@ -2649,7 +2644,6 @@
         }
         editingDiaryEntryId = null;
       } else {
-        // Nuova aggiunta con logica di aggregazione (somma se esiste già lo stesso elemento nello stesso pasto/giorno)
         if (!isItemRecipe) {
           const r = val / 100;
           let existing = diary.find(e => e.date === selectedDate && e.meal === activeMeal && e.name === selectedItem.name && !e.isRecipe);
@@ -2685,7 +2679,7 @@
             let subGrams = ri.grams * ratio;
             let subR = subGrams / 100;
             return {
-              name: ing ? ing.name : 'Ingredient',
+              name: ing ? ing.name : 'Ingrediente',
               grams: Math.round(subGrams),
               kcal: ing ? ing.kcal * subR : 0
             };
@@ -2700,7 +2694,6 @@
             existing.carb += t_rec.carb * ratio;
             existing.fat += t_rec.fat * ratio;
 
-            // Aggiorna anche i subItems sommandoli o unendoli
             if (existing.subItems && subItems) {
               subItems.forEach(sub => {
                 let foundSub = existing.subItems.find(s => s.name === sub.name);
@@ -2801,7 +2794,7 @@
         row.className = 'pantry-item';
         row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${ing.icon || '🌿'}</div><div><div class="food-name">${ing.name}</div><div class="food-meta">${Math.round(ing.kcal)} kcal / 100g</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
         row.onclick = () => {
-          let grams = prompt(`Enter grams for ${ing.name}:`, '100');
+          let grams = prompt(`Inserisci i grammi per ${ing.name}:`, '100');
           if (grams !== null) {
             let g = parseFloat(grams) || 0;
             if (g > 0) {
@@ -2933,10 +2926,10 @@
         div.innerHTML = `
           <span>${sectionNames[secKey] || secKey}</span>
           <div class="reorder-item-actions">
-            <button class="reorder-btn" onclick="moveStatsSection(${idx}, -1)" title="Move Up">
+            <button class="reorder-btn" onclick="moveStatsSection(${idx}, -1)" title="Sposta Su">
               <svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"></polyline></svg>
             </button>
-            <button class="reorder-btn" onclick="moveStatsSection(${idx}, 1)" title="Move Down">
+            <button class="reorder-btn" onclick="moveStatsSection(${idx}, 1)" title="Sposta Giù">
               <svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"></polyline></svg>
             </button>
           </div>
@@ -3198,7 +3191,7 @@
             </div>
           </div>
           <div style="text-align: center; padding: 12px 0 6px;">
-            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">${!bodygramProfile ? 'Set up your profile to view your body composition.' : t('noBiaExams')}</div>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">${!bodygramProfile ? 'Configura il tuo profilo per vedere la composizione corporea.' : t('noBiaExams')}</div>
             <button class="btn-primary" onclick="${!bodygramProfile ? 'openBodygramSetupModal()' : 'openBodygramModal()'}" style="margin-bottom:0;">
               ${!bodygramProfile ? t('setupBodygram') : t('addBiaExamBtn')}
             </button>
@@ -3226,8 +3219,8 @@
       let itemsToDisplay = [];
       if (activeSilhouetteMode === 'macro') {
         itemsToDisplay = [
-          { key: 'ffm', label: metricsMap['ffm'] || 'Lean Mass', val: Number(exam.ffm) || 0, color: biaConfig['ffm'].color },
-          { key: 'fm', label: metricsMap['fm'] || 'Fat Mass', val: Number(exam.fm) || 0, color: biaConfig['fm'].color }
+          { key: 'ffm', label: metricsMap['ffm'] || 'Massa Magra', val: Number(exam.ffm) || 0, color: biaConfig['ffm'].color },
+          { key: 'fm', label: metricsMap['fm'] || 'Massa Grassa', val: Number(exam.fm) || 0, color: biaConfig['fm'].color }
         ];
       } else if (activeSilhouetteMode === 'seawater') {
         itemsToDisplay = [
@@ -3315,7 +3308,7 @@
             </svg>
           </div>
           <div class="silhouette-legend-col">
-            ${legendRows || `<div style="font-size:12px; color:var(--muted);">Add weight & body metrics to visualize breakdown.</div>`}
+            ${legendRows || `<div style="font-size:12px; color:var(--muted);">Aggiungi peso e dati corporei.</div>`}
           </div>
         </div>
       `;
@@ -3575,9 +3568,9 @@
               row.innerHTML = `
                 <span class="macro-day-label">${day.label}</span>
                 <div class="macro-bars-stack">
-                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Protein: ${Math.round(day.prot)}g"></div></div>
-                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carbs: ${Math.round(day.carb)}g"></div></div>
-                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Fat: ${Math.round(day.fat)}g"></div></div>
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${pPct}%; background: var(--green);" title="Proteine: ${Math.round(day.prot)}g"></div></div>
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${cPct}%; background: var(--green); opacity: 0.65;" title="Carboidrati: ${Math.round(day.carb)}g"></div></div>
+                  <div class="macro-horiz-bar-bg"><div class="macro-horiz-bar-fill" style="width: ${fPct}%; background: var(--green); opacity: 0.35;" title="Grassi: ${Math.round(day.fat)}g"></div></div>
                 </div>
                 <span class="macro-day-vals">${Math.round(day.prot)}p · ${Math.round(day.carb)}c · ${Math.round(day.fat)}f</span>
               `;
@@ -3598,7 +3591,7 @@
                   <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
                   <span class="stats-section-title">${t('bodygramTitle')}</span>
                 </div>
-                <button class="circle-btn" onclick="openBodygramModal()" title="Add BIA Exam" style="width: 32px; height: 32px; font-size: 16px;">+</button>
+                <button class="circle-btn" onclick="openBodygramModal()" title="Aggiungi Esame BIA" style="width: 32px; height: 32px; font-size: 16px;">+</button>
               </div>
               <div id="bodygram-content-wrapper"></div>
             `;
@@ -3615,7 +3608,7 @@
       if (!bodygramProfile) {
         wrapper.innerHTML = `
           <div style="text-align: center; padding: 10px 0 6px;">
-            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Set up your profile to track bioimpedance metrics over time.</div>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Configura il tuo profilo per seguire i parametri BIA nel tempo.</div>
             <button class="btn-primary" onclick="openBodygramSetupModal()">${t('setupBodygram')}</button>
           </div>
         `;
@@ -3687,7 +3680,7 @@
 
       wrapper.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; font-size: 13px; color: var(--muted);">
-          <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} yrs, ${bodygramProfile.height}cm)</span>
+          <span><strong>${bodygramProfile.name}</strong> (${bodygramProfile.gender}, ${age} anni, ${bodygramProfile.height}cm)</span>
           <span style="cursor: pointer; color: var(--green); font-weight: 600;" onclick="openBodygramSetupModal()">${t('editProfile')}</span>
         </div>
 
@@ -3847,7 +3840,7 @@
         if (data.status === 1 && data.product) {
           let p = data.product; let n = p.nutriments || {};
           openNewIngredientModal({
-            name: p.product_name || 'Scanned', barcode: code,
+            name: p.product_name || 'Scansionato', barcode: code,
             kcal: Math.round(n['energy-kcal_100g'] || 0),
             prot: Number((n.proteins_100g || 0).toFixed(1)),
             carb: Number((n.carbohydrates_100g || 0).toFixed(1)),
