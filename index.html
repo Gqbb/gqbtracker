@@ -490,7 +490,7 @@
   <div class="modal-backdrop" id="modal-bodygram-setup">
     <div class="modal-sheet" style="padding-top: 30px;">
       <div class="header" style="padding: 0 0 20px 0; position: static;">
-        <span class="modal-header-title" data-i18n="setupBodygramProfile">Configura Profilo BIA</span>
+        <span class="modal-header-title" data-i18n="setupBodygramProfile">Profilo Corporeo</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <div class="input-group">
@@ -522,7 +522,7 @@
   <div class="modal-backdrop" id="modal-bodygram-exam">
     <div class="modal-sheet">
       <div class="header" style="padding: 0 0 18px 0; position: static;">
-        <span class="modal-header-title" id="bia-modal-title" data-i18n="newBiaExam">Nuovo Esame BIA</span>
+        <span class="modal-header-title" id="bia-modal-title" data-i18n="newBiaExam">Nuovo Esame</span>
         <button class="circle-btn" onclick="closeModals()">✕</button>
       </div>
       <input type="hidden" id="bia-edit-id" />
@@ -535,24 +535,24 @@
         <div class="input-group"><label data-i18n="biaMetrics.pa">Angolo di Fase (°)</label><input type="number" id="bia-pa" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.tbw">Acqua Totale - TBW (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.ecw">Acqua Extracellulare - ECW (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tbw">Acqua Totale (L)</label><input type="number" id="bia-tbw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ecw">Acqua Esterna (L)</label><input type="number" id="bia-ecw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.icw">Acqua Intracellulare - ICW (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.ffm">Massa Magra - FFM (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.icw">Acqua Interna (L)</label><input type="number" id="bia-icw" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.ffm">Massa Magra (kg)</label><input type="number" id="bia-ffm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.fm">Massa Grassa - FM (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.bcm">Massa Cellulare - BCM (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.fm">Massa Grassa (kg)</label><input type="number" id="bia-fm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bcm">Massa Cellulare (kg)</label><input type="number" id="bia-bcm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.smm">Massa Muscolare - SMM (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.asmm">Massa Muscolare Arti - ASMM (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.smm">Massa Muscolare (kg)</label><input type="number" id="bia-smm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.asmm">Muscoli Arti (kg)</label><input type="number" id="bia-asmm" class="input-field" inputmode="decimal" placeholder="0.0" step="0.1" /></div>
       </div>
       <div class="row-2">
-        <div class="input-group"><label data-i18n="biaMetrics.bmr">Metabolismo Basale - BMR (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
-        <div class="input-group"><label data-i18n="biaMetrics.tee">Dispendio Energetico - TDEE (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.bmr">Metabolismo Basale (kcal)</label><input type="number" id="bia-bmr" class="input-field" inputmode="decimal" placeholder="0" /></div>
+        <div class="input-group"><label data-i18n="biaMetrics.tee">Dispendio Totale (kcal)</label><input type="number" id="bia-tee" class="input-field" inputmode="decimal" placeholder="0" /></div>
       </div>
       <button class="btn-primary" onclick="saveBiaExamData()" data-i18n="saveExam">Salva Esame</button>
       <button class="btn-danger" id="btn-delete-bia" onclick="deleteCurrentBiaExam()" style="display:none;" data-i18n="deleteExam">Elimina Esame</button>
@@ -833,6 +833,7 @@
         shareSelected: "Share Selected",
         selectAll: "Select All",
         deleteSelected: "Delete Selected",
+        selectedCount: "{count} selected",
         ingredientsTab: "Ingredients",
         recipesTab: "Recipes",
         allTab: "All",
@@ -951,52 +952,52 @@
         tut5Desc: "Use your camera to quickly scan food barcodes via Open Food Facts.",
         tut6Title: "6. Statistics & Trends",
         tut6Desc: "Monitor your calorie balance and macronutrient distribution over 7 or 30 days.",
-        tut7Title: "7. BIA Body Composition",
+        tut7Title: "7. Body Composition",
         tut7Desc: "Log and track advanced body impedance metrics like Phase Angle, Water compartments, and Muscle mass.",
         tut8Title: "8. Settings",
         tut8Desc: "Customize your daily targets, dark theme, accent colors, and language.",
-        bodygramTitle: "Bioelectrical Impedance (BIA)",
-        setupBodygram: "Setup BIA Profile",
-        setupBodygramProfile: "Anthropometric Profile",
+        bodygramTitle: "Body Check & Impedance",
+        setupBodygram: "Setup Body Profile",
+        setupBodygramProfile: "Body Profile",
         genderLabel: "Biological Sex",
         genderMale: "Male",
         genderFemale: "Female",
         heightLabel: "Height (cm)",
         birthDateLabel: "Birth Date",
         saveProfile: "Save Profile",
-        newBiaExam: "New BIA Exam",
-        examDateLabel: "Exam Date",
-        saveExam: "Save Exam",
-        deleteExam: "Delete Exam",
-        noBiaExams: "No bioelectrical exams recorded.",
-        addBiaExamBtn: "+ Add BIA Exam",
+        newBiaExam: "New Measurement",
+        examDateLabel: "Measurement Date",
+        saveExam: "Save Measurement",
+        deleteExam: "Delete Measurement",
+        noBiaExams: "No body measurements recorded.",
+        addBiaExamBtn: "+ Add Measurement",
         editProfile: "Edit Profile",
-        biaHistory: "Exam History",
-        examDetails: "Exam Details",
+        biaHistory: "Measurement History",
+        examDetails: "Measurement Details",
         reorderSectionsTitle: "Reorder Sections",
         reorderSectionsSubtitle: "Organize the order of sections in the statistics view.",
         saveOrder: "Save Order",
         biaCategories: {
           kilograms: "Mass (kg)",
-          liters: "Water Compartments (L)",
-          calories: "Energy Equivalents (kcal)",
-          index: "Derived Indices",
+          liters: "Water (L)",
+          calories: "Energy (kcal)",
+          index: "Indices",
           degrees: "Phase Angle (°)"
         },
         biaMetrics: {
-          weight: "Total Body Mass (TBM)",
-          ffm: "Fat-Free Mass (FFM)",
-          fm: "Fat Mass (FM)",
-          bcm: "Body Cell Mass (BCM)",
-          smm: "Skeletal Muscle Mass (SMM)",
-          asmm: "Appendicular SMM (ASMM)",
-          tbw: "Total Body Water (TBW)",
-          ecw: "Extracellular Water (ECW)",
-          icw: "Intracellular Water (ICW)",
-          bmr: "Basal Metabolic Rate (BMR)",
-          tee: "Total Energy Expenditure (TEE)",
-          bmi: "Body Mass Index (BMI)",
-          pa: "Phase Angle (PhA)"
+          weight: "Total Weight",
+          ffm: "Lean Mass",
+          fm: "Fat Mass",
+          bcm: "Cell Mass",
+          smm: "Muscle Mass",
+          asmm: "Appendicular Muscle",
+          tbw: "Total Water",
+          ecw: "Extracellular Water",
+          icw: "Intracellular Water",
+          bmr: "Basal Rate (BMR)",
+          tee: "Total Expenditure (TEE)",
+          bmi: "BMI Index",
+          pa: "Phase Angle"
         }
       },
       it: {
@@ -1014,6 +1015,7 @@
         shareSelected: "Condividi Selezionati",
         selectAll: "Seleziona Tutti",
         deleteSelected: "Elimina Selezionati",
+        selectedCount: "{count} selezionati",
         ingredientsTab: "Ingredienti",
         recipesTab: "Ricette",
         allTab: "Tutti",
@@ -1132,52 +1134,52 @@
         tut5Desc: "Usa la fotocamera per scansionare i codici a barre dei prodotti tramite Open Food Facts.",
         tut6Title: "6. Statistiche e Trend",
         tut6Desc: "Tieni d'occhio l'andamento delle calorie e dei macronutrienti su intervalli di 7 o 30 giorni.",
-        tut7Title: "7. Analisi BIA",
-        tut7Desc: "Registra gli esami di bioimpedenziometria (Angolo di fase, acqua intra/extracellulare, massa muscolare).",
+        tut7Title: "7. Analisi Corporea",
+        tut7Desc: "Registra i dati corporei e bioelettrici (angolo di fase, acqua intra/extracellulare, massa muscolare).",
         tut8Title: "8. Impostazioni",
         tut8Desc: "Personalizza i tuoi obiettivi giornalieri, tema scuro, colori e lingua.",
-        bodygramTitle: "Impedenziometria BIA",
-        setupBodygram: "Configura Profilo BIA",
-        setupBodygramProfile: "Profilo Antropometrico",
+        bodygramTitle: "Esami Corporei (BIA)",
+        setupBodygram: "Configura Profilo",
+        setupBodygramProfile: "Profilo Corporeo",
         genderLabel: "Sesso",
         genderMale: "Maschio",
         genderFemale: "Femmina",
         heightLabel: "Altezza (cm)",
         birthDateLabel: "Data di Nascita",
         saveProfile: "Salva Profilo",
-        newBiaExam: "Nuovo Esame BIA",
-        examDateLabel: "Data Esame",
-        saveExam: "Salva Esame",
-        deleteExam: "Elimina Esame",
-        noBiaExams: "Nessun esame BIA registrato.",
-        addBiaExamBtn: "+ Aggiungi Esame BIA",
+        newBiaExam: "Nuova Misurazione",
+        examDateLabel: "Data Misurazione",
+        saveExam: "Salva Misurazione",
+        deleteExam: "Elimina Misurazione",
+        noBiaExams: "Nessuna misurazione corporea registrata.",
+        addBiaExamBtn: "+ Aggiungi Misurazione",
         editProfile: "Modifica Profilo",
-        biaHistory: "Storico Esami",
-        examDetails: "Dettagli Esame",
+        biaHistory: "Storico Misurazioni",
+        examDetails: "Dettagli Misurazione",
         reorderSectionsTitle: "Riordina Sezioni",
         reorderSectionsSubtitle: "Organizza l'ordine delle sezioni nelle statistiche.",
         saveOrder: "Salva Ordine",
         biaCategories: {
-          kilograms: "Massa (kg)",
-          liters: "Compartimenti Idrici (L)",
-          calories: "Equivalenti Energetici (kcal)",
-          index: "Indici Derivati",
-          degrees: "Angolo di Fase (°)"
+          kilograms: "Masse (kg)",
+          liters: "Acqua (L)",
+          calories: "Energia (kcal)",
+          index: "Indici",
+          degrees: "Angolo (°)"
         },
         biaMetrics: {
-          weight: "Peso Totale (TBM)",
-          ffm: "Massa Magra (FFM)",
-          fm: "Massa Grassa (FM)",
-          bcm: "Massa Cellulare (BCM)",
-          smm: "Massa Muscolare (SMM)",
-          asmm: "Massa Muscolare Arti (ASMM)",
-          tbw: "Acqua Totale (TBW)",
-          ecw: "Acqua Extracellulare (ECW)",
-          icw: "Acqua Intracellulare (ICW)",
-          bmr: "Metabolismo Basale (BMR)",
-          tee: "Dispendio Energetico (TEE)",
+          weight: "Peso Totale",
+          ffm: "Massa Magra",
+          fm: "Massa Grassa",
+          bcm: "Massa Cellulare",
+          smm: "Massa Muscolare",
+          asmm: "Muscoli Arti",
+          tbw: "Acqua Totale",
+          ecw: "Acqua Esterna",
+          icw: "Acqua Interna",
+          bmr: "Metabolismo Basale",
+          tee: "Dispendio Totale",
           bmi: "Indice di Massa Corporea (BMI)",
-          pa: "Angolo di Fase (PhA)"
+          pa: "Angolo di Fase"
         }
       },
       es: {
@@ -1195,6 +1197,7 @@
         shareSelected: "Compartir Seleccionados",
         selectAll: "Seleccionar Todos",
         deleteSelected: "Eliminar Seleccionados",
+        selectedCount: "{count} seleccionados",
         ingredientsTab: "Ingredientes",
         recipesTab: "Recetas",
         allTab: "Todos",
@@ -1313,52 +1316,52 @@
         tut5Desc: "Usa tu cámara para escanear códigos de barras a través de Open Food Facts.",
         tut6Title: "6. Estadísticas y Tendencias",
         tut6Desc: "Controla tus calorías y macronutrientes en intervalos de 7 o 30 días.",
-        tut7Title: "7. Análisis BIA",
-        tut7Desc: "Registra exámenes de bioimpedancia (ángulo de fase, agua corporal, masa muscular).",
+        tut7Title: "7. Análisis Corporal",
+        tut7Desc: "Registra exámenes corporales y bioeléctricos (ángulo de fase, agua corporal, masa muscular).",
         tut8Title: "8. Ajustes",
         tut8Desc: "Personaliza tus objetivos diarios, tema oscuro, colores e idioma.",
-        bodygramTitle: "Bioimpedancia BIA",
-        setupBodygram: "Configurar Perfil BIA",
-        setupBodygramProfile: "Perfil Antropométrico",
+        bodygramTitle: "Mediciones Corpóreas",
+        setupBodygram: "Configurar Perfil",
+        setupBodygramProfile: "Perfil Corporal",
         genderLabel: "Sexo",
         genderMale: "Masculino",
         genderFemale: "Femenino",
         heightLabel: "Altura (cm)",
         birthDateLabel: "Fecha de Nacimiento",
         saveProfile: "Guardar Perfil",
-        newBiaExam: "Nuevo Examen BIA",
-        examDateLabel: "Fecha del Examen",
-        saveExam: "Guardar Examen",
-        deleteExam: "Eliminar Examen",
-        noBiaExams: "No hay exámenes BIA registrados.",
-        addBiaExamBtn: "+ Añadir Examen BIA",
+        newBiaExam: "Nueva Medición",
+        examDateLabel: "Fecha de Medición",
+        saveExam: "Guardar Medición",
+        deleteExam: "Eliminar Medición",
+        noBiaExams: "No hay mediciones corporales registradas.",
+        addBiaExamBtn: "+ Añadir Medición",
         editProfile: "Editar Perfil",
-        biaHistory: "Historial de Exámenes",
-        examDetails: "Detalles del Examen",
+        biaHistory: "Historial de Mediciones",
+        examDetails: "Detalles de Medición",
         reorderSectionsTitle: "Reordenar Secciones",
         reorderSectionsSubtitle: "Organiza el orden de las secciones en estadísticas.",
         saveOrder: "Guardar Orden",
         biaCategories: {
-          kilograms: "Masa (kg)",
-          liters: "Compartimentos Hídricos (L)",
-          calories: "Equivalentes Energéticos (kcal)",
-          index: "Índices Derivados",
-          degrees: "Ángulo de Fase (°)"
+          kilograms: "Masas (kg)",
+          liters: "Agua (L)",
+          calories: "Energía (kcal)",
+          index: "Índices",
+          degrees: "Ángulo (°)"
         },
         biaMetrics: {
-          weight: "Peso Total (TBM)",
-          ffm: "Masa Magra (FFM)",
-          fm: "Masa Grasa (FM)",
-          bcm: "Masa Celular (BCM)",
-          smm: "Masa Muscular (SMM)",
-          asmm: "Masa Muscular Extremidades (ASMM)",
-          tbw: "Agua Total (TBW)",
-          ecw: "Agua Extracelular (ECW)",
-          icw: "Agua Intracelular (ICW)",
-          bmr: "Tasa Metabólica Basal (BMR)",
-          tee: "Gasto Energético Total (TEE)",
+          weight: "Peso Total",
+          ffm: "Masa Magra",
+          fm: "Masa Grasa",
+          bcm: "Masa Celular",
+          smm: "Masa Muscular",
+          asmm: "Músculos Extremidades",
+          tbw: "Agua Total",
+          ecw: "Agua Extracelular",
+          icw: "Agua Intracelular",
+          bmr: "Metabolismo Basal",
+          tee: "Gasto Total",
           bmi: "Índice de Masa Corporal (BMI)",
-          pa: "Ángulo de Fase (PhA)"
+          pa: "Ángulo de Fase"
         }
       }
     };
@@ -1776,7 +1779,7 @@
 
       if (selectedPantryIds.size > 0) {
         cancelBtn.style.display = 'flex';
-        title.innerText = `${selectedPantryIds.size} selezionati`;
+        title.innerText = t('selectedCount', { count: selectedPantryIds.size });
         defaultActions.style.display = 'none';
         selectionActions.style.display = 'flex';
       } else {
@@ -3591,7 +3594,7 @@
                   <svg class="stats-icon-svg" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><polyline points="17 11 19 13 23 9"></polyline></svg>
                   <span class="stats-section-title">${t('bodygramTitle')}</span>
                 </div>
-                <button class="circle-btn" onclick="openBodygramModal()" title="Aggiungi Esame BIA" style="width: 32px; height: 32px; font-size: 16px;">+</button>
+                <button class="circle-btn" onclick="openBodygramModal()" title="Aggiungi Misurazione" style="width: 32px; height: 32px; font-size: 16px;">+</button>
               </div>
               <div id="bodygram-content-wrapper"></div>
             `;
@@ -3608,7 +3611,7 @@
       if (!bodygramProfile) {
         wrapper.innerHTML = `
           <div style="text-align: center; padding: 10px 0 6px;">
-            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Configura il tuo profilo per seguire i parametri BIA nel tempo.</div>
+            <div style="font-size: 13px; color: var(--muted); margin-bottom: 12px;">Configura il tuo profilo per seguire i parametri corporei nel tempo.</div>
             <button class="btn-primary" onclick="openBodygramSetupModal()">${t('setupBodygram')}</button>
           </div>
         `;
