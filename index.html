@@ -839,7 +839,7 @@
         bodyTab: "Body",
         bodyCompositionTitle: "Body Composition",
         macroViewBtn: "Macro",
-        musclesViewBtn: "Muscles & Water",
+        musclesViewBtn: "Seawater",
         fullViewBtn: "Full",
         calorieTrend: "Calorie Trend",
         sevenDays: "7 Days",
@@ -1020,7 +1020,7 @@
         bodyTab: "Body",
         bodyCompositionTitle: "Composizione Corporea",
         macroViewBtn: "Macro",
-        musclesViewBtn: "Muscoli & Acqua",
+        musclesViewBtn: "Seawater",
         fullViewBtn: "Completo",
         calorieTrend: "Andamento calorie",
         sevenDays: "7 Giorni",
@@ -1201,7 +1201,7 @@
         bodyTab: "Body",
         bodyCompositionTitle: "Composición Corporal",
         macroViewBtn: "Macro",
-        musclesViewBtn: "Músculos y Agua",
+        musclesViewBtn: "Seawater",
         fullViewBtn: "Completo",
         calorieTrend: "Tendencia de calorías",
         sevenDays: "7 Días",
@@ -1387,7 +1387,7 @@
     let bodySectionOrder = JSON.parse(localStorage.getItem('dp_body_order')) || ['silhouette', 'bodygram'];
     let mainStatsTab = 'nutrition';
     let selectedSilhouetteExamId = null;
-    let activeSilhouetteMode = 'macro'; // 'macro', 'muscles', 'full'
+    let activeSilhouetteMode = 'macro'; // 'macro', 'seawater', 'full'
 
     let bodygramProfile = JSON.parse(localStorage.getItem('dp_bg_profile')) || null;
     let bodygramExams = JSON.parse(localStorage.getItem('dp_bg_exams')) || [];
@@ -1411,13 +1411,14 @@
       };
     }
     let activeBiaMetrics = new Set(['weight']);
-    let activeMacroSilhouette = new Set(['ffm']);
-    let activeMusclesSilhouette = new Set(['smm']);
-    let activeFullSilhouette = new Set(['ffm']);
+    
+    let activeMacroSilhouette = new Set();
+    let activeSeawaterSilhouette = new Set();
+    let activeFullSilhouette = new Set();
 
     function getActiveSilhouetteSet() {
       if (activeSilhouetteMode === 'macro') return activeMacroSilhouette;
-      if (activeSilhouetteMode === 'muscles') return activeMusclesSilhouette;
+      if (activeSilhouetteMode === 'seawater') return activeSeawaterSilhouette;
       return activeFullSilhouette;
     }
 
@@ -3026,23 +3027,14 @@
 
     function setSilhouetteMode(mode) {
       activeSilhouetteMode = mode;
-      // Default initial active item per mode if empty
-      let activeSet = getActiveSilhouetteSet();
-      if (activeSet.size === 0) {
-        if (mode === 'macro') activeMacroSilhouette.add('ffm');
-        if (mode === 'muscles') activeMusclesSilhouette.add('smm');
-        if (mode === 'full') activeFullSilhouette.add('ffm');
-      }
       renderStats();
     }
 
     function toggleSilhouetteMetric(metricKey) {
       let activeSet = getActiveSilhouetteSet();
-      // Single selection toggle (exclusive activation or empty if already active)
       if (activeSet.has(metricKey)) {
-        activeSet.clear();
+        activeSet.delete(metricKey);
       } else {
-        activeSet.clear();
         activeSet.add(metricKey);
       }
       renderStats();
@@ -3097,11 +3089,11 @@
           { key: 'ffm', label: metricsMap['ffm'] || 'Lean Mass', val: Number(exam.ffm) || 0, color: biaConfig['ffm'].color },
           { key: 'fm', label: metricsMap['fm'] || 'Fat Mass', val: Number(exam.fm) || 0, color: biaConfig['fm'].color }
         ];
-      } else if (activeSilhouetteMode === 'muscles') {
+      } else if (activeSilhouetteMode === 'seawater') {
         itemsToDisplay = [
-          { key: 'smm', label: metricsMap['smm'] || 'Muscle', val: Number(exam.smm) || 0, color: biaConfig['smm'].color },
-          { key: 'bcm', label: metricsMap['bcm'] || 'Cell Mass', val: Number(exam.bcm) || 0, color: biaConfig['bcm'].color },
-          { key: 'tbw', label: metricsMap['tbw'] || 'Water', val: Number(exam.tbw) || 0, color: biaConfig['tbw'].color }
+          { key: 'tbw', label: metricsMap['tbw'] || 'TBW', val: Number(exam.tbw) || 0, color: biaConfig['tbw'].color },
+          { key: 'ecw', label: metricsMap['ecw'] || 'ECW', val: Number(exam.ecw) || 0, color: biaConfig['ecw'].color },
+          { key: 'icw', label: metricsMap['icw'] || 'ICW', val: Number(exam.icw) || 0, color: biaConfig['icw'].color }
         ];
       } else {
         const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
@@ -3114,18 +3106,23 @@
 
       itemsToDisplay = itemsToDisplay.filter(it => it.val > 0);
       const activeSet = getActiveSilhouetteSet();
-      const activeItems = itemsToDisplay.filter(it => activeSet.has(it.key));
+      
+      // Se nessuna voce è attiva, tutte sono visibili (stato di default con tutte le voci)
+      let itemsToRender = activeSet.size === 0 ? itemsToDisplay : itemsToDisplay.filter(it => activeSet.has(it.key));
 
       const figTop = 10;
       const figHeight = 220;
       let fillRectsHtml = '';
 
-      if (activeItems.length > 0) {
-        let item = activeItems[0];
-        let bodyPct = totalWeight > 0 ? ((item.val / totalWeight) * 100).toFixed(1) : 0;
-        let bandH = figHeight;
+      if (itemsToRender.length > 0) {
         let currentY = figTop;
-        fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${(bandH + 0.5).toFixed(2)}" fill="${item.color}" opacity="0.9"><title>${item.label}: ${bodyPct}%</title></rect>`;
+        itemsToRender.forEach(item => {
+          let proportion = totalWeight > 0 ? (item.val / totalWeight) : 0;
+          let bandH = figHeight * proportion;
+          if (bandH < 2) bandH = 2;
+          fillRectsHtml += `<rect x="0" y="${currentY.toFixed(2)}" width="100" height="${bandH.toFixed(2)}" fill="${item.color}" opacity="0.9"></rect>`;
+          currentY += bandH;
+        });
       }
 
       const isFemale = bodygramProfile.gender === 'F';
@@ -3134,7 +3131,7 @@
       const polyPoints = isFemale ? femalePolygonPoints : malePolygonPoints;
 
       const legendRows = itemsToDisplay.map(it => {
-        const isActive = activeSet.has(it.key);
+        const isActive = activeSet.size === 0 || activeSet.has(it.key);
         const inactiveClass = isActive ? '' : 'inactive';
         let bodyPct = totalWeight > 0 ? ((it.val / totalWeight) * 100).toFixed(1) : 0;
         return `
@@ -3161,7 +3158,7 @@
 
         <div class="silhouette-views-switch">
           <button class="silhouette-view-btn ${activeSilhouetteMode === 'macro' ? 'active' : ''}" onclick="setSilhouetteMode('macro')">${t('macroViewBtn')}</button>
-          <button class="silhouette-view-btn ${activeSilhouetteMode === 'muscles' ? 'active' : ''}" onclick="setSilhouetteMode('muscles')">${t('musclesViewBtn')}</button>
+          <button class="silhouette-view-btn ${activeSilhouetteMode === 'seawater' ? 'active' : ''}" onclick="setSilhouetteMode('seawater')">${t('musclesViewBtn')}</button>
           <button class="silhouette-view-btn ${activeSilhouetteMode === 'full' ? 'active' : ''}" onclick="setSilhouetteMode('full')">${t('fullViewBtn')}</button>
         </div>
 
