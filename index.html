@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Daily Plate" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <title>Daily Plate</title>
+  <title>Daily Plate - Clinical Nutrition</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="180x180" href="./icon_apple.png" />
   <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
@@ -98,12 +98,12 @@
     .meal-title { font-size: 17px; font-weight: 700; color: var(--text); }
     .meal-kcal { font-size: 14px; font-weight: 700; color: var(--green); }
     
-    .food-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); }
+    .food-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-top: 1px solid var(--border); cursor: pointer; transition: background 0.1s; }
+    .food-row:hover { background: var(--macro-bg); border-radius: 8px; padding-left: 6px; padding-right: 6px; }
     .food-sublist { padding-left: 52px; padding-bottom: 8px; border-top: 1px dashed var(--border); margin-top: -2px; background: var(--macro-bg); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .food-subitem { font-size: 12px; color: var(--muted); padding-top: 4px; display: flex; justify-content: space-between; padding-right: 12px; }
 
     .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease; }
-    /* Stile specifico per le icone di spunta quando selezionate */
     .food-icon.selected-icon { background: var(--green-light); color: var(--green); }
     .food-icon.selected-icon svg { width: 20px; height: 20px; stroke: var(--green); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -164,7 +164,6 @@
 
     .search-row-flex { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
     
-    /* Correzione dimensione e spessore icone nei pulsanti rapidi (es. modale inserimento pasti) */
     .quick-add-icon-btn { width: 42px; height: 42px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
     .quick-add-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
     .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
@@ -622,9 +621,9 @@
       <div class="input-group" style="margin-bottom: 14px;">
         <label data-i18n="languageLabel">Language</label>
         <select id="setting-language" class="input-field" onchange="previewSettingsChange()">
-          <option value="en">English (Default)</option>
-          <option value="it">Italiano</option>
-          <option value="es">Español</option>
+          <option value="en">English (Clinical)</option>
+          <option value="it">Italiano (Clinico)</option>
+          <option value="es">Español (Clínico)</option>
         </select>
       </div>
       <div class="toggle-row">
@@ -821,545 +820,545 @@
     const I18N = {
       en: {
         today: "Today",
-        kcalToday: "kcal today ↗",
-        protein: "Protein",
-        carbs: "Carbs",
-        fat: "Fat",
-        breakfast: "Breakfast",
-        lunch: "Lunch",
-        dinner: "Dinner",
-        snack: "Snack",
-        ingredients: "Ingredients",
-        recipes: "Recipes",
-        shareSelected: "Share Selected",
-        selectAll: "Select All",
-        deleteSelected: "Delete Selected",
-        ingredientsTab: "Ingredients",
-        recipesTab: "Recipes",
-        allTab: "All",
-        groupByMealTab: "Group by Meal",
-        searchPlaceholder: "Search...",
-        statsTitle: "Statistics",
-        nutritionTab: "Nutrition",
-        bodyTab: "Body",
-        bodyCompositionTitle: "Body Composition",
-        macroViewBtn: "Macro",
-        musclesViewBtn: "Seawater",
-        fullViewBtn: "Full",
-        calorieTrend: "Calorie Trend",
-        sevenDays: "7 Days",
-        thirtyDays: "30 Days",
-        averagePeriod: "Average Period",
-        variance: "Variance",
-        macronutrientsTrend: "Macronutrients Trend",
-        avgProtein: "Average Protein",
-        avgCarbs: "Average Carbs",
-        avgFat: "Average Fat",
-        navDiary: "Diary",
-        navPantry: "Pantry & Recipes",
-        navStats: "Stats",
-        importItems: "Import Items",
-        importSubtitle: "Review incoming items and select which ones to add.",
-        cancel: "Cancel",
-        importSelected: "Import Selected",
-        settingsTitle: "Settings",
-        displayAppearance: "Display & Appearance",
-        languageLabel: "Language",
-        darkTheme: "Dark Theme",
-        showIconsDiary: "Show Emoji Icons in Diary",
-        showMacroTargets: "Show Macro Targets",
-        accentColor: "Accent Color",
-        dailyMacroTargets: "Daily Macro Targets",
-        protG: "Protein (g)",
-        carbG: "Carbs (g)",
-        fatG: "Fat (g)",
-        saveSettings: "Save Settings",
-        close: "Close",
-        pantryStatsTitle: "Pantry & Recipes Overview",
-        totalIngredients: "Total Ingredients",
-        totalRecipes: "Total Recipes",
-        avgIngredientKcal: "Average Kcal per 100g",
-        quickAddTitle: "Quick Add",
-        foodMealName: "Food / Meal Name",
-        quickAddPlaceholder: "e.g. Snack bar, Restaurant meal",
-        caloriesKcal: "Calories (kcal) *",
-        addToDiary: "Add to Diary",
-        livePreview: "Live Preview",
-        totalCalories: "Total Calories (kcal)",
-        proteinUpper: "PROTEIN",
-        carbsUpper: "CARBS",
-        fatUpper: "FAT",
-        quantityGrams: "Quantity (Grams)",
-        confirmAndLog: "Confirm & Log",
-        newIngredient: "New Ingredient",
-        editIngredient: "Edit Ingredient",
-        emojiLabel: "Emoji",
-        nameLabel: "Name",
-        barcodeLabel: "Barcode",
-        kcalLabel: "Calories (kcal)",
+        kcalToday: "kcal intake ↗",
+        protein: "Protein (Amino Acid Pool)",
+        carbs: "Glycides / Carbs",
+        fat: "Lipids",
+        breakfast: "Morning Intake",
+        lunch: "Midday Meal",
+        dinner: "Evening Meal",
+        snack: "Supplemental Intake",
+        ingredients: "Nutritional Raw Materials",
+        recipes: "Formulated Preparations",
+        shareSelected: "Export Selected Data",
+        selectAll: "Select All Elements",
+        deleteSelected: "Delete Selected Elements",
+        ingredientsTab: "Raw Materials",
+        recipesTab: "Formulations",
+        allTab: "Complete Registry",
+        groupByMealTab: "Categorize by Meal",
+        searchPlaceholder: "Search clinical items...",
+        statsTitle: "Clinical Analytics",
+        nutritionTab: "Nutritional Intake",
+        bodyTab: "Body Composition",
+        bodyCompositionTitle: "Anthropometric Compartments",
+        macroViewBtn: "Macronutrients",
+        musclesViewBtn: "Hydration Matrix",
+        fullViewBtn: "Comprehensive",
+        calorieTrend: "Energetic Balance Trend",
+        sevenDays: "7-Day Interval",
+        thirtyDays: "30-Day Interval",
+        averagePeriod: "Period Mean",
+        variance: "Homeostatic Deviation",
+        macronutrientsTrend: "Macronutrient Distribution Profile",
+        avgProtein: "Mean Protein Intake",
+        avgCarbs: "Mean Carbohydrate Intake",
+        avgFat: "Mean Lipid Intake",
+        navDiary: "Clinical Diary",
+        navPantry: "Catalog & Formulations",
+        navStats: "Analytics",
+        importItems: "Import Clinical Items",
+        importSubtitle: "Review incoming data before integration.",
+        cancel: "Abort",
+        importSelected: "Integrate Selected",
+        settingsTitle: "System Parameters",
+        displayAppearance: "Visual Interface",
+        languageLabel: "Clinical Terminology Locale",
+        darkTheme: "High Contrast Dark Theme",
+        showIconsDiary: "Display Glyph Icons in Diary",
+        showMacroTargets: "Display Target Thresholds",
+        accentColor: "Primary Spectral Accent",
+        dailyMacroTargets: "Prescribed Daily Macronutrient Targets",
+        protG: "Protein Target (g)",
+        carbG: "Carbohydrate Target (g)",
+        fatG: "Lipid Target (g)",
+        saveSettings: "Commit Parameters",
+        close: "Dismiss",
+        pantryStatsTitle: "Catalog Overview",
+        totalIngredients: "Total Raw Materials",
+        totalRecipes: "Total Formulations",
+        avgIngredientKcal: "Mean Energy Density per 100g",
+        quickAddTitle: "Direct Caloric Entry",
+        foodMealName: "Substance / Nutritional Item",
+        quickAddPlaceholder: "e.g., Clinical Supplement, External Meal",
+        caloriesKcal: "Energy Value (kcal) *",
+        addToDiary: "Record in Diary",
+        livePreview: "Real-time Bioenergetic Projection",
+        totalCalories: "Cumulative Energy (kcal)",
+        proteinUpper: "PROTEIN FRACTION",
+        carbsUpper: "GLYCIDIC FRACTION",
+        fatUpper: "LIPIDIC FRACTION",
+        quantityGrams: "Administered Dosage (Grams)",
+        confirmAndLog: "Validate & Record",
+        newIngredient: "Register Raw Material",
+        editIngredient: "Modify Raw Material",
+        emojiLabel: "Glyph",
+        nameLabel: "Designation",
+        barcodeLabel: "UPC / EAN Barcode",
+        kcalLabel: "Energy Density (kcal / 100g)",
         protShort: "Protein",
         carbShort: "Carbs",
-        fatShort: "Fat",
-        saveIngredient: "Save Ingredient",
-        deleteIngredient: "Delete Ingredient",
-        newRecipe: "New Recipe",
-        editRecipe: "Edit Recipe",
-        recipeNameLabel: "Recipe Name",
-        ingredientsInsideRecipe: "Ingredients inside Recipe",
-        addIngredientBtn: "+ Add Ingredient",
-        saveRecipe: "Save Recipe",
-        deleteRecipe: "Delete Recipe",
-        selectIngredient: "Select Ingredient",
-        scanBarcode: "Scan Barcode",
-        alignBarcode: "Align barcode...",
-        noItemsLogged: "No items logged",
-        noIngredientsFound: "No ingredients found.",
-        noRecipesFound: "No recipes found.",
-        createRecipe: "Create Recipe",
-        per100g: "per 100g",
-        totalWeight: "Total weight",
-        portionWeight: "Total Portion Weight (Grams)",
-        logIngredient: "Log Ingredient",
-        logRecipePortion: "Log Recipe Portion",
-        frequentFor: "Frequent for",
-        frequentRecipesFor: "Frequent Recipes for",
-        allIngredients: "All Ingredients",
-        newAdditions: "New Additions",
-        alreadyExisting: "Already Existing",
+        fatShort: "Lipids",
+        saveIngredient: "Commit Raw Material",
+        deleteIngredient: "Excision of Raw Material",
+        newRecipe: "Formulate Preparation",
+        editRecipe: "Modify Formulation",
+        recipeNameLabel: "Preparation Name",
+        ingredientsInsideRecipe: "Constituent Raw Materials",
+        addIngredientBtn: "+ Add Constituent",
+        saveRecipe: "Commit Formulation",
+        deleteRecipe: "Excision of Formulation",
+        selectIngredient: "Select Raw Material",
+        scanBarcode: "Optical Barcode Scanner",
+        alignBarcode: "Align barcode within sensor...",
+        noItemsLogged: "No active therapeutic intake logged",
+        noIngredientsFound: "No raw materials indexed.",
+        noRecipesFound: "No formulations indexed.",
+        createRecipe: "Formulate Preparation",
+        per100g: "per 100g reference",
+        totalWeight: "Cumulative mass",
+        portionWeight: "Ingested Portion Mass (Grams)",
+        logIngredient: "Record Raw Material Dosage",
+        logRecipePortion: "Record Formulation Portion",
+        frequentFor: "Frequent administration for",
+        frequentRecipesFor: "Frequent formulations for",
+        allIngredients: "Complete Raw Materials Index",
+        newAdditions: "Incoming Elements",
+        alreadyExisting: "Pre-existing Registry Matches",
         none: "None",
-        skipItem: "Skip item",
-        addAnyway: "Add anyway",
-        restored: "Restored!",
-        invalidFile: "Invalid file",
-        cameraError: "Camera error.",
-        deleteIngConfirm: "Delete ingredient?",
-        deleteRecConfirm: "Delete this recipe?",
-        deleteSelectedConfirm: "Delete {count} selected {label}?",
-        shareCopied: "Share link copied to clipboard! Paste it on WhatsApp.",
-        quickAddDefault: "Quick Add",
-        quickMealName: "Quick Meal",
-        tutTitle: "App Guide & Tutorial",
-        tutSubtitle: "Tap any topic below to learn how to use every feature of Daily Plate.",
-        tut1Title: "1. Diary & Meal Logging",
-        tut1Desc: "Navigate through days using the top weekly strip. Tap any meal category (Breakfast, Lunch, Dinner, Snack) to add ingredients or recipes. Adjust grams to instantly preview total calories and macronutrients for that portion.",
-        tut2Title: "2. Pantry & Ingredients",
-        tut2Desc: "Manage your ingredients catalog. Add new items with complete nutritional values per 100g, edit them, or delete them. Long-press any item to enter multi-selection mode.",
-        tut3Title: "3. Recipes Builder",
-        tut3Desc: "Combine multiple ingredients with specific quantities to create custom recipes. The app automatically calculates total recipe weight and nutritional totals, allowing you to log portions seamlessly.",
-        tut4Title: "4. WhatsApp Sharing & Smart Import",
-        tut4Desc: "Select multiple ingredients or recipes in your pantry/recipes tab, tap the menu, and choose 'Share Selected' to generate a WhatsApp link. When someone opens your shared link, Daily Plate opens an import preview modal with smart duplicate detection via barcodes/names, letting you filter or import items instantly.",
-        tut5Title: "5. Barcode Scanner",
-        tut5Desc: "Use the built-in barcode scanner to instantly look up food products via Open Food Facts or match items already stored in your pantry.",
-        tut6Title: "6. Statistics & Trends",
-        tut6Desc: "Switch between Nutrition and Body stats. Track your 7-day or 30-day calorie averages, macro distribution charts, and your interactive body composition silhouette.",
-        tut7Title: "7. Bodygram (BIA)",
-        tut7Desc: "Set up your personal profile and track bioimpedance metrics over time (Phase Angle, TBW, ECW, ICW, Lean Mass, Fat Mass, BMR, TEE, etc.) with custom interactive trend charts and examination history.",
-        tut8Title: "8. Settings & Languages",
-        tut8Desc: "Customize your daily macro targets, toggle dark theme, switch between English, Italian, or Spanish, and personalize your accent color.",
-        bodygramTitle: "Bodygram (BIA)",
-        setupBodygram: "Setup bodygram",
-        setupBodygramProfile: "Setup Bodygram Profile",
-        genderLabel: "Gender",
+        skipItem: "Omit element",
+        addAnyway: "Force integration",
+        restored: "Database Restored Successfully",
+        invalidFile: "Corrupted or Invalid Data File",
+        cameraError: "Optical sensor initialization error.",
+        deleteIngConfirm: "Confirm excision of raw material?",
+        deleteRecConfirm: "Confirm excision of formulation?",
+        deleteSelectedConfirm: "Confirm excision of {count} selected {label}?",
+        shareCopied: "Data transmission string copied to clipboard.",
+        quickAddDefault: "Direct Entry",
+        quickMealName: "Supplemental Bolus",
+        tutTitle: "Clinical Protocol Manual",
+        tutSubtitle: "Consult guidelines for optimal physiological tracking.",
+        tut1Title: "1. Chronological Diary & Ingestion Tracking",
+        tut1Desc: "Navigate through daily intervals using the weekly strip. Select any metabolic meal slot to integrate raw items or complex preparations. Adjust grammage to instantly simulate caloric impact.",
+        tut2Title: "2. Nutritional Catalog & Raw Materials",
+        tut2Desc: "Administer your nutritional inventory. Register items with complete 100g biochemical profiles. Long-press any item to activate multi-element batch processing.",
+        tut3Title: "3. Formulation Engine (Recipes)",
+        tut3Desc: "Synthesize compound nutritional preparations by combining precise grammages of raw materials. The system automatically computes aggregate mass and metabolic profiles.",
+        tut4Title: "4. Data Transmission & Smart Import",
+        tut4Desc: "Export selected catalog subsets via messaging protocols. External imports execute intelligent duplicate screening via barcodes and nomenclature matching.",
+        tut5Title: "5. Optical Barcode Reader",
+        tut5Desc: "Interface with international food databases (Open Food Facts) or internal catalog indices via high-speed optical scanning.",
+        tut6Title: "6. Homeostatic Analytics & Trends",
+        tut6Desc: "Examine longitudinal caloric intake distributions, macronutrient homeostasis, and anthropometric vector models.",
+        tut7Title: "7. Bioimpedance Spectroscopy (BIA Bodygram)",
+        tut7Desc: "Record bioelectrical impedance analysis exams (Phase Angle, Extracellular/Intracellular Water ratios, Skeletal Muscle Mass, Basal Metabolic Rate) with advanced temporal graphs.",
+        tut8Title: "8. System Configuration & Localization",
+        tut8Desc: "Calibrate target metabolic thresholds, toggle high-contrast display modes, and select international clinical terminology.",
+        bodygramTitle: "Bioelectrical Impedance (BIA)",
+        setupBodygram: "Initialize BIA Profile",
+        setupBodygramProfile: "Anthropometric Patient Profile",
+        genderLabel: "Biological Sex",
         genderMale: "Male",
         genderFemale: "Female",
-        heightLabel: "Height (cm)",
-        birthDateLabel: "Birth Date",
-        saveProfile: "Save Profile",
-        newBiaExam: "New BIA Exam",
-        examDateLabel: "Exam Date",
-        saveExam: "Save Exam",
-        deleteExam: "Delete Exam",
-        noBiaExams: "No BIA exams recorded yet.",
-        addBiaExamBtn: "+ Add BIA Exam",
-        editProfile: "Edit Profile",
-        biaHistory: "Exam History",
-        examDetails: "Exam Details",
-        reorderSectionsTitle: "Reorder Statistics Sections",
-        reorderSectionsSubtitle: "Use the up and down arrows to arrange how sections appear in your stats view.",
-        saveOrder: "Save Order",
+        heightLabel: "Stature (cm)",
+        birthDateLabel: "Chronological Birth Date",
+        saveProfile: "Commit Patient Profile",
+        newBiaExam: "Record Bioimpedance Exam",
+        examDateLabel: "Assessment Timestamp",
+        saveExam: "Commit Examination Data",
+        deleteExam: "Excision of Examination",
+        noBiaExams: "No bioelectrical assessments recorded.",
+        addBiaExamBtn: "+ Record BIA Assessment",
+        editProfile: "Modify Patient Profile",
+        biaHistory: "Longitudinal Exam Registry",
+        examDetails: "Examination Bioelectrical Metrics",
+        reorderSectionsTitle: "Reorder Analytics Modules",
+        reorderSectionsSubtitle: "Organize the hierarchical presentation of clinical analytics.",
+        saveOrder: "Commit Sequence",
         biaCategories: {
-          kilograms: "Kilograms",
-          liters: "Liters",
-          calories: "Kilocalories",
-          index: "Index",
-          degrees: "Degrees"
+          kilograms: "Somatotypic Mass (kg)",
+          liters: "Fluid Compartments (L)",
+          calories: "Energetic Equivalents (kcal)",
+          index: "Derived Indices",
+          degrees: "Bioelectrical Phase (°)"
         },
         biaMetrics: {
-          weight: "Total Body Mass",
-          ffm: "Lean Mass / FFM",
-          fm: "Fat Mass",
-          bcm: "Body Cell Mass",
-          smm: "Skeletal Muscle Mass",
-          asmm: "Appendicular Lean Mass",
-          tbw: "Total Body Water",
-          ecw: "Extracellular Water",
-          icw: "Intracellular Water",
-          bmr: "Basal Metabolic Rate",
-          tee: "Total Energy Expenditure",
-          bmi: "Body Mass Index",
-          pa: "Phase Angle"
+          weight: "Total Body Mass (TBM)",
+          ffm: "Fat-Free Mass (FFM)",
+          fm: "Fat Mass (FM)",
+          bcm: "Body Cell Mass (BCM)",
+          smm: "Skeletal Muscle Mass (SMM)",
+          asmm: "Appendicular Skeletal Muscle Mass (ASMM)",
+          tbw: "Total Body Water (TBW)",
+          ecw: "Extracellular Water (ECW)",
+          icw: "Intracellular Water (ICW)",
+          bmr: "Basal Metabolic Rate (BMR)",
+          tee: "Total Energy Expenditure (TEE)",
+          bmi: "Body Mass Index (BMI)",
+          pa: "Phase Angle (PhA)"
         }
       },
       it: {
-        today: "Oggi",
-        kcalToday: "kcal oggi ↗",
-        protein: "Proteine",
-        carbs: "Carboidrati",
-        fat: "Grassi",
-        breakfast: "Colazione",
-        lunch: "Pranzo",
-        dinner: "Cena",
-        snack: "Spuntino",
-        ingredients: "Ingredienti",
-        recipes: "Ricette",
-        shareSelected: "Condividi selezionati",
-        selectAll: "Seleziona tutti",
-        deleteSelected: "Elimina selezionati",
-        ingredientsTab: "Ingredienti",
-        recipesTab: "Ricette",
-        allTab: "Tutti",
-        groupByMealTab: "Raggruppa per pasto",
-        searchPlaceholder: "Cerca...",
-        statsTitle: "Statistiche",
-        nutritionTab: "Nutrition",
-        bodyTab: "Body",
-        bodyCompositionTitle: "Composizione Corporea",
-        macroViewBtn: "Macro",
-        musclesViewBtn: "Seawater",
-        fullViewBtn: "Completo",
-        calorieTrend: "Andamento calorie",
-        sevenDays: "7 Giorni",
-        thirtyDays: "30 Giorni",
-        averagePeriod: "Media periodo",
-        variance: "Variazione",
-        macronutrientsTrend: "Andamento macronutrienti",
-        avgProtein: "Media proteine",
-        avgCarbs: "Media carboidrati",
-        avgFat: "Media grassi",
-        navDiary: "Diario",
-        navPantry: "Dispensa & Ricette",
-        navStats: "Statistiche",
-        importItems: "Importa elementi",
-        importSubtitle: "Rivedi gli elementi in arrivo e seleziona quali aggiungere.",
+        today: "Odierno",
+        kcalToday: "kcal introdotte ↗",
+        protein: "Protidi (Pool Amminoacidico)",
+        carbs: "Glucidi",
+        fat: "Lipidi",
+        breakfast: "Pasto Mattutino",
+        lunch: "Pasto Meridiano",
+        dinner: "Pasto Serale",
+        snack: "Integrazione / Spuntino",
+        ingredients: "Materie Prime Nutrizionali",
+        recipes: "Preparazioni Formulate",
+        shareSelected: "Esportazione Dati Selezionati",
+        selectAll: "Seleziona Tutti gli Elementi",
+        deleteSelected: "Rimozione Elementi Selezionati",
+        ingredientsTab: "Materie Prime",
+        recipesTab: "Formulazioni",
+        allTab: "Registro Completo",
+        groupByMealTab: "Raggruppa per Pasto",
+        searchPlaceholder: "Cerca nel registro clinico...",
+        statsTitle: "Analytics Clinica",
+        nutritionTab: "Bilancio Nutrizionale",
+        bodyTab: "Composizione Corporea",
+        bodyCompositionTitle: "Compartimenti Antropometrici",
+        macroViewBtn: "Macronutrienti",
+        musclesViewBtn: "Matrice Idrica",
+        fullViewBtn: "Profilo Completo",
+        calorieTrend: "Andamento Bilancio Energetico",
+        sevenDays: "Intervallo 7 Giorni",
+        thirtyDays: "Intervallo 30 Giorni",
+        averagePeriod: "Media del Periodo",
+        variance: "Deviazione Omeostatica",
+        macronutrientsTrend: "Profilo Distributivo Macronutrienti",
+        avgProtein: "Media Protidica",
+        avgCarbs: "Media Glucidica",
+        avgFat: "Media Lipidica",
+        navDiary: "Diario Clinico",
+        navPantry: "Catalogo & Formulazioni",
+        navStats: "Analytics",
+        importItems: "Importazione Dati Clinici",
+        importSubtitle: "Revisione elementi in ingresso prima dell'integrazione.",
         cancel: "Annulla",
-        importSelected: "Importa selezionati",
-        settingsTitle: "Impostazioni",
-        displayAppearance: "Aspetto e Grafica",
-        languageLabel: "Lingua",
-        darkTheme: "Tema scuro",
-        showIconsDiary: "Mostra emoji nel diario",
-        showMacroTargets: "Mostra obiettivi macro",
-        accentColor: "Colore accento",
-        dailyMacroTargets: "Obiettivi macro giornalieri",
-        protG: "Proteine (g)",
-        carbG: "Carboidrati (g)",
-        fatG: "Grassi (g)",
-        saveSettings: "Salva impostazioni",
+        importSelected: "Integra Selezionati",
+        settingsTitle: "Parametri di Sistema",
+        displayAppearance: "Interfaccia Visiva",
+        languageLabel: "Terminologia Clinica",
+        darkTheme: "Tema Scuro ad Alto Contrast",
+        showIconsDiary: "Visualizza Icone nel Diario",
+        showMacroTargets: "Visualizza Soglie Target",
+        accentColor: "Accento Cromatico Spettrale",
+        dailyMacroTargets: "Target Giornalieri Prescritti",
+        protG: "Target Protidi (g)",
+        carbG: "Target Glucidi (g)",
+        fatG: "Target Lipidi (g)",
+        saveSettings: "Salva Parametri",
         close: "Chiudi",
-        pantryStatsTitle: "Panoramica Dispensa & Ricette",
-        totalIngredients: "Ingredienti Totali",
-        totalRecipes: "Ricette Totali",
-        avgIngredientKcal: "Kcal Medie per 100g",
-        quickAddTitle: "Aggiunta Rapida",
-        foodMealName: "Nome Alimento / Pasto",
-        quickAddPlaceholder: "es. Barretta, Pranzo al ristorante",
-        caloriesKcal: "Calorie (kcal) *",
-        addToDiary: "Aggiungi al diario",
-        livePreview: "Anteprima dal vivo",
-        totalCalories: "Calorie Totali (kcal)",
-        proteinUpper: "PROTEINE",
-        carbsUpper: "CARBOIDRATI",
-        fatUpper: "GRASSI",
-        quantityGrams: "Quantità (Grammi)",
-        confirmAndLog: "Conferma e Registra",
-        newIngredient: "Nuovo Ingrediente",
-        editIngredient: "Modifica Ingrediente",
-        emojiLabel: "Emoji",
-        nameLabel: "Nome",
-        barcodeLabel: "Codice a barre",
-        kcalLabel: "Calorie (kcal)",
-        protShort: "Proteine",
-        carbShort: "Carboidrati",
-        fatShort: "Grassi",
-        saveIngredient: "Salva Ingrediente",
-        deleteIngredient: "Elimina Ingrediente",
-        newRecipe: "Nuova Ricetta",
-        editRecipe: "Modifica Ricetta",
-        recipeNameLabel: "Nome Ricetta",
-        ingredientsInsideRecipe: "Ingredienti nella ricetta",
-        addIngredientBtn: "+ Aggiungi Ingrediente",
-        saveRecipe: "Salva Ricetta",
-        deleteRecipe: "Elimina Ricetta",
-        selectIngredient: "Seleziona Ingrediente",
-        scanBarcode: "Scansiona Codice a Barre",
-        alignBarcode: "Inquadra il codice a barre...",
-        noItemsLogged: "Nessun elemento registrato",
-        noIngredientsFound: "Nessun ingrediente trovato.",
-        noRecipesFound: "Nessuna ricetta creata.",
-        createRecipe: "Crea Ricetta",
-        per100g: "per 100g",
-        totalWeight: "Peso totale",
-        portionWeight: "Peso totale porzione (Grammi)",
-        logIngredient: "Registra Ingrediente",
-        logRecipePortion: "Registra Porzione Ricetta",
-        frequentFor: "Frequenti per",
-        frequentRecipesFor: "Ricette frequenti per",
-        allIngredients: "Tutti gli ingredienti",
-        newAdditions: "Nuove Aggiunte",
-        alreadyExisting: "Già Esistenti",
+        pantryStatsTitle: "Panoramica Catalogo",
+        totalIngredients: "Materie Prime Totali",
+        totalRecipes: "Formulazioni Totali",
+        avgIngredientKcal: "Densità Energetica Media per 100g",
+        quickAddTitle: "Immissione Energetica Diretta",
+        foodMealName: "Sostanza / Alimento Somministrato",
+        quickAddPlaceholder: "es. Integratore Clinico, Pasto Esterno",
+        caloriesKcal: "Valore Energetico (kcal) *",
+        addToDiary: "Registra nel Diario",
+        livePreview: "Proiezione Bioenergetica in Tempo Reale",
+        totalCalories: "Energia Cumulativa (kcal)",
+        proteinUpper: "FRAZIONE PROTIDICA",
+        carbsUpper: "FRAZIONE GLUCIDICA",
+        fatUpper: "FRAZIONE LIPIDICA",
+        quantityGrams: "Dosaggio Somministrato (Grammi)",
+        confirmAndLog: "Valida e Registra",
+        newIngredient: "Registra Materia Prima",
+        editIngredient: "Modifica Materia Prima",
+        emojiLabel: "Glifo",
+        nameLabel: "Denominazione",
+        barcodeLabel: "Codice a Barre UPC/EAN",
+        kcalLabel: "Densità Energetica (kcal / 100g)",
+        protShort: "Protidi",
+        carbShort: "Glucidi",
+        fatShort: "Lipidi",
+        saveIngredient: "Registra Materia Prima",
+        deleteIngredient: "Rimozione Materia Prima",
+        newRecipe: "Formula Preparazione",
+        editRecipe: "Modifica Formulazione",
+        recipeNameLabel: "Nome della Preparazione",
+        ingredientsInsideRecipe: "Materie Prime Costituenti",
+        addIngredientBtn: "+ Aggiungi Componente",
+        saveRecipe: "Registra Formulazione",
+        deleteRecipe: "Rimozione Formulazione",
+        selectIngredient: "Seleziona Materia Prima",
+        scanBarcode: "Lettore Ottico Barcode",
+        alignBarcode: "Inquadrare il codice a barre...",
+        noItemsLogged: "Nessun apporto terapeutico attivo registrato",
+        noIngredientsFound: "Nessuna materia prima censita.",
+        noRecipesFound: "Nessuna formulazione censita.",
+        createRecipe: "Formula Preparazione",
+        per100g: "su 100g di riferimento",
+        totalWeight: "Massa cumulativa",
+        portionWeight: "Massa Porzione Ingerita (Grammi)",
+        logIngredient: "Registra Dosaggio Materia Prima",
+        logRecipePortion: "Registra Porzione Formulazione",
+        frequentFor: "Somministrazione frequente per",
+        frequentRecipesFor: "Formulazioni frequenti per",
+        allIngredients: "Indice Completo Materie Prime",
+        newAdditions: "Elementi in Arrivo",
+        alreadyExisting: "Elementi già Censiti in Anagrafica",
         none: "Nessuno",
-        skipItem: "Salta elemento",
-        addAnyway: "Aggiungi comunque",
-        restored: "Ripristinato!",
-        invalidFile: "File non valido",
-        cameraError: "Errore fotocamera.",
-        deleteIngConfirm: "Eliminare l'ingrediente?",
-        deleteRecConfirm: "Eliminare questa ricetta?",
-        deleteSelectedConfirm: "Eliminare {count} {label} selezionati?",
-        shareCopied: "Link di condivisione copiato negli appunti! Incollalo su WhatsApp.",
-        quickAddDefault: "Aggiunta Rapida",
-        quickMealName: "Pasto Rapido",
-        tutTitle: "Guida e Tutorial dell'App",
-        tutSubtitle: "Tocca qualsiasi argomento qui sotto per scoprire come usare ogni funzione di Daily Plate.",
-        tut1Title: "1. Diario e Registrazione Pasti",
-        tut1Desc: "Sfoglia i giorni usando la barra settimanale in alto. Tocca un pasto (Colazione, Pranzo, Cena, Spuntino) per aggiungere ingredienti o ricette. Regola i grammi per vedere l'anteprima istantanea di calorie e macronutrienti della porzione.",
-        tut2Title: "2. Dispensa e Ingredienti",
-        tut2Desc: "Gestisci il tuo catalogo di ingredienti. Aggiungi nuovi alimenti con i valori nutrizionali completi per 100g, modificali o eliminali. Tieni premuto a lungo su un elemento per attivare la selezione multipla.",
-        tut3Title: "3. Creazione Ricette",
-        tut3Desc: "Combina più ingredienti con quantità specifiche per creare ricette personalizzate. L'app calcola automaticamente il peso e i totali nutrizionali della ricetta, permettendoti di registrare facilmente le porzioni.",
-        tut4Title: "4. Condivisione WhatsApp e Importazione",
-        tut4Desc: "Seleziona più ingredienti o ricette nella dispensa/ricette, apri il menu e scegli 'Condividi selezionati' per generare un link WhatsApp. Chi apre il link vedrà una modale di importazione intelligente con riconoscimento duplicati (tramite codice a barre o nome) per decidere cosa importare.",
-        tut5Title: "5. Scanner Codice a Barre",
-        tut5Desc: "Usa la fotocamera per scansionare i codici a barre e cercare i prodotti tramite Open Food Facts o abbinarli agli elementi salvati nella tua dispensa.",
-        tut6Title: "6. Statistiche e Andamento",
-        tut6Desc: "Scegli tra le schede Nutrition e Body. Monitora le medie caloriche, i macro e visualizza la composizione corporea sulla sagoma umana.",
-        tut7Title: "7. Bodygram (BIA)",
-        tut7Desc: "Configura il tuo profilo personale e traccia i parametri bioimpedenziometrici clinici nel tempo (Angolo di fase, Massa Magra, Acqua Corporea Totale, ecc.) tramite grafici interattivi e storico degli esami.",
-        tut8Title: "8. Impostazioni e Lingue",
-        tut8Desc: "Personalizza i tuoi obiettivi giornalieri di macro, attiva il tema scuro, scegli tra Inglese, Italiano e Spagnolo e personalizza il colore d'accento.",
-        bodygramTitle: "Bodygram (BIA)",
-        setupBodygram: "Setup bodygram",
-        setupBodygramProfile: "Configura Profilo Bodygram",
-        genderLabel: "Sesso",
+        skipItem: "Ometti elemento",
+        addAnyway: "Forza integrazione",
+        restored: "Database Ripristinato con Successo",
+        invalidFile: "File Dati Corrotto o Non Valido",
+        cameraError: "Errore di inizializzazione sensore ottico.",
+        deleteIngConfirm: "Confermare la rimozione della materia prima?",
+        deleteRecConfirm: "Confermare la rimozione della formulazione?",
+        deleteSelectedConfirm: "Confermare la rimozione di {count} {label} selezionati?",
+        shareCopied: "Stringa di trasmissione dati copiata negli appunti.",
+        quickAddDefault: "Immissione Diretta",
+        quickMealName: "Bolo Supplementare",
+        tutTitle: "Manuale di Protocollo Clinico",
+        tutSubtitle: "Consultare le linee guida per il monitoraggio fisiologico ottimale.",
+        tut1Title: "1. Diario Cronologico e Monitoraggio Ingestione",
+        tut1Desc: "Navigare tra gli intervalli giornalieri tramite la barra settimanale. Selezionare qualsiasi slot di pasto metabolico per integrare singoli elementi o preparazioni complesse. Variare la grammatura per simulare l'impatto calorico.",
+        tut2Title: "2. Catalogo Nutrizionale e Materie Prime",
+        tut2Desc: "Gestire l'inventario nutrizionale. Registrare elementi con profili biochimici completi per 100g. Eseguire una pressione prolungata per attivare il trattamento batch multi-elemento.",
+        tut3Title: "3. Motore di Formulazione (Ricette)",
+        tut3Desc: "Sintetizzare preparazioni nutrizionali composte unendo grammature precise di materie prime. Il sistema calcola automaticamente la massa aggregata e i profili metabolici.",
+        tut4Title: "4. Trasmissione Dati e Importazione Intelligente",
+        tut4Desc: "Esportare subset di catalogo selezionati tramite protocolli di messaggistica. Le importazioni esterne eseguono uno screening avanzato dei duplicati tramite codici a barre e denominazione.",
+        tut5Title: "5. Lettore Ottico di Codici a Barre",
+        tut5Desc: "Interfacciarsi con database alimentari internazionali (Open Food Facts) o indici di catalogo interni tramite scansione ottica ad alta velocità.",
+        tut6Title: "6. Analytics Omeostatiche e Trend",
+        tut6Desc: "Esaminare le distribuzioni longitudinali dell'introito calorico, l'omeostasi dei macronutrienti e i modelli vettoriali antropometrici.",
+        tut7Title: "7. Spettroscopia di Bioimpedenza (BIA Bodygram)",
+        tut7Desc: "Registrare esami di analisi vettoriale di impedenza bioelettrica (Angolo di Fase, Rapporti Acqua Extracellulare/Intracellulare, Massa Muscoloscheletrica, Metabolismo Basale) mediante grafici temporali avanzati.",
+        tut8Title: "8. Configurazione di Sistema e Localizzazione",
+        tut8Desc: "Calibrare le soglie metaboliche target, attivare le modalità visive ad alto contrasto e selezionare la terminologia clinica internazionale.",
+        bodygramTitle: "Impedenziometria BIA",
+        setupBodygram: "Inizializza Profilo BIA",
+        setupBodygramProfile: "Profilo Antropometrico Paziente",
+        genderLabel: "Sesso Biologico",
         genderMale: "Maschio",
         genderFemale: "Femmina",
-        heightLabel: "Altezza (cm)",
-        birthDateLabel: "Data di Nascita",
-        saveProfile: "Salva Profilo",
-        newBiaExam: "Nuovo Esame BIA",
-        examDateLabel: "Data Esame",
-        saveExam: "Salva Esame",
-        deleteExam: "Elimina Esame",
-        noBiaExams: "Nessun esame BIA registrato.",
-        addBiaExamBtn: "+ Aggiungi Esame BIA",
-        editProfile: "Modifica Profilo",
-        biaHistory: "Storico Esami",
-        examDetails: "Dettagli Esame",
-        reorderSectionsTitle: "Riordina Sezioni Statistiche",
-        reorderSectionsSubtitle: "Usa le frecce su e giù per disporre le sezioni nella vista delle statistiche.",
-        saveOrder: "Salva Ordine",
+        heightLabel: "Statura (cm)",
+        birthDateLabel: "Data di Nascita Anagrafica",
+        saveProfile: "Registra Profilo Paziente",
+        newBiaExam: "Registra Esame Bioimpedenziometrico",
+        examDateLabel: "Timestamp di Valutazione",
+        saveExam: "Registra Dati Esame",
+        deleteExam: "Rimozione Esame",
+        noBiaExams: "Nessuna valutazione bioelettrica registrata.",
+        addBiaExamBtn: "+ Registra Valutazione BIA",
+        editProfile: "Modifica Profilo Paziente",
+        biaHistory: "Registro Storico Esami",
+        examDetails: "Parametri Bioelettrici di Esame",
+        reorderSectionsTitle: "Riordina Moduli Analytics",
+        reorderSectionsSubtitle: "Organizzare la presentazione gerarchica delle analisi cliniche.",
+        saveOrder: "Registra Sequenza",
         biaCategories: {
-          kilograms: "Chilogrammi",
-          liters: "Litri",
-          calories: "Kilocalorie",
-          index: "Indice",
-          degrees: "Gradi"
+          kilograms: "Massa Somatotipica (kg)",
+          liters: "Compartimenti Idrici (L)",
+          calories: "Equivalenti Energetici (kcal)",
+          index: "Indici Derivati",
+          degrees: "Fase Bioelettrica (°)"
         },
         biaMetrics: {
-          weight: "Total Body Mass",
-          ffm: "Massa Magra / FFM",
-          fm: "Massa Grassa",
-          bcm: "Massa Cellulare Corporea",
-          smm: "Massa Muscoloscheletrica",
-          asmm: "Massa Magra Appendicolare",
-          tbw: "Acqua Corporea Totale",
-          ecw: "Acqua Extracellulare",
-          icw: "Acqua Intracellulare",
-          bmr: "Metabolismo Basale",
-          tee: "Dispendio Energetico Totale",
-          bmi: "Indice di Massa Corporea",
-          pa: "Angolo di Fase"
+          weight: "Massa Corporea Totale (TBM)",
+          ffm: "Massa Magra (FFM)",
+          fm: "Massa Adiposa (FM)",
+          bcm: "Massa Cellulare Corporea (BCM)",
+          smm: "Massa Muscoloscheletrica (SMM)",
+          asmm: "Massa Magra Appendicolare (ASMM)",
+          tbw: "Acqua Corporea Totale (TBW)",
+          ecw: "Acqua Extracellulare (ECW)",
+          icw: "Acqua Intracellulare (ICW)",
+          bmr: "Metabolismo Basale (BMR)",
+          tee: "Dispendio Energetico Totale (TEE)",
+          bmi: "Indice di Massa Corporea (BMI)",
+          pa: "Angolo di Fase (PhA)"
         }
       },
       es: {
         today: "Hoy",
-        kcalToday: "kcal hoy ↗",
-        protein: "Proteínas",
-        carbs: "Carbohidratos",
-        fat: "Grasas",
-        breakfast: "Desayuno",
-        lunch: "Almuerzo",
-        dinner: "Cena",
-        snack: "Merienda",
-        ingredients: "Ingredientes",
-        recipes: "Recetas",
-        shareSelected: "Compartir seleccionados",
-        selectAll: "Seleccionar todo",
-        deleteSelected: "Eliminar seleccionados",
-        ingredientsTab: "Ingredientes",
-        recipesTab: "Recetas",
-        allTab: "Todos",
-        groupByMealTab: "Agrupar por comida",
-        searchPlaceholder: "Buscar...",
-        statsTitle: "Estadísticas",
-        nutritionTab: "Nutrition",
-        bodyTab: "Body",
-        bodyCompositionTitle: "Composición Corporal",
-        macroViewBtn: "Macro",
-        musclesViewBtn: "Seawater",
-        fullViewBtn: "Completo",
-        calorieTrend: "Tendencia de calorías",
-        sevenDays: "7 Días",
-        thirtyDays: "30 Días",
-        averagePeriod: "Promedio del período",
-        variance: "Variación",
-        macronutrientsTrend: "Tendencia de macronutrientes",
-        avgProtein: "Proteínas promedio",
-        avgCarbs: "Carbohidratos promedio",
-        avgFat: "Grasas promedio",
-        navDiary: "Diario",
-        navPantry: "Despensa y Recetas",
-        navStats: "Estadísticas",
-        importItems: "Importar elementos",
-        importSubtitle: "Revisa los elementos entrantes y selecciona cuáles agregar.",
+        kcalToday: "kcal ingeridas ↗",
+        protein: "Prótidos (Pool Aminoacídico)",
+        carbs: "Glúcidos",
+        fat: "Lípidos",
+        breakfast: "Ingesta Matutina",
+        lunch: "Ingesta Mediodía",
+        dinner: "Ingesta Nocturna",
+        snack: "Suplementación / Merienda",
+        ingredients: "Materias Primas Nutricionales",
+        recipes: "Preparaciones Formuladas",
+        shareSelected: "Exportación de Datos Seleccionados",
+        selectAll: "Seleccionar Todos los Elementos",
+        deleteSelected: "Eliminar Elementos Seleccionados",
+        ingredientsTab: "Materias Primas",
+        recipesTab: "Formulaciones",
+        allTab: "Registro Completo",
+        groupByMealTab: "Agrupar por Comida",
+        searchPlaceholder: "Buscar en registro clínico...",
+        statsTitle: "Analytics Clínicas",
+        nutritionTab: "Balance Nutricional",
+        bodyTab: "Composición Corporal",
+        bodyCompositionTitle: "Compartimentos Antropométricos",
+        macroViewBtn: "Macronutrientes",
+        musclesViewBtn: "Matriz Hídrica",
+        fullViewBtn: "Perfil Integral",
+        calorieTrend: "Tendencia de Balance Energético",
+        sevenDays: "Intervalo 7 Días",
+        thirtyDays: "Intervalo 30 Días",
+        averagePeriod: "Promedio del Periodo",
+        variance: "Desviación Homeostática",
+        macronutrientsTrend: "Perfil Distributivo de Macronutrientes",
+        avgProtein: "Promedio Protídico",
+        avgCarbs: "Promedio Glúcido",
+        avgFat: "Promedio Lipídico",
+        navDiary: "Diario Clínico",
+        navPantry: "Catálogo & Formulaciones",
+        navStats: "Analytics",
+        importItems: "Importación de Datos Clínicos",
+        importSubtitle: "Revisión de elementos entrantes antes de la integración.",
         cancel: "Cancelar",
-        importSelected: "Importar seleccionados",
-        settingsTitle: "Ajustes",
-        displayAppearance: "Aspecto y Pantalla",
-        languageLabel: "Idioma",
-        darkTheme: "Tema oscuro",
-        showIconsDiary: "Mostrar emojis en el diario",
-        showMacroTargets: "Mostrar objetivos de macros",
-        accentColor: "Color de acento",
-        dailyMacroTargets: "Objetivos de macros diarios",
-        protG: "Proteínas (g)",
-        carbG: "Carbohidratos (g)",
-        fatG: "Grasas (g)",
-        saveSettings: "Guardar ajustes",
+        importSelected: "Integrar Seleccionados",
+        settingsTitle: "Parámetros del Sistema",
+        displayAppearance: "Interfaz Visual",
+        languageLabel: "Terminología Clínica",
+        darkTheme: "Tema Oscuro de Alto Contraste",
+        showIconsDiary: "Mostrar Iconos en el Diario",
+        showMacroTargets: "Mostrar Umbrales Objetivo",
+        accentColor: "Acento Cromático Espectral",
+        dailyMacroTargets: "Objetivos Diarios Prescritos",
+        protG: "Objetivo Prótidos (g)",
+        carbG: "Objetivo Glúcidos (g)",
+        fatG: "Objetivo Lípidos (g)",
+        saveSettings: "Guardar Parámetros",
         close: "Cerrar",
-        pantryStatsTitle: "Resumen de Despensa y Recetas",
-        totalIngredients: "Ingredientes Totales",
-        totalRecipes: "Recetas Total",
-        avgIngredientKcal: "Kcal Promedio por 100g",
-        quickAddTitle: "Añadir Rápido",
-        foodMealName: "Nombre del alimento / comida",
-        quickAddPlaceholder: "ej. Barra de cereal, Comida de restaurante",
-        caloriesKcal: "Calorías (kcal) *",
-        addToDiary: "Añadir al diario",
-        livePreview: "Vista previa en vivo",
-        totalCalories: "Calorías Totales (kcal)",
-        proteinUpper: "PROTEÍNAS",
-        carbsUpper: "CARBOHIDRATOS",
-        fatUpper: "GRASAS",
-        quantityGrams: "Cantidad (Gramos)",
-        confirmAndLog: "Confirmar y Registrar",
-        newIngredient: "Nuevo Ingrediente",
-        editIngredient: "Editar Ingrediente",
-        emojiLabel: "Emoji",
-        nameLabel: "Nombre",
-        barcodeLabel: "Código de barras",
-        kcalLabel: "Calorías (kcal)",
-        protShort: "Proteínas",
-        carbShort: "Carbohidratos",
-        fatShort: "Grasas",
-        saveIngredient: "Guardar Ingrediente",
-        deleteIngredient: "Eliminar Ingrediente",
-        newRecipe: "Nueva Receta",
-        editRecipe: "Editar Receta",
-        recipeNameLabel: "Nombre de receta",
-        ingredientsInsideRecipe: "Ingredientes en la receta",
-        addIngredientBtn: "+ Añadir Ingrediente",
-        saveRecipe: "Guardar Receta",
-        deleteRecipe: "Eliminar Receta",
-        selectIngredient: "Seleccionar Ingrediente",
-        scanBarcode: "Escanear Código de Barras",
-        alignBarcode: "Alinea el código de barras...",
-        noItemsLogged: "No hay elementos registrados",
-        noIngredientsFound: "No se encontraron ingredientes.",
-        noRecipesFound: "No hay recetas creadas.",
-        createRecipe: "Crear Receta",
-        per100g: "por 100g",
-        totalWeight: "Peso total",
-        portionWeight: "Peso total de porción (Gramos)",
-        logIngredient: "Registrar Ingrediente",
-        logRecipePortion: "Registrar Porción de Receta",
-        frequentFor: "Frecuentes para",
-        frequentRecipesFor: "Recetas frecuentes para",
-        allIngredients: "Todos los ingredientes",
-        newAdditions: "Nuevas Adiciones",
-        alreadyExisting: "Ya Existentes",
+        pantryStatsTitle: "Resumen de Catálogo",
+        totalIngredients: "Materias Primas Totales",
+        totalRecipes: "Formulaciones Totales",
+        avgIngredientKcal: "Densidad Energética Media por 100g",
+        quickAddTitle: "Ingreso Energético Directo",
+        foodMealName: "Sustancia / Alimento Suministrado",
+        quickAddPlaceholder: "ej. Suplemento Clínico, Comida Externa",
+        caloriesKcal: "Valor Energético (kcal) *",
+        addToDiary: "Registrar en el Diario",
+        livePreview: "Proyección Bioenergética en Vivo",
+        totalCalories: "Energía Acumulativa (kcal)",
+        proteinUpper: "FRACCIÓN PROTÍDICA",
+        carbsUpper: "FRACCIÓN GLÚCIDA",
+        fatUpper: "FRACCIÓN LIPÍDICA",
+        quantityGrams: "Dosificación Administrada (Gramos)",
+        confirmAndLog: "Validar y Registrar",
+        newIngredient: "Registrar Materia Prima",
+        editIngredient: "Modificar Materia Prima",
+        emojiLabel: "Glifo",
+        nameLabel: "Denominación",
+        barcodeLabel: "Código de Barras UPC/EAN",
+        kcalLabel: "Densidad Energética (kcal / 100g)",
+        protShort: "Prótidos",
+        carbShort: "Glúcidos",
+        fatShort: "Lípidos",
+        saveIngredient: "Registrar Materia Prima",
+        deleteIngredient: "Excisión de Materia Prima",
+        newRecipe: "Formular Preparación",
+        editRecipe: "Modificar Formulación",
+        recipeNameLabel: "Nombre de la Preparación",
+        ingredientsInsideRecipe: "Materias Primas Constituyentes",
+        addIngredientBtn: "+ Añadir Componente",
+        saveRecipe: "Registrar Formulación",
+        deleteRecipe: "Excisión de Formulación",
+        selectIngredient: "Seleccionar Materia Prima",
+        scanBarcode: "Lector Óptico de Código de Barras",
+        alignBarcode: "Alinee el código de barras...",
+        noItemsLogged: "Ningún aporte terapéutico activo registrado",
+        noIngredientsFound: "Sin materias primas censadas.",
+        noRecipesFound: "Sin formulaciones censadas.",
+        createRecipe: "Formular Preparación",
+        per100g: "por 100g de referencia",
+        totalWeight: "Masa acumulativa",
+        portionWeight: "Masa de Porción Ingerida (Gramos)",
+        logIngredient: "Registrar Dosis de Materia Prima",
+        logRecipePortion: "Registrar Porción de Formulación",
+        frequentFor: "Administración frecuente para",
+        frequentRecipesFor: "Formulaciones frecuentes para",
+        allIngredients: "Índice Completo de Materias Primas",
+        newAdditions: "Elementos Entrantes",
+        alreadyExisting: "Elementos ya Censados en Padrón",
         none: "Ninguno",
         skipItem: "Omitir elemento",
-        addAnyway: "Añadir de todos modos",
-        restored: "¡Restaurado!",
-        invalidFile: "Archivo inválido",
-        cameraError: "Error de cámara.",
-        deleteIngConfirm: "¿Eliminar ingrediente?",
-        deleteRecConfirm: "¿Eliminar esta receta?",
-        deleteSelectedConfirm: "¿Eliminar {count} seleccionados?",
-        shareCopied: "¡Enlace copiado al portapapeles! Pégalo en WhatsApp.",
-        quickAddDefault: "Añadir Rápido",
-        quickMealName: "Comida Rápida",
-        tutTitle: "Guía y Tutorial de la App",
-        tutSubtitle: "Toca cualquier tema a continuación para aprender a usar cada función de Daily Plate.",
-        tut1Title: "1. Diario y Registro de Comidas",
-        tut1Desc: "Navega por los días usando la barra semanal superior. Toca cualquier comida (Desayuno, Almuerzo, Cena, Merienda) para agregar ingredientes o recetas. Ajusta los gramos para ver una vista previa instantánea de calorías y macros.",
-        tut2Title: "2. Despensa e Ingredientes",
-        tut2Desc: "Gestiona tu catálogo de ingredientes. Añade nuevos elementos con sus valores nutricionales completos por 100g, edítalos o elimínalos. Mantén presionado un elemento para entrar en el modo de selección múltiple.",
-        tut3Title: "3. Creador de Recetas",
-        tut3Desc: "Combina varios ingredientes con cantidades específicas para crear recetas personalizadas. La aplicación calcula automáticamente el peso total y los totales nutricionales.",
-        tut4Title: "4. Compartir por WhatsApp e Importación",
-        tut4Desc: "Selecciona múltiples ingredientes o recetas, abre el menú y elige 'Compartir seleccionados' para generar un enlace de WhatsApp. Al abrirlo, se abrirá una ventana de importación inteligente.",
-        tut5Title: "5. Escáner de Código de Barras",
-        tut5Desc: "Usa el escáner incorporado para buscar productos instantáneamente a través de Open Food Facts o relacionarlos con tu despensa.",
-        tut6Title: "6. Estadísticas y Tendencias",
-        tut6Desc: "Alterna entre Nutrition y Body. Controla tus promedios de calorías, gráficos de macros y la composición corporal en la silueta humana.",
-        tut7Title: "7. Bodygram (BIA)",
-        tut7Desc: "Configura tu perfil personal y registra métricas de bioimpedancia clínica a lo largo del tiempo (Ángulo de fase, Masa Magra, Agua Corporal Total, etc.) con gráficos de tendencias interactivos.",
-        tut8Title: "8. Ajustes e Idiomas",
-        tut8Desc: "Personaliza tus objetivos diarios de macros, activa el tema oscuro, cambia entre Inglés, Italiano o Español y elige tu color de acento.",
-        bodygramTitle: "Bodygram (BIA)",
-        setupBodygram: "Configurar bodygram",
-        setupBodygramProfile: "Configurar Perfil Bodygram",
-        genderLabel: "Género",
+        addAnyway: "Forzar integración",
+        restored: "Base de Datos Restaurada con Éxito",
+        invalidFile: "Archivo de Datos Corrupto o Inválido",
+        cameraError: "Error de inicialización del sensor óptico.",
+        deleteIngConfirm: "¿Confirmar excisión de la materia prima?",
+        deleteRecConfirm: "¿Confirmar excisión de la formulación?",
+        deleteSelectedConfirm: "¿Confirmar excisión de {count} {label} seleccionados?",
+        shareCopied: "Cadena de transmisión de datos copiada al portapapeles.",
+        quickAddDefault: "Ingreso Directo",
+        quickMealName: "Bolo Suplementario",
+        tutTitle: "Manual de Protocolo Clínico",
+        tutSubtitle: "Consulte las directrices para el seguimiento fisiológico óptimo.",
+        tut1Title: "1. Diario Cronológico y Seguimiento de Ingesta",
+        tut1Desc: "Navegue por los intervalos diarios mediante la barra semanal. Seleccione cualquier franja de comida metabólica para integrar elementos individuales o preparaciones complejas. Modifique el gramaje para simular el impacto calórico.",
+        tut2Title: "2. Catálogo Nutricional y Materias Primas",
+        tut2Desc: "Administre su inventario nutricional. Registre elementos con perfiles bioquímicos completos por 100g. Mantenga presionado para activar procesamiento por lotes.",
+        tut3Title: "3. Motor de Formulaciones (Recetas)",
+        tut3Desc: "Sintetice preparaciones nutricionales compuestas combinando gramajes precisos de materias primas. El sistema calcula automáticamente la masa agregada y los perfiles metabólicos.",
+        tut4Title: "4. Transmisión de Datos e Importación Inteligente",
+        tut4Desc: "Exporte subconjuntos de catálogo seleccionados mediante protocolos de mensajería. Las importaciones externas ejecutan un cribado avanzado de duplicados por códigos de barras y nomenclatura.",
+        tut5Title: "5. Lector Óptico de Códigos de Barras",
+        tut5Desc: "Interfacése con bases de datos alimentarias internacionales (Open Food Facts) o índices de catálogo internos mediante escaneo óptico de alta velocidad.",
+        tut6Title: "6. Analytics Homeostáticas y Tendencias",
+        tut6Desc: "Examine las distribuciones longitudinales de ingesta calórica, la homeostasis de macronutrientes y los modelos vectoriales antropométricos.",
+        tut7Title: "7. Espectroscopia de Bioimpedancia (BIA Bodygram)",
+        tut7Desc: "Registre exámenes de análisis vectorial de impedancia bioeléctrica (Ángulo de Fase, Relaciones Agua Extracelular/Intracelular, Masa Musculoesquelética, Metabolismo Basal) mediante gráficos temporales avanzados.",
+        tut8Title: "8. Configuración de Sistema y Localización",
+        tut8Desc: "Calibre los umbrales metabólicos objetivo, active los modos visuales de alto contraste y seleccione la terminología clínica internacional.",
+        bodygramTitle: "Bioimpedancia BIA",
+        setupBodygram: "Inicializar Perfil BIA",
+        setupBodygramProfile: "Perfil Antropométrico del Paciente",
+        genderLabel: "Sexo Biológico",
         genderMale: "Masculino",
         genderFemale: "Femenino",
-        heightLabel: "Altura (cm)",
-        birthDateLabel: "Fecha de Nacimiento",
-        saveProfile: "Guardar Perfil",
-        newBiaExam: "Nuevo Examen BIA",
-        examDateLabel: "Fecha de Examen",
-        saveExam: "Guardar Examen",
-        deleteExam: "Eliminar Examen",
-        noBiaExams: "No hay exámenes BIA registrados.",
-        addBiaExamBtn: "+ Añadir Examen BIA",
-        editProfile: "Editar Perfil",
-        biaHistory: "Historial de Exámenes",
-        examDetails: "Detalles del Examen",
-        reorderSectionsTitle: "Reordenar Secciones de Estadísticas",
-        reorderSectionsSubtitle: "Usa las flechas arriba y abajo para organizar cómo aparecen las secciones en tus estadísticas.",
-        saveOrder: "Guardar Orden",
+        heightLabel: "Estatura (cm)",
+        birthDateLabel: "Fecha de Nacimiento Registral",
+        saveProfile: "Registrar Perfil del Paciente",
+        newBiaExam: "Registrar Examen Bioimpedanciométrico",
+        examDateLabel: "Timestamp de Evaluación",
+        saveExam: "Registrar Datos del Examen",
+        deleteExam: "Excisión de Examen",
+        noBiaExams: "Sin evaluaciones bioeléctricas registradas.",
+        addBiaExamBtn: "+ Registrar Evaluación BIA",
+        editProfile: "Modificar Perfil del Paciente",
+        biaHistory: "Registro Histórico de Exámenes",
+        examDetails: "Parámetros Bioeléctricos del Examen",
+        reorderSectionsTitle: "Reordenar Módulos Analytics",
+        reorderSectionsSubtitle: "Organizar la presentación jerárquica de los análisis clínicos.",
+        saveOrder: "Registrar Secuencia",
         biaCategories: {
-          kilograms: "Kilogramos",
-          liters: "Litros",
-          calories: "Kilocalorías",
-          index: "Índice",
-          degrees: "Grados"
+          kilograms: "Masa Somatotípica (kg)",
+          liters: "Compartimentos Hídricos (L)",
+          calories: "Equivalentes Energéticos (kcal)",
+          index: "Índices Derivados",
+          degrees: "Fase Bioeléctrica (°)"
         },
         biaMetrics: {
-          weight: "Total Body Mass",
-          ffm: "Lean Mass / FFM",
-          fm: "Fat Mass",
-          bcm: "Body Cell Mass",
-          smm: "Skeletal Muscle Mass",
-          asmm: "Appendicular Lean Mass",
-          tbw: "Total Body Water",
-          ecw: "Extracellular Water",
-          icw: "Intracellular Water",
-          bmr: "Basal Metabolic Rate",
-          tee: "Total Energy Expenditure",
-          bmi: "Body Mass Index",
-          pa: "Phase Angle"
+          weight: "Masa Corporal Total (TBM)",
+          ffm: "Masa Magra (FFM)",
+          fm: "Masa Adiposa (FM)",
+          bcm: "Masa Celular Corporal (BCM)",
+          smm: "Masa Musculoesquelética (SMM)",
+          asmm: "Masa Magra Apendicular (ASMM)",
+          tbw: "Agua Corporal Total (TBW)",
+          ecw: "Agua Extracelular (ECW)",
+          icw: "Agua Intracelular (ICW)",
+          bmr: "Tasa Metabólica Basal (BMR)",
+          tee: "Gasto Energético Total (TEE)",
+          bmi: "Índice de Masa Corporal (BMI)",
+          pa: "Ángulo de Fase (PhA)"
         }
       }
     };
@@ -1472,6 +1471,7 @@
     let activeMeal = 'Breakfast';
     let selectedItem = null;
     let isItemRecipe = false;
+    let editingDiaryEntryId = null; // ID per la modifica di una voce esistente nel diario
     let pickerMode = 'ingredients';
     let scannerTarget = 'pantry';
     let html5QrCode = null;
@@ -1664,13 +1664,13 @@
             }
 
             rowsHtml += `
-              <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}">
+              <div class="food-row" style="${item.isRecipe ? 'border-bottom:none;' : ''}" onclick="openEditDiaryEntry('${item.id}')" title="Modifica quantitativo">
                 ${iconHtml}
                 <div class="food-info">
                   <div class="food-name">${item.name} · ${displayLabel}</div>
                   <div class="food-meta">${Math.round(item.kcal)} kcal · ${Math.round(item.prot)}p · ${Math.round(item.carb)}c · ${Math.round(item.fat)}f</div>
                 </div>
-                <div class="delete-x" onclick="deleteEntry('${item.id}')">✕</div>
+                <div class="delete-x" onclick="event.stopPropagation(); deleteEntry('${item.id}')">✕</div>
               </div>
               ${sublistHtml}
             `;
@@ -1686,6 +1686,54 @@
         `;
         container.appendChild(card);
       });
+    }
+
+    function openEditDiaryEntry(entryId) {
+      const entry = diary.find(e => e.id === entryId);
+      if (!entry) return;
+      editingDiaryEntryId = entry.id;
+      activeMeal = entry.meal;
+
+      // Trova l'oggetto originale in pantry o recipes se esiste, altrimenti ricrea un oggetto temporaneo
+      if (entry.isRecipe) {
+        let rec = recipes.find(r => r.name === entry.name);
+        if (rec) {
+          selectedItem = rec;
+          isItemRecipe = true;
+        } else {
+          // Ricetta fittizia se non trovata in anagrafica
+          selectedItem = { name: entry.name, icon: entry.icon, items: [] };
+          isItemRecipe = true;
+        }
+      } else {
+        let ing = pantry.find(p => p.name === entry.name);
+        if (ing) {
+          selectedItem = ing;
+          isItemRecipe = false;
+        } else {
+          // Elemento rapido o personalizzato
+          selectedItem = { name: entry.name, icon: entry.icon, kcal: (entry.grams > 0 ? (entry.kcal / (entry.grams/100)) : entry.kcal), prot: (entry.grams > 0 ? (entry.prot / (entry.grams/100)) : 0), carb: (entry.grams > 0 ? (entry.carb / (entry.grams/100)) : 0), fat: (entry.grams > 0 ? (entry.fat / (entry.grams/100)) : 0) };
+          isItemRecipe = false;
+        }
+      }
+
+      document.getElementById('grams-food-name').innerText = selectedItem.name;
+      document.getElementById('grams-preview-icon').innerText = selectedItem.icon || (isItemRecipe ? '🍳' : '🌿');
+      
+      if (!isItemRecipe) {
+        document.getElementById('grams-modal-title').innerText = t('logIngredient');
+        document.getElementById('grams-label-text').innerText = t('quantityGrams');
+        document.getElementById('grams-food-base-meta').innerText = `${t('per100g')}: ${Math.round(selectedItem.kcal || 0)} kcal · ${selectedItem.prot || 0}p · ${selectedItem.carb || 0}c · ${selectedItem.fat || 0}f`;
+      } else {
+        let t_rec = calculateRecipeTotals(selectedItem);
+        document.getElementById('grams-modal-title').innerText = t('logRecipePortion');
+        document.getElementById('grams-label-text').innerText = t('portionWeight');
+        document.getElementById('grams-food-base-meta').innerText = `${t('totalWeight')}: ${t_rec.totalGrams}g · ${Math.round(t_rec.kcal)} kcal tot`;
+      }
+
+      document.getElementById('input-grams').value = entry.grams || 100;
+      updateGramsPreview();
+      document.getElementById('modal-grams').classList.add('open');
     }
 
     function setMainTab(tab) {
@@ -2365,6 +2413,7 @@
 
     function openPickerForMeal(meal) {
       activeMeal = meal;
+      editingDiaryEntryId = null; // Nuova aggiunta
       let mealLabelKey = meal === 'Breakfast' ? 'breakfast' : (meal === 'Lunch' ? 'lunch' : (meal === 'Dinner' ? 'dinner' : 'snack'));
       document.getElementById('picker-modal-title').innerText = `${t('addToDiary')} - ${t(mealLabelKey)}`;
       document.getElementById('picker-search').value = '';
@@ -2460,7 +2509,7 @@
       const row = document.createElement('div');
       row.className = 'pantry-item';
       row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${item.icon || '🌿'}</div><div><div class="food-name">${item.name}</div><div class="food-meta">${Math.round(item.kcal)} kcal / 100g</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
-      row.onclick = () => { closeModals(); selectedItem = item; isItemRecipe = false; openGramsModal(); };
+      row.onclick = () => { closeModals(); selectedItem = item; isItemRecipe = false; editingDiaryEntryId = null; openGramsModal(); };
       return row;
     }
 
@@ -2469,7 +2518,7 @@
       const row = document.createElement('div');
       row.className = 'pantry-item';
       row.innerHTML = `<div style="display:flex; align-items:center;"><div class="food-icon">${recipe.icon || '🍳'}</div><div><div class="food-name">${recipe.name}</div><div class="food-meta">Total: ${Math.round(t_rec.kcal)} kcal (${t_rec.totalGrams}g)</div></div></div><span style="color:var(--green); font-weight:700;">+</span>`;
-      row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; openGramsModal(); };
+      row.onclick = () => { closeModals(); selectedItem = recipe; isItemRecipe = true; editingDiaryEntryId = null; openGramsModal(); };
       return row;
     }
 
@@ -2491,20 +2540,29 @@
       const carb = parseFloat(document.getElementById('qa-carb').value) || 0;
       const fat = parseFloat(document.getElementById('qa-fat').value) || 0;
 
-      diary.push({
-        id: Date.now().toString(),
-        date: selectedDate,
-        meal: activeMeal,
-        name: name,
-        icon: '⚡',
-        grams: 0,
-        quantityLabel: t('quickAddDefault'),
-        kcal: kcal,
-        prot: prot,
-        carb: carb,
-        fat: fat,
-        isRecipe: false
-      });
+      // Verifica se esiste già un quick add con lo stesso nome nello stesso pasto/giorno
+      let existing = diary.find(e => e.date === selectedDate && e.meal === activeMeal && e.name === name && !e.isRecipe && e.quantityLabel === t('quickAddDefault'));
+      if (existing) {
+        existing.kcal += kcal;
+        existing.prot += prot;
+        existing.carb += carb;
+        existing.fat += fat;
+      } else {
+        diary.push({
+          id: Date.now().toString(),
+          date: selectedDate,
+          meal: activeMeal,
+          name: name,
+          icon: '⚡',
+          grams: 0,
+          quantityLabel: t('quickAddDefault'),
+          kcal: kcal,
+          prot: prot,
+          carb: carb,
+          fat: fat,
+          isRecipe: false
+        });
+      }
 
       persist();
       closeModals();
@@ -2555,52 +2613,125 @@
       const val = parseFloat(document.getElementById('input-grams').value) || 0;
       if (val <= 0 || !selectedItem) return;
 
-      if (!isItemRecipe) {
-        const r = val / 100;
-        diary.push({
-          id: Date.now().toString(),
-          date: selectedDate,
-          meal: activeMeal,
-          name: selectedItem.name,
-          icon: selectedItem.icon || '🌿',
-          grams: val,
-          quantityLabel: `${val}g`,
-          kcal: selectedItem.kcal * r,
-          prot: selectedItem.prot * r,
-          carb: selectedItem.carb * r,
-          fat: selectedItem.fat * r,
-          isRecipe: false
-        });
+      if (editingDiaryEntryId) {
+        // Se stiamo modificando una voce esistente dal diario
+        let entry = diary.find(e => e.id === editingDiaryEntryId);
+        if (entry) {
+          if (!isItemRecipe) {
+            const r = val / 100;
+            entry.grams = val;
+            entry.quantityLabel = `${val}g`;
+            entry.kcal = selectedItem.kcal * r;
+            entry.prot = selectedItem.prot * r;
+            entry.carb = selectedItem.carb * r;
+            entry.fat = selectedItem.fat * r;
+          } else {
+            let t_rec = calculateRecipeTotals(selectedItem);
+            let ratio = t_rec.totalGrams > 0 ? val / t_rec.totalGrams : 0;
+            let subItems = selectedItem.items.map(ri => {
+              let ing = pantry.find(p => p.id === ri.ingredientId);
+              let subGrams = ri.grams * ratio;
+              let subR = subGrams / 100;
+              return {
+                name: ing ? ing.name : 'Ingredient',
+                grams: Math.round(subGrams),
+                kcal: ing ? ing.kcal * subR : 0
+              };
+            });
+            entry.grams = val;
+            entry.quantityLabel = `${val}g`;
+            entry.kcal = t_rec.kcal * ratio;
+            entry.prot = t_rec.prot * ratio;
+            entry.carb = t_rec.carb * ratio;
+            entry.fat = t_rec.fat * ratio;
+            entry.subItems = subItems;
+          }
+        }
+        editingDiaryEntryId = null;
       } else {
-        let t_rec = calculateRecipeTotals(selectedItem);
-        let ratio = t_rec.totalGrams > 0 ? val / t_rec.totalGrams : 0;
-        
-        let subItems = selectedItem.items.map(ri => {
-          let ing = pantry.find(p => p.id === ri.ingredientId);
-          let subGrams = ri.grams * ratio;
-          let subR = subGrams / 100;
-          return {
-            name: ing ? ing.name : 'Ingredient',
-            grams: Math.round(subGrams),
-            kcal: ing ? ing.kcal * subR : 0
-          };
-        });
+        // Nuova aggiunta con logica di aggregazione (somma se esiste già lo stesso elemento nello stesso pasto/giorno)
+        if (!isItemRecipe) {
+          const r = val / 100;
+          let existing = diary.find(e => e.date === selectedDate && e.meal === activeMeal && e.name === selectedItem.name && !e.isRecipe);
+          if (existing) {
+            existing.grams += val;
+            existing.quantityLabel = `${existing.grams}g`;
+            existing.kcal += selectedItem.kcal * r;
+            existing.prot += selectedItem.prot * r;
+            existing.carb += selectedItem.carb * r;
+            existing.fat += selectedItem.fat * r;
+          } else {
+            diary.push({
+              id: Date.now().toString(),
+              date: selectedDate,
+              meal: activeMeal,
+              name: selectedItem.name,
+              icon: selectedItem.icon || '🌿',
+              grams: val,
+              quantityLabel: `${val}g`,
+              kcal: selectedItem.kcal * r,
+              prot: selectedItem.prot * r,
+              carb: selectedItem.carb * r,
+              fat: selectedItem.fat * r,
+              isRecipe: false
+            });
+          }
+        } else {
+          let t_rec = calculateRecipeTotals(selectedItem);
+          let ratio = t_rec.totalGrams > 0 ? val / t_rec.totalGrams : 0;
+          
+          let subItems = selectedItem.items.map(ri => {
+            let ing = pantry.find(p => p.id === ri.ingredientId);
+            let subGrams = ri.grams * ratio;
+            let subR = subGrams / 100;
+            return {
+              name: ing ? ing.name : 'Ingredient',
+              grams: Math.round(subGrams),
+              kcal: ing ? ing.kcal * subR : 0
+            };
+          });
 
-        diary.push({
-          id: Date.now().toString(),
-          date: selectedDate,
-          meal: activeMeal,
-          name: selectedItem.name,
-          icon: selectedItem.icon || '🍳',
-          grams: val,
-          quantityLabel: `${val}g`,
-          kcal: t_rec.kcal * ratio,
-          prot: t_rec.prot * ratio,
-          carb: t_rec.carb * ratio,
-          fat: t_rec.fat * ratio,
-          isRecipe: true,
-          subItems: subItems
-        });
+          let existing = diary.find(e => e.date === selectedDate && e.meal === activeMeal && e.name === selectedItem.name && e.isRecipe);
+          if (existing) {
+            existing.grams += val;
+            existing.quantityLabel = `${existing.grams}g`;
+            existing.kcal += t_rec.kcal * ratio;
+            existing.prot += t_rec.prot * ratio;
+            existing.carb += t_rec.carb * ratio;
+            existing.fat += t_rec.fat * ratio;
+
+            // Aggiorna anche i subItems sommandoli o unendoli
+            if (existing.subItems && subItems) {
+              subItems.forEach(sub => {
+                let foundSub = existing.subItems.find(s => s.name === sub.name);
+                if (foundSub) {
+                  foundSub.grams += sub.grams;
+                  foundSub.kcal += sub.kcal;
+                } else {
+                  existing.subItems.push(sub);
+                }
+              });
+            } else {
+              existing.subItems = subItems;
+            }
+          } else {
+            diary.push({
+              id: Date.now().toString(),
+              date: selectedDate,
+              meal: activeMeal,
+              name: selectedItem.name,
+              icon: selectedItem.icon || '🍳',
+              grams: val,
+              quantityLabel: `${val}g`,
+              kcal: t_rec.kcal * ratio,
+              prot: t_rec.prot * ratio,
+              carb: t_rec.carb * ratio,
+              fat: t_rec.fat * ratio,
+              isRecipe: true,
+              subItems: subItems
+            });
+          }
+        }
       }
 
       persist();
@@ -3703,6 +3834,7 @@
         if (scannerTarget === 'picker') {
           selectedItem = existing;
           isItemRecipe = false;
+          editingDiaryEntryId = null;
           openGramsModal();
         } else {
           openEditIngredientModal(existing);
