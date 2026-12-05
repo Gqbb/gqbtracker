@@ -918,6 +918,7 @@
         createRecipe: "Create Recipe",
         per100g: "per 100g",
         totalWeight: "Total weight",
+        totalIngredientsMeal: "ingredients",
         portionWeight: "Portion Weight (Grams)",
         logIngredient: "Log Ingredient",
         logRecipePortion: "Log Recipe Portion",
@@ -1100,6 +1101,7 @@
         createRecipe: "Crea Ricetta",
         per100g: "per 100g",
         totalWeight: "Peso totale",
+        totalIngredientsMeal: "ingredienti",
         portionWeight: "Peso della Porzione (Grammi)",
         logIngredient: "Registra Ingrediente",
         logRecipePortion: "Registra Porzione Ricetta",
@@ -1282,6 +1284,7 @@
         createRecipe: "Crear Receta",
         per100g: "por 100g",
         totalWeight: "Peso total",
+        totalIngredientsMeal: "ingredientes",
         portionWeight: "Peso de la Porción (Gramos)",
         logIngredient: "Registrar Ingrediente",
         logRecipePortion: "Registrar Porción de Receta",
@@ -2386,7 +2389,7 @@
           <div class="${iconClass}">${iconContent}</div>
           <div style="min-width:0;">
             <div class="food-name">${recipe.name}</div>
-            <div class="food-meta">${recipe.items.length} ingredienti · ${t('totalWeight')}: ${totals.totalGrams}g</div>
+            <div class="food-meta">${recipe.items.length} ${t('ingredients')} · ${t('totalWeight')}: ${totals.totalGrams}g</div>
           </div>
         </div>
         <div style="text-align:right; margin-left:8px;"><strong style="color:var(--text);">${Math.round(totals.kcal)}</strong><span style="font-size:11px; color:var(--muted); display:block;">kcal tot</span></div>
