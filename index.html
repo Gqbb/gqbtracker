@@ -102,7 +102,8 @@
     .food-sublist { padding-left: 52px; padding-bottom: 8px; border-top: 1px dashed var(--border); margin-top: -2px; background: var(--macro-bg); border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
     .food-subitem { font-size: 12px; color: var(--muted); padding-top: 4px; display: flex; justify-content: space-between; padding-right: 12px; }
 
-    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease; }
+    .food-icon { width: 40px; height: 40px; border-radius: 12px; background: var(--macro-bg); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 18px; margin-right: 12px; flex-shrink: 0; transition: all 0.2s ease; }
+    .food-icon svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--text); }
     .food-info { flex: 1; min-width: 0; }
     .food-name { font-size: 15px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--text); }
     .food-meta { font-size: 12px; color: var(--muted); margin-top: 2px; }
@@ -158,7 +159,9 @@
 
     .search-row-flex { display: flex; gap: 8px; align-items: center; margin-bottom: 14px; }
     .quick-add-icon-btn { width: 46px; height: 46px; border-radius: 14px; background: var(--macro-bg); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; color: var(--text); cursor: pointer; flex-shrink: 0; transition: background 0.2s, border-color 0.2s; }
+    .quick-add-icon-btn svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; color: var(--text); }
     .quick-add-icon-btn:hover { background: var(--green-light); border-color: var(--green); color: var(--green); }
+    .quick-add-icon-btn:hover svg { color: var(--green); }
 
     .color-picker-row { display: flex; gap: 12px; align-items: center; margin: 10px 0 16px; }
     .color-circle { width: 34px; height: 34px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: transform 0.2s, border-color 0.2s; }
@@ -2298,7 +2301,7 @@
       const div = document.createElement('div');
       div.className = 'pantry-item' + (isSelected ? ' selected' : '');
       const iconContent = isSelected
-        ? `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        ? `<svg viewBox="0 0 24 24" style="width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"></polyline></svg>`
         : (item.icon || '🌿');
 
       div.innerHTML = `
@@ -2321,7 +2324,7 @@
       const div = document.createElement('div');
       div.className = 'pantry-item' + (isSelected ? ' selected' : '');
       const iconContent = isSelected
-        ? `<svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+        ? `<svg viewBox="0 0 24 24" style="width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round;"><polyline points="20 6 9 17 4 12"></polyline></svg>`
         : (recipe.icon || '🍳');
 
       div.innerHTML = `
@@ -3096,18 +3099,15 @@
           { key: 'icw', label: metricsMap['icw'] || 'ICW', val: Number(exam.icw) || 0, color: biaConfig['icw'].color }
         ];
       } else {
-        const kgKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm'];
-        const liquidKeys = ['ecw', 'icw'];
-        let allKeys = [...kgKeys, ...liquidKeys];
-        itemsToDisplay = allKeys.map(k => ({
-          key: k, label: metricsMap[k] || k, val: Number(exam[k]) || 0, color: biaConfig[k].color
+        const fullKeys = ['ffm', 'fm', 'bcm', 'smm', 'asmm', 'tbw', 'ecw', 'icw'];
+        itemsToDisplay = fullKeys.map(k => ({
+          key: k, label: metricsMap[k] || k, val: Number(exam[k]) || 0, color: biaConfig[k]?.color || '#147D44'
         }));
       }
 
       itemsToDisplay = itemsToDisplay.filter(it => it.val > 0);
       const activeSet = getActiveSilhouetteSet();
       
-      // Se nessuna voce è attiva, tutte sono visibili (stato di default con tutte le voci)
       let itemsToRender = activeSet.size === 0 ? itemsToDisplay : itemsToDisplay.filter(it => activeSet.has(it.key));
 
       const figTop = 10;
@@ -3691,66 +3691,6 @@
       }, () => {}).catch(() => { document.getElementById('scanner-status').innerText = t('cameraError'); });
     }
     async function stopScanner() { if (html5QrCode && html5QrCode.isScanning) await html5QrCode.stop(); closeModals(); }
-    async function handleScannedBarcode(code) {
-      let existing = pantry.find(i => i.barcode === code);
-      if (existing) { 
-        if (scannerTarget === 'picker') {
-          selectedItem = existing;
-          isItemRecipe = false;
-          openGramsModal();
-        } else {
-          openEditIngredientModal(existing);
-        }
-        return; 
-      }
-      try {
-        let res = await fetch(`https://world.openfoodfacts.org/api/v0/product/${code}.json`);
-        let data = await res.json();
-        if (data.status === 1 && data.product) {
-          let p = data.product; let n = p.nutriments || {};
-          openNewIngredientModal({
-            name: p.product_name || 'Scanned', barcode: code,
-            kcal: Math.round(n['energy-kcal_100g'] || 0),
-            prot: Number((n.proteins_100g || 0).toFixed(1)),
-            carb: Number((n.carbohydrates_100g || 0).toFixed(1)),
-            fat: Number((n.fat_100g || 0).toFixed(1))
-          });
-        } else { openNewIngredientModal({ barcode: code }); }
-      } catch { openNewIngredientModal({ barcode: code }); }
-    }
-
-    function closeModals() { document.querySelectorAll('.modal-backdrop').forEach(m => m.classList.remove('open')); }
-    
-    function exportBackup() {
-      const blob = new Blob([JSON.stringify({ pantry, recipes, diary, settings, nutritionSectionOrder, bodySectionOrder, bodygramProfile, bodygramExams }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `daily-plate-backup-${selectedDate}.json`; a.click();
-    }
-    
-    function importBackup(e) {
-      const file = e.target.files[0]; if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        try {
-          const d = JSON.parse(ev.target.result);
-          if (d.pantry) pantry = d.pantry;
-          if (d.recipes) recipes = d.recipes;
-          if (d.diary) diary = d.diary;
-          if (d.settings) settings = d.settings;
-          if (d.nutritionSectionOrder) nutritionSectionOrder = d.nutritionSectionOrder;
-          if (d.bodySectionOrder) bodySectionOrder = d.bodySectionOrder;
-          if (d.bodygramProfile) bodygramProfile = d.bodygramProfile;
-          if (d.bodygramExams) bodygramExams = d.bodygramExams;
-          applyTheme(); persist(); applyTranslations(); renderDiary(); alert(t('restored'));
-        } catch { alert(t('invalidFile')); }
-      };
-      reader.readAsText(file);
-    }
-
-    applyTheme();
-    applyTranslations();
-    renderDiary();
-    checkIncomingSharedData();
   </script>
 </body>
 </html>
