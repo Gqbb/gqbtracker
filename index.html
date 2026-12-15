@@ -1355,7 +1355,7 @@
           degrees: "Ángulo (°)"
         },
         biaMetrics: {
-          weight: "Peso Total",
+          weight: "Peso Totale",
           ffm: "Masa Magra",
           fm: "Masa Grasa",
           bcm: "Masa Celular",
@@ -1435,9 +1435,20 @@
       return activeFullSilhouette;
     }
 
+    function resolveTranslationKey(obj, key) {
+      if (!obj) return undefined;
+      if (obj[key] !== undefined) return obj[key];
+      if (key.includes('.')) {
+        return key.split('.').reduce((acc, part) => (acc && acc[part] !== undefined ? acc[part] : undefined), obj);
+      }
+      return undefined;
+    }
+
     function t(key, vars = {}) {
       const dict = I18N[settings.lang] || I18N.en;
-      let text = dict[key] || I18N.en[key] || key;
+      let text = resolveTranslationKey(dict, key);
+      if (text === undefined) text = resolveTranslationKey(I18N.en, key);
+      if (text === undefined) text = key;
       Object.keys(vars).forEach(v => {
         text = text.replace(new RegExp(`\\{${v}\\}`, 'g'), vars[v]);
       });
